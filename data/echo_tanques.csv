@@ -1,0 +1,32 @@
+Compartimento,Tipo,Peso_Max_Tm,KG_m,XG_m,YG_m,FSM_max
+Buque en Rosca,Fijo,3050.00,6.45,0.55,0.00,0.0
+Tanque 11 Combustible,Combustible,60.00,0.50,20.70,-3.50,40.0
+Tanque 12 Combustible,Combustible,60.00,0.50,20.70,3.50,40.0
+Tanque 13 Combustible,Combustible,90.00,0.75,34.40,-3.00,20.0
+Tanque 14 Combustible,Combustible,90.00,0.75,34.40,3.00,20.0
+Tanque 15 Combustible,Combustible,37.00,7.70,22.20,-1.50,1.7
+Tanque 16 Combustible,Combustible,37.00,7.70,22.20,1.50,1.7
+Aceite Lubricante,Consumos,20.00,7.50,28.30,0.00,0.0
+Tanque 7 Agua Dulce,Consumos,50.00,7.80,7.80,-4.00,9.0
+Tanque 8 Agua Dulce,Consumos,50.00,7.80,7.80,4.00,9.0
+Tanque 9 Agua Dulce,Consumos,20.00,10.40,24.00,-5.10,1.4
+Tanque 10 Agua Dulce,Consumos,20.00,10.40,24.00,5.10,1.4
+Provisiones y Víveres,Consumos,15.00,7.70,32.40,0.00,0.0
+Tripulación y Efectos,Consumos,5.00,13.00,38.40,0.00,0.0
+Bodega N1,Carga,700.00,4.30,-32.00,0.00,0.0
+Bodega N2,Carga,770.00,3.22,-18.40,0.00,0.0
+Bodega N3,Carga,1026.00,3.41,12.00,0.00,0.0
+Entrepuente N1,Carga,460.00,7.40,-35.00,0.00,0.0
+Entrepuente N2,Carga,660.00,7.70,-13.00,0.00,0.0
+Entrepuente N3,Carga,530.00,7.70,12.80,0.00,0.0
+Deep Tank Central Br,Carga,175.00,3.65,-3.30,-3.20,55.0
+Deep Tank Central Er,Carga,175.00,3.65,-3.30,3.20,55.0
+Pique de Proa,Lastre,102.50,4.10,-50.00,0.00,2.5
+Deep Tank Proa,Lastre,369.30,3.97,-44.70,0.00,30.0
+Pique de Popa,Lastre,41.04,5.23,51.50,0.00,10.0
+Tanque 1 Lastre Br,Lastre,92.34,0.65,-32.10,-3.20,45.0
+Tanque 2 Lastre Er,Lastre,92.34,0.65,-32.10,3.20,45.0
+Tanque 3 Lastre Br,Lastre,133.38,0.60,-16.40,-3.90,110.0
+Tanque 4 Lastre Er,Lastre,133.38,0.60,-16.40,3.90,110.0
+Tanque 5 Lastre Br,Lastre,61.56,0.60,-3.30,-3.90,50.0
+Tanque 6 Lastre Er,Lastre,61.56,0.60,-3.30,3.90,50.0

@@ -1,0 +1,26 @@
+# Teoría del Buque — Flotabilidad y Estabilidad (App Interactiva)
+
+Aplicación web interactiva desarrollada en **Python y Streamlit** basada en la obra académica *Teoría del buque. Flotabilidad y estabilidad* (Colección Politext, Edicions UPC) del Capitán de la Marina Mercante **Joan Olivella Puig**.
+
+## Funcionalidades Principales
+
+1. **Curvas Hidrostáticas y Brazos KN:** Interpolación cúbica (PCHIP) al centímetro para los buques de referencia del Apéndice I (**Buque Sirius** y **Buque Echo**) con tablas editables en tiempo real.
+2. **Simulador de Calados y Asientos:** Cálculo de asiento ($A = C_{pp} - C_{pr}$), corrección por asiento ($C_A$), calado medio verdadero ($C_m$) y perfil vectorial SVG dinámico.
+3. **Condición de Carga, Calados Finales y Curva GZ:** Cuadro de momentos interactivo por tanque/bodega, corrección por superficies libres ($GG'_v$), equilibrio transversal (escora), disposición gráfica de tanques en perfil/planta y verificación automática de los **criterios de estabilidad IMO**.
+4. **Permiso de Río y Corrección por Densidad:** Cálculo bidireccional **Puerto de Río ↔ Mar**, diagrama reglamentario del **Disco Plimsoll** y peine de líneas de carga (`TD, D, T, V, I, ANI`).
+5. **Formulario Interactivo Completo:** Resolución paso a paso de todas las fórmulas numeradas del manual (Capítulos 1 al 13) con renderizado LaTeX y sección de **Despejes Inversos de Examen**.
+6. **Exportación de Memoria de Cálculo:** Descarga directa en **Excel (`.xlsx`)** y **Ficha Técnica imprimible en PDF**.
+
+## Instalación y Ejecución Local
+
+```bash
+git clone https://github.com
+cd teoria-del-buque-app
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Referencia Académica
+* Olivella Puig, J. (1994). *Teoría del buque. Flotabilidad y estabilidad*. Edicions UPC (Politext 34).
