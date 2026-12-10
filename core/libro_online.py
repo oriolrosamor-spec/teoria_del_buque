@@ -1,5 +1,6 @@
 import streamlit as st
 from core.libro.cap1 import render_capitulo_1
+from core.libro.cap2 import render_capitulo_2
 
 CAPITULOS_LIBRO = [
     ("Capítulo 1", "Definiciones, Dimensiones, Calados y Coeficientes de Formas", "Págs. 17–36 | Fórm. (1.1)–(1.20)"),
@@ -25,6 +26,8 @@ def renderizar_libro_online():
     st.markdown("---")
     if idx_sel == 0:
         render_capitulo_1()
+    elif idx_sel == 1:
+        render_capitulo_2()
     else:
         st.markdown(f"### {cap_id} — {cap_titulo}")
         st.caption(cap_ref)
