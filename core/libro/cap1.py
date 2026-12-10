@@ -1,3 +1,4 @@
+from core.libro.test_cap1 import render_test_cap1
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -17,6 +18,7 @@ html { scroll-behavior: smooth; }
 .upc-p { margin:8px 0 11px 0; text-align:justify; }
 .fig-link { color:#0284C7 !important; font-weight:700; text-decoration:none; border-bottom:1px dashed #0284C7; padding:0 2px; }
 .fig-link:hover { background:#E0F2FE; border-radius:3px; }
+.katex-display { padding: 8px 0 !important; margin: 4px 0 !important; overflow: visible !important; }
 </style>
 <div class="upc-doc">
 <div class="upc-header"><span>1. Definiciones — Introducción a la Teoría del Buque</span><span>Joan Olivella Puig (Págs. 17–36)</span></div>
@@ -533,11 +535,11 @@ html { scroll-behavior: smooth; }
     </svg></div>""", height=395)
 
     st.markdown("""<div class="upc-doc">
-<p class="upc-p"><b>Mangas (<a href="#fig-1-8" class="fig-link">Fig. 1.8</a>):</b><br>
+<p class="upc-p"><b>Manga (M, B).</b> Distancia medida horizontalmente en el sentido transversal del buque. Según los puntos que se toman como referencia se obtendrán diferentes mangas (<a href="#fig-1-8" class="fig-link">Fig. 1.8</a>):<br>
 • <b>Manga de trazado (M<sub>T</sub>):</b> Máxima anchura del casco medida fuera de miembros, es decir, por la cara interior del forro exterior.<br>
 • <b>Manga fuera de forros o máxima en el fuerte (M<sub>M</sub>):</b> Máxima anchura del casco medida por la cara exterior del forro.<br>
 • <b>Manga máxima de flotación (M<sub>fl</sub>):</b> Máxima anchura de la superficie de flotación considerada.</p>
-<p class="upc-p"><b>Puntales (<a href="#fig-1-8" class="fig-link">Fig. 1.8</a>):</b><br>
+<p class="upc-p"><b>Puntal (P, D).</b> Distancia vertical en la sección media del barco entre el plano de la quilla y la cubierta (<a href="#fig-1-8" class="fig-link">Fig. 1.8</a>):<br>
 • <b>Puntal de trazado (P<sub>T</sub>):</b> Distancia vertical medida en la cuaderna maestra desde la línea base de trazado (cara superior de la quilla) hasta el canto superior del bao de la cubierta principal en el costado.<br>
 • <b>Puntal máximo o de construcción (P<sub>c</sub>):</b> Distancia vertical medida desde la cara inferior de la quilla hasta la cara superior de la cubierta principal en el costado.<br>
 • <b>Puntal de entrepuente (P<sub>e</sub>):</b> Distancia vertical entre dos cubiertas consecutivas en el costado.</p>
@@ -632,179 +634,192 @@ html { scroll-behavior: smooth; }
     _eq(r"a = A_f - A_i", "1.8")
     _eq(r"A_i = C_{ppi} - C_{pri} \quad | \quad A_f = C_{ppf} - C_{prf}", "1.9 – 1.10")
     st.markdown("""<div class="upc-doc">
-<p class="upc-p">El <b>calado en el medio (C<sub>pm</sub>)</b> es la semisuma de los calados de popa y proa (mayor que el calado leído en la escala media si hay <i>quebranto</i> y menor si hay <i>arrufo</i>). El <b>calado medio (C<sub>m</sub>)</b> es el calado correspondiente a la vertical del centro de flotación (F). El <b>francobordo</b> es la distancia vertical medida en el costado desde la cubierta de francobordo hasta la flotación.</p>
+<p class="upc-p"><i>Calado en el medio.</i> Calado medido en la perpendicular media. La semisuma de los calados de popa y de proa (<i>C<sub>pm</sub></i>) debería coincidir con el calado en el medio, lo cual no suele suceder debido a las deformaciones de <b>quebranto</b> o de <b>arrufo</b> que pueda tener el buque. En el primer caso las cabezas o extremos estarán más bajos que el centro del buque, con lo cual la quilla tendrá curvatura hacia arriba, y en el segundo caso sucederá lo contrario, es decir, la quilla estará curvada hacia abajo:</p>
 </div>""", unsafe_allow_html=True)
     _eq(r"C_{pm} = \frac{C_{pp} + C_{pr}}{2}", "1.11")
-    st.markdown('<div id="fig-1-9" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
-    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:6px 0 18px 0;">
-    <svg viewBox="0 0 820 295" width="100%" height="290" xmlns="http://w3.org">
-      <defs>
-        <marker id="arrU" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 10 L 5 0 L 9 10 z" fill="#0F172A"/></marker>
-        <marker id="arrD" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 0 L 5 10 L 9 0 z" fill="#0F172A"/></marker>
-      </defs>
-      <rect width="820" height="295" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
-
-      <!-- Perpendiculares principales -->
-      <line x1="130" y1="30" x2="130" y2="245" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
-      <text x="130" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppp</text>
-
-      <line x1="410" y1="30" x2="410" y2="245" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
-      <text x="410" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Pm</text>
-
-      <line x1="690" y1="30" x2="690" y2="245" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
-      <text x="690" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppr</text>
-
-      <!-- Casco con bovedilla, timón y roda lanzada -->
-      <polygon points="104,168 128,170 128,208 104,208" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/>
-      <path d="M 82,70 L 722,70 L 690,185 Q 682,208 655,208 L 165,208 Q 154,185 142,172 L 108,168 Q 88,145 82,70 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-
-      <!-- Flotación paralela de referencia (Verano Cv) -->
-      <line x1="65" y1="132" x2="755" y2="132" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,3"/>
-      <circle cx="410" cy="132" r="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
-
-      <!-- Masa de agua y Flotación inclinada con asiento apopante -->
-      <polygon points="65,104 755,162 755,224 65,224" fill="#0284C7" fill-opacity="0.14"/>
-      <line x1="65" y1="104" x2="755" y2="162" stroke="#0284C7" stroke-width="2.5"/>
-      <text x="58" y="108" font-size="11.5" font-weight="800" fill="#0284C7" text-anchor="end">F</text>
-      <text x="762" y="166" font-size="11.5" font-weight="800" fill="#0284C7">L</text>
-
-      <!-- Línea Base -->
-      <line x1="65" y1="208" x2="755" y2="208" stroke="#0F172A" stroke-width="1.9"/>
-      <text x="245" y="222" font-size="11" font-weight="700" fill="#0F172A">Línea base</text>
-
-      <!-- Proyección horizontal de Cpp hasta proa para visualizar el Asiento A = Cpp - Cpr -->
-      <line x1="130" y1="110" x2="735" y2="110" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="3,2"/>
-
-      <!-- Cotas verticales limpias y sin solapes -->
-      <!-- 1. Cpp (en Ppp: y=110 a y=208) -->
-      <line x1="130" y1="112" x2="130" y2="206" stroke="#0284C7" stroke-width="1.8" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <rect x="85" y="138" width="38" height="18" rx="3" fill="#F8FAFC" fill-opacity="0.9"/>
-      <text x="120" y="151" font-size="11.5" font-weight="800" fill="#0369A1" text-anchor="end">Cpp</text>
-
-      <!-- 2. Cm en el Centro de Flotación F (x=362: y=129 a y=208) -->
-      <circle cx="362" cy="129" r="3.5" fill="#0F172A"/>
-      <line x1="362" y1="131" x2="362" y2="206" stroke="#0F172A" stroke-width="1.6" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <text x="354" y="172" font-size="11.5" font-weight="800" fill="#0F172A" text-anchor="end">Cm (F)</text>
-
-      <!-- 3. Cpm en la Perpendicular Media Pm (x=410: y=133 a y=208) -->
-      <line x1="410" y1="135" x2="410" y2="206" stroke="#0284C7" stroke-width="1.6" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <text x="418" y="172" font-size="11.5" font-weight="800" fill="#0369A1">Cpm</text>
-
-      <!-- 4. Francobordo en Pm (y=70 a y=133) -->
-      <line x1="410" y1="72" x2="410" y2="131" stroke="#D97706" stroke-width="2" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <text x="418" y="102" font-size="11" font-weight="700" fill="#B45309">Francobordo</text>
-
-      <!-- 5. Cpr (en Ppr: y=156 a y=208) -->
-      <line x1="690" y1="158" x2="690" y2="206" stroke="#0284C7" stroke-width="1.8" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <text x="698" y="186" font-size="11.5" font-weight="800" fill="#0369A1">Cpr</text>
-
-      <!-- 6. Asiento A = Cpp - Cpr (y=110 a y=156 en proa) -->
-      <line x1="728" y1="112" x2="728" y2="154" stroke="#DC2626" stroke-width="1.8" marker-start="url(#arrU)" marker-end="url(#arrD)"/>
-      <text x="736" y="137" font-size="12" font-weight="800" fill="#DC2626">A</text>
-
-      <text x="410" y="276" font-size="13" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.9 Calados, asiento y francobordo</text>
-    </svg></div>""", height=295)
+    st.markdown("""<div class="upc-doc">
+<p class="upc-p">En el quebranto el calado por semisuma será mayor que el calado leído en la escala de la perpendicular media, y en el arrufo será menor.</p>
+<p class="upc-p"><i>Calado medio (C<sub>m</sub>).</i> Es el calado correspondiente a la vertical del centro de flotación (F). El <b>francobordo</b> es la distancia vertical medida en el costado desde la cubierta de francobordo hasta la flotación.</p>
+</div>""", unsafe_allow_html=True)
+    st.markdown('<div id="fig-1-9" style="scroll-margin-top: 24px;"></div>''', unsafe_allow_html=True)
+    from core.libro.fig19_sim import render_fig19
+    render_fig19()
 
     st.markdown("""<div class="upc-doc">
 <p class="upc-p"><b>Escalas de calados (<a href="#fig-1-10" class="fig-link">Fig. 1.10</a>):</b> Las escalas métricas llevan números pares en decímetros cuya altura es de <b>1 dm (10 cm)</b> (si el agua toca el pie del número 22, el calado es 2,20 m; si lo cubre hasta la mitad, 2,25 m; si lo rebasa por arriba, 2,30 m). Las escalas anglosajonas llevan números romanos en pies cuya altura es de <b>6 pulgadas (½ pie)</b> (1' = 12" = 30,48 cm; 1" = 2,54 cm).</p>
 </div>
 <div id="fig-1-10" style="scroll-margin-top: 24px;"></div>""", unsafe_allow_html=True)
-    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:6px 0 18px 0;">
-    <svg viewBox="0 0 820 265" width="100%" height="260" xmlns="http://w3.org">
-      <rect width="820" height="265" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:6px 0 18px 0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+      <span style="font-size:11.5px;font-weight:800;color:#0F172A;letter-spacing:0.04em;">LECTURA INTERACTIVA DE CALADOS EN PROA (Proporción Real 1:1)</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label style="font-size:11.5px;font-weight:700;color:#0284C7;">Nivel de agua:</label>
+        <input id="c10-slider" type="range" min="1.95" max="3.25" step="0.01" value="2.30" style="width:170px;accent-color:#0284C7;cursor:pointer;">
+        <span id="c10-val" style="font-size:12px;font-weight:800;color:#0284C7;min-width:54px;">2,30 m</span>
+      </div>
+    </div>
+    <div id="c10-display" style="background:#E0F2FE;border:1px solid #0284C7;border-radius:6px;padding:6px 12px;margin-bottom:8px;font-size:11.5px;font-weight:700;color:#0369A1;text-align:center;"></div>
+    <svg id="c10-svg" viewBox="0 0 820 305" width="100%" height="300" xmlns="http://w3.org" style="cursor:ns-resize;user-select:none;">
+      <text x="210" y="18" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle">ESCALA MÉTRICA EN PROA (1 dm = 11 px)</text>
+      <path d="M 45,34 L 318,34 L 256,172 L 45,172 Z" fill="#1E293B"/>
+      <line x1="45" y1="50" x2="311" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+      <path d="M 45,172 L 256,172 L 245,212 Q 276,228 266,246 L 45,246 Z" fill="#8B1E24"/>
+      <g id="c10-m-marks"></g>
 
-      <!-- Plancha 1: Escala Métrica sobre casco rojo patente (#8B1E24) -->
-      <rect x="115" y="20" width="265" height="190" fill="#8B1E24" rx="8" stroke="#5C1116" stroke-width="1.5"/>
-      <text x="247" y="40" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.04em">ESCALA MÉTRICA (Número = 10 cm)</text>
+      <line x1="408" y1="14" x2="408" y2="255" stroke="#CBD5E1" stroke-dasharray="4,4"/>
 
-      <!-- Números pares en blanco puro con altura proporcional a 10 cm -->
-      <g fill="#FFFFFF" font-weight="800">
-        <text x="155" y="76" font-size="20">26</text><rect x="195" y="61" width="58" height="15"/><text x="262" y="73" font-size="10.5" font-weight="600" fill="#FDE68A">2,60 – 2,70 m</text>
-        <text x="155" y="112" font-size="20">24</text><rect x="195" y="97" width="58" height="15"/><text x="262" y="109" font-size="10.5" font-weight="600" fill="#FDE68A">2,40 – 2,50 m</text>
-        <text x="155" y="148" font-size="20">22</text><rect x="195" y="133" width="58" height="15"/><text x="262" y="145" font-size="10.5" font-weight="700" fill="#BAE6FD">← 2,25 m (mitad)</text>
-        <text x="155" y="184" font-size="20">20</text><rect x="195" y="169" width="58" height="15"/><text x="262" y="181" font-size="10.5" font-weight="600" fill="#FDE68A">2,00 – 2,10 m</text>
-      </g>
+      <text x="615" y="18" font-size="10.5" font-weight="800" fill="#0F172A" text-anchor="middle">ESCALA INGLESA EN PROA (6" = 11 px)</text>
+      <path d="M 435,34 L 708,34 L 646,172 L 435,172 Z" fill="#1E293B"/>
+      <line x1="435" y1="50" x2="701" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+      <path d="M 435,172 L 646,172 L 635,212 Q 666,228 656,246 L 435,246 Z" fill="#8B1E24"/>
+      <g id="c10-i-marks"></g>
 
-      <!-- Plancha 2: Escala Anglosajona sobre casco rojo patente (#8B1E24) -->
-      <rect x="435" y="20" width="275" height="190" fill="#8B1E24" rx="8" stroke="#5C1116" stroke-width="1.5"/>
-      <text x="572" y="40" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.04em">ESCALA INGLESA (Número = 6")</text>
+      <path id="c10-water-fill" fill="#0284C7" fill-opacity="0.24"/>
+      <path id="c10-water-line" fill="none" stroke="#0284C7" stroke-width="2"/>
 
-      <g fill="#FFFFFF" font-weight="800">
-        <text x="458" y="76" font-size="17">XXIII</text><rect x="518" y="62" width="56" height="14"/><text x="582" y="73" font-size="10.5" font-weight="600" fill="#FDE68A">23' 00" – 23' 06"</text>
-        <text x="458" y="112" font-size="17">XXII</text><rect x="518" y="98" width="56" height="14"/><text x="582" y="109" font-size="10.5" font-weight="600" fill="#FDE68A">22' 00" – 22' 06"</text>
-        <text x="458" y="148" font-size="17">XXI</text><rect x="518" y="134" width="56" height="14"/><text x="582" y="145" font-size="10.5" font-weight="700" fill="#BAE6FD">← 21' 03" (mitad)</text>
-        <text x="458" y="184" font-size="17">XX</text><rect x="518" y="170" width="56" height="14"/><text x="582" y="181" font-size="10.5" font-weight="600" fill="#FDE68A">20' 00" – 20' 06"</text>
-      </g>
-
-      <!-- Agua salada azul super transparente con olitas finas y rizaditas -->
-      <path d="M 95,141 Q 102,139 109,141 Q 116,143 123,141 Q 130,139 137,141 Q 144,143 151,141 Q 158,139 165,141 Q 172,143 179,141 Q 186,139 193,141 Q 200,143 207,141 Q 214,139 221,141 Q 228,143 235,141 Q 242,139 249,141 Q 256,143 263,141 Q 270,139 277,141 Q 284,143 291,141 Q 298,139 305,141 Q 312,143 319,141 Q 326,139 333,141 Q 340,143 347,141 Q 354,139 361,141 Q 368,143 375,141 Q 382,139 389,141 Q 396,143 403,141 Q 410,139 417,141 Q 424,143 431,141 Q 438,139 445,141 Q 452,143 459,141 Q 466,139 473,141 Q 480,143 487,141 Q 494,139 501,141 Q 508,143 515,141 Q 522,139 529,141 Q 536,143 543,141 Q 550,139 557,141 Q 564,143 571,141 Q 578,139 585,141 Q 592,143 599,141 Q 606,139 613,141 Q 620,143 627,141 Q 634,139 641,141 Q 648,143 655,141 Q 662,139 669,141 Q 676,143 683,141 Q 690,139 697,141 Q 704,143 711,141 Q 718,139 725,141 Q 732,143 739,141 L 725,216 L 95,216 Z" fill="#0284C7" fill-opacity="0.24"/>
-      <path d="M 95,141 Q 102,139 109,141 Q 116,143 123,141 Q 130,139 137,141 Q 144,143 151,141 Q 158,139 165,141 Q 172,143 179,141 Q 186,139 193,141 Q 200,143 207,141 Q 214,139 221,141 Q 228,143 235,141 Q 242,139 249,141 Q 256,143 263,141 Q 270,139 277,141 Q 284,143 291,141 Q 298,139 305,141 Q 312,143 319,141 Q 326,139 333,141 Q 340,143 347,141 Q 354,139 361,141 Q 368,143 375,141 Q 382,139 389,141 Q 396,143 403,141 Q 410,139 417,141 Q 424,143 431,141 Q 438,139 445,141 Q 452,143 459,141 Q 466,139 473,141 Q 480,143 487,141 Q 494,139 501,141 Q 508,143 515,141 Q 522,139 529,141 Q 536,143 543,141 Q 550,139 557,141 Q 564,143 571,141 Q 578,139 585,141 Q 592,143 599,141 Q 606,139 613,141 Q 620,143 627,141 Q 634,139 641,141 Q 648,143 655,141 Q 662,139 669,141 Q 676,143 683,141 Q 690,139 697,141 Q 704,143 711,141 Q 718,139 725,141 Q 732,143 739,141" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
-      <path d="M 115,162 Q 122,161 129,162 Q 136,163 143,162 Q 150,161 157,162 Q 164,163 171,162 Q 178,161 185,162 Q 192,163 199,162 Q 206,161 213,162 Q 220,163 227,162 Q 234,161 241,162 Q 248,163 255,162 Q 262,161 269,162 Q 276,163 283,162 Q 290,161 297,162 Q 304,163 311,162 Q 318,161 325,162 Q 332,163 339,162 Q 346,161 353,162 Q 360,163 367,162 Q 374,161 381,162 Q 388,163 395,162 Q 402,161 409,162 Q 416,163 423,162 Q 430,161 437,162 Q 444,163 451,162 Q 458,161 465,162 Q 472,163 479,162 Q 486,161 493,162 Q 500,163 507,162 Q 514,161 521,162 Q 528,163 535,162 Q 542,161 549,162 Q 556,163 563,162 Q 570,161 577,162 Q 584,163 591,162 Q 598,161 605,162 Q 612,163 619,162 Q 626,161 633,162 Q 640,163 647,162 Q 654,161 661,162 Q 668,163 675,162 Q 682,161 689,162 Q 696,163 703,162" fill="none" stroke="#BAE6FD" stroke-width="1.1" stroke-opacity="0.75"/>
-
-      <text x="410" y="248" font-size="13" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.10 Escalas de calados (métrica e inglesa)</text>
-    </svg></div>""", height=270)
+      <text x="410" y="288" font-size="13" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.10 Lectura de las escalas de calados (métrica e inglesa)</text>
+    </svg>
+    <script>
+      const gM = document.getElementById("c10-m-marks"), gI = document.getElementById("c10-i-marks");
+      const rom = ["XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI"];
+      // Paso fino 1:1 -> 22 px = 2 dm = 1 pie (11 px altura del número + 11 px hueco)
+      for (let k = 0; k < 7; k++) {
+        const yBot = 224 - k * 22, yTop = yBot - 11;
+        const xM = 224 + k * 4.8, xI = 626 + k * 4.8;
+        const dm = 20 + k * 2, ft = 20 + k;
+        gM.innerHTML += `<text x="${xM}" y="${yBot}" fill="#FFF" font-weight="800" font-size="11.5" text-anchor="end">${dm}</text>` +
+          `<line x1="${xM+4}" y1="${yTop}" x2="368" y2="${yTop}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<line x1="${xM+4}" y1="${yBot}" x2="368" y2="${yBot}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<text x="330" y="${yTop-1.5}" font-size="8.2" font-weight="700" fill="#0F172A">${dm+1} dm</text>` +
+          `<text x="330" y="${yBot-1.5}" font-size="8.2" font-weight="700" fill="#0F172A">${dm} dm</text>`;
+        gI.innerHTML += `<text x="${xI}" y="${yBot}" fill="#FFF" font-weight="800" font-size="10.5" text-anchor="end">${rom[k]}</text>` +
+          `<line x1="${xI+4}" y1="${yTop}" x2="778" y2="${yTop}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<line x1="${xI+4}" y1="${yBot}" x2="778" y2="${yBot}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<text x="730" y="${yTop-1.5}" font-size="8.2" font-weight="700" fill="#0F172A">${ft}' 06"</text>` +
+          `<text x="730" y="${yBot-1.5}" font-size="8.2" font-weight="700" fill="#0F172A">${ft}' 00"</text>`;
+      }
+      const s10 = document.getElementById("c10-slider"), v10 = document.getElementById("c10-val"), d10 = document.getElementById("c10-display");
+      const wf = document.getElementById("c10-water-fill"), wl = document.getElementById("c10-water-line"), svg10 = document.getElementById("c10-svg");
+      function setCalado10(c) {
+        c = Math.max(1.95, Math.min(3.25, c));
+        s10.value = c.toFixed(2);
+        // 2.00 m -> y = 224; 110 px por metro = 11 px por dm
+        const y = 224 - (c - 2.00) * 110;
+        let wave = `M 35,${y.toFixed(1)}`;
+        for (let x = 35; x < 785; x += 28) {
+          wave += ` Q ${x+7},${(y-1.8).toFixed(1)} ${x+14},${y.toFixed(1)} Q ${x+21},${(y+1.8).toFixed(1)} ${x+28},${y.toFixed(1)}`;
+        }
+        wl.setAttribute("d", wave);
+        wf.setAttribute("d", `${wave} L 785,254 L 35,254 Z`);
+        const cm = Math.round(c * 100);
+        const totIn = c * 39.3701;
+        const ftEq = Math.floor(totIn / 12), inEq = (totIn % 12).toFixed(1).replace(".", ",");
+        const totInI = Math.round((20 + (c - 2.00) * 5) * 12);
+        const ftI = Math.floor(totInI / 12), inI = totInI % 12;
+        const cStr = c.toFixed(2).replace(".", ",");
+        v10.textContent = `${cStr} m`;
+        d10.innerHTML = `Métrica: <b>${cStr} m</b> (<b>${cm} cm</b>) &nbsp;|&nbsp; Equivalencia real: <b>${ftEq}' ${inEq}"</b> &nbsp;|&nbsp; Escala derecha: <b>${ftI}' ${String(inI).padStart(2,"0")}"</b>`;
+      }
+      setCalado10(2.30);
+      s10.addEventListener("input", () => setCalado10(parseFloat(s10.value)));
+      let drag10 = false;
+      svg10.addEventListener("mousedown", e => { drag10 = true; move10(e); });
+      window.addEventListener("mouseup", () => drag10 = false);
+      svg10.addEventListener("mousemove", e => { if (drag10) move10(e); });
+      function move10(e) {
+        const pt = svg10.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const ySvg = pt.matrixTransform(svg10.getScreenCTM().inverse()).y;
+        setCalado10(2.00 + (224 - ySvg) / 110);
+      }
+    </script>
+    </div>""", height=400)
 
     st.markdown("""<div class="upc-doc">
 <div class="upc-sec">1.10 &nbsp; Coeficientes de formas o de afinamiento</div>
 <p class="upc-p">Para expresar numéricamente la finura o plenitud de formas de una carena se comparan sus volúmenes y áreas reales (tomados de trazado) con prismas y rectángulos circunscritos:</p>
 <p class="upc-p"><b>1. Coeficiente de afinamiento cúbico o de bloque (K<sub>b</sub>, δ):</b> Relación entre el volumen de carena ∇ y el volumen del paralelepípedo circunscrito E · M · C (<a href="#fig-1-11" class="fig-link">Fig. 1.11</a>).</p>
 </div>""", unsafe_allow_html=True)
-    _eq(r"K_b = \delta = \frac{\nabla}{E \cdot M \cdot C}", "1.12")
+    _eq(r"\small K_b = \delta = \frac{\text{Volumen de la carena}}{\text{vol. prisma rectangular}} = \frac{\nabla}{E \cdot M \cdot C}", "1.12")
+    st.markdown('<div id="fig-1-11" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
+    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:4px 0 14px 0;">
+    <svg viewBox="0 0 820 205" width="100%" height="200" xmlns="http://w3.org">
+      <rect width="820" height="205" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+      <polygon points="180,46 530,22 615,58 265,82" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-dasharray="4,3"/>
+      <polygon points="265,82 615,58 615,134 265,158" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-dasharray="4,3"/>
+      <polygon points="180,46 265,82 265,158 180,122" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-dasharray="4,3"/>
+      <path d="M 192,58 Q 405,38 608,58 Q 545,126 272,150 Q 210,126 192,58 Z" fill="#8B1E24" fill-opacity="0.34" stroke="#8B1E24" stroke-width="2"/>
+      <text x="415" y="102" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">∇</text>
+      <text x="445" y="158" font-size="11.5" font-weight="800" fill="#0369A1">E</text>
+      <text x="212" y="148" font-size="11.5" font-weight="800" fill="#0369A1">M</text>
+      <text x="625" y="102" font-size="11.5" font-weight="800" fill="#0369A1">C</text>
+      <text x="410" y="190" font-size="12.5" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.11 Coeficiente de afinamiento cúbico o de bloque (δ)</text>
+    </svg></div>""", height=205)
 
     st.markdown("""<div class="upc-doc">
 <p class="upc-p"><b>2. Coeficiente de afinamiento superficial o de flotación (K<sub>s</sub>, α):</b> Relación entre la superficie de flotación S<sub>F</sub> y el área del rectángulo circunscrito E · M (<a href="#fig-1-12" class="fig-link">Fig. 1.12</a>).</p>
 </div>""", unsafe_allow_html=True)
-    _eq(r"K_s = \alpha = \frac{S_F}{E \cdot M}", "1.13")
+    _eq(r"\small K_s = \alpha = \frac{\text{Superficie de flotación}}{\text{Eslora} \times \text{Manga}} = \frac{S_F}{E \cdot M}", "1.13")
+    st.markdown('<div id="fig-1-12" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
+    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:4px 0 14px 0;">
+    <svg viewBox="0 0 820 175" width="100%" height="170" xmlns="http://w3.org">
+      <rect width="820" height="175" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+      <rect x="200" y="34" width="420" height="86" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-dasharray="4,3"/>
+      <path d="M 206,77 Q 206,36 310,36 L 470,36 Q 555,38 620,77 Q 555,116 470,118 L 310,118 Q 206,118 206,77 Z" fill="#38BDF8" fill-opacity="0.38" stroke="#0284C7" stroke-width="2"/>
+      <text x="410" y="82" font-size="13" font-weight="800" fill="#0369A1" text-anchor="middle">SF</text>
+      <text x="410" y="136" font-size="11.5" font-weight="800" fill="#0369A1" text-anchor="middle">E</text>
+      <text x="630" y="82" font-size="11.5" font-weight="800" fill="#0369A1">M</text>
+      <text x="410" y="162" font-size="12.5" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.12 Coeficiente de afinamiento superficial o de flotación (α)</text>
+    </svg></div>""", height=175)
 
     st.markdown("""<div class="upc-doc">
 <p class="upc-p"><b>3. Coeficiente de afinamiento de la cuaderna maestra (K<sub>m</sub>, β):</b> Relación entre el área sumergida de la cuaderna maestra S<sub>m</sub> y el rectángulo M · C (<a href="#fig-1-13" class="fig-link">Fig. 1.13</a>).</p>
 </div>""", unsafe_allow_html=True)
-    _eq(r"K_m = \beta = \frac{S_m}{M \cdot C}", "1.14")
+    _eq(r"\small K_m = \beta = \frac{\text{Superficie de la maestra}}{\text{Manga} \times \text{Calado}} = \frac{S_m}{M \cdot C}", "1.14")
+    st.markdown('<div id="fig-1-13" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
+    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:4px 0 14px 0;">
+    <svg viewBox="0 0 820 185" width="100%" height="180" xmlns="http://w3.org">
+      <rect width="820" height="185" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+      <rect x="310" y="28" width="200" height="106" fill="#10B981" fill-opacity="0.06" stroke="#059669" stroke-dasharray="4,3"/>
+      <path d="M 310,28 L 510,28 L 510,104 Q 510,134 475,134 L 345,134 Q 310,134 310,104 Z" fill="#10B981" fill-opacity="0.34" stroke="#047857" stroke-width="2"/>
+      <text x="410" y="86" font-size="13" font-weight="800" fill="#064E3B" text-anchor="middle">Sm</text>
+      <text x="410" y="150" font-size="11.5" font-weight="800" fill="#047857" text-anchor="middle">M</text>
+      <text x="520" y="86" font-size="11.5" font-weight="800" fill="#047857">C</text>
+      <text x="410" y="172" font-size="12.5" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.13 Coeficiente de afinamiento de la cuaderna maestra (β)</text>
+    </svg></div>""", height=185)
 
     st.markdown("""<div class="upc-doc">
 <p class="upc-p"><b>4. Coeficiente de afinamiento cilíndrico o prismático (K<sub>p</sub>, φ):</b> Relación entre el volumen de carena ∇ y el volumen del cilindro de base la cuaderna maestra sumergida y altura la eslora S<sub>m</sub> · E (<a href="#fig-1-14" class="fig-link">Fig. 1.14</a>), desglosable en cuerpo de popa y cuerpo de proa, además del <b>coeficiente prismático vertical (φ<sub>v</sub>)</b>:</p>
 </div>""", unsafe_allow_html=True)
-    _eq(r"K_p = \varphi = \frac{\nabla}{S_m \cdot E}", "1.15")
-    _eq(r"\varphi = \frac{\delta}{\beta}", "1.16")
-    _eq(r"\varphi_{\text{popa}} = \frac{\nabla_{\text{popa}}}{S_m \cdot \frac{1}{2}E}", "1.17")
-    _eq(r"\varphi_{\text{proa}} = \frac{\nabla_{\text{proa}}}{S_m \cdot \frac{1}{2}E}", "1.18")
-    _eq(r"\varphi_v = \frac{\nabla}{S_F \cdot C}", "1.19")
-    st.markdown('<div id="fig-1-11" style="scroll-margin-top: 24px;"></div><div id="fig-1-12" style="scroll-margin-top: 24px;"></div><div id="fig-1-13" style="scroll-margin-top: 24px;"></div><div id="fig-1-14" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
-    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:6px 0 18px 0;">
-    <svg viewBox="0 0 820 350" width="100%" height="345" xmlns="http://w3.org">
-      <rect width="820" height="350" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
-      <!-- Fig 1.11 Coeficiente de Bloque (arriba izquierda) -->
-      <polygon points="65,48 295,28 355,58 125,78" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-dasharray="3,2"/>
-      <polygon points="125,78 355,58 355,118 125,138" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-dasharray="3,2"/>
-      <polygon points="65,48 125,78 125,138 65,108" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-dasharray="3,2"/>
-      <path d="M 75,58 Q 215,42 348,58 Q 305,112 130,132 Q 88,112 75,58 Z" fill="#8B1E24" fill-opacity="0.36" stroke="#8B1E24" stroke-width="1.8"/>
-      <text x="210" y="158" font-size="12" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.11 Coeficiente de bloque (δ)</text>
-
-      <!-- Fig 1.12 Coeficiente Superficial (arriba derecha) -->
-      <polygon points="465,62 695,42 755,72 525,92" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-dasharray="3,2"/>
-      <path d="M 472,66 Q 610,46 748,72 Q 610,94 472,66 Z" fill="#38BDF8" fill-opacity="0.45" stroke="#0284C7" stroke-width="2"/>
-      <text x="610" y="88" font-size="11" font-weight="800" fill="#0369A1" text-anchor="middle">SF</text>
-      <text x="610" y="158" font-size="12" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.12 Coeficiente de flotación (α)</text>
-
-      <!-- Fig 1.13 Coeficiente de Cuaderna Maestra (abajo izquierda) -->
-      <rect x="125" y="192" width="170" height="96" fill="#10B981" fill-opacity="0.08" stroke="#059669" stroke-dasharray="4,3"/>
-      <path d="M 125,192 L 295,192 L 295,260 Q 295,288 265,288 L 155,288 Q 125,288 125,260 Z" fill="#10B981" fill-opacity="0.38" stroke="#047857" stroke-width="2"/>
-      <text x="210" y="246" font-size="12" font-weight="800" fill="#064E3B" text-anchor="middle">Sm</text>
-      <text x="210" y="324" font-size="12" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.13 Coeficiente de maestra (β)</text>
-
-      <!-- Fig 1.14 Coeficiente Prismático (abajo derecha) -->
-      <path d="M 465,205 L 525,235 L 525,282 Q 525,296 510,296 L 478,296 Q 465,296 465,282 Z" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="1.5"/>
-      <path d="M 685,185 L 745,215 L 745,262 Q 745,276 730,276 L 698,276 Q 685,276 685,262 Z" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="1.5"/>
-      <line x1="465" y1="205" x2="685" y2="185" stroke="#D97706" stroke-dasharray="3,2"/>
-      <line x1="525" y1="235" x2="745" y2="215" stroke="#D97706" stroke-dasharray="3,2"/>
-      <line x1="510" y1="296" x2="730" y2="276" stroke="#D97706" stroke-dasharray="3,2"/>
-      <path d="M 480,218 Q 610,198 738,215 Q 695,266 525,286 Q 492,265 480,218 Z" fill="#8B1E24" fill-opacity="0.34" stroke="#8B1E24" stroke-width="1.8"/>
-      <text x="610" y="324" font-size="12" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.14 Coeficiente prismático (φ)</text>
-    </svg></div>""", height=355)
+    _eq(r"\small K_p = \varphi = \frac{\text{Volumen sumergido}}{\text{Superficie maestra} \times \text{Eslora}} = \frac{\nabla}{S_m \cdot E}", "1.15")
+    st.markdown('<div class="upc-doc"><p class="upc-p">Relación entre los coeficientes φ, δ, β:</p></div>', unsafe_allow_html=True)
+    _eq(r"\varphi = \frac{\nabla}{S_m \cdot E} = \frac{\delta \cdot E \cdot M \cdot C}{\beta \cdot M \cdot C \cdot E} = \frac{\delta}{\beta}", "1.16")
+    _eq(r"\varphi_{\text{popa}} = \frac{\nabla_{\text{popa}}}{S_m \cdot \frac{1}{2}E} = \frac{\delta_{\text{popa}}}{\beta}", "1.17")
+    _eq(r"\varphi_{\text{proa}} = \frac{\nabla_{\text{proa}}}{S_m \cdot \frac{1}{2}E} = \frac{\delta_{\text{proa}}}{\beta}", "1.18")
+    _eq(r"\varphi_v = \frac{\nabla}{S_F \cdot C} = \frac{\delta \cdot E \cdot M \cdot C}{\alpha \cdot E \cdot M \cdot C} = \frac{\delta}{\alpha}", "1.19")
+    st.markdown('<div id="fig-1-14" style="scroll-margin-top: 24px;"></div>', unsafe_allow_html=True)
+    components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:4px 0 14px 0;">
+    <svg viewBox="0 0 820 205" width="100%" height="200" xmlns="http://w3.org">
+      <rect width="820" height="205" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+      <path d="M 185,54 L 265,86 L 265,136 Q 265,152 248,152 L 202,152 Q 185,152 185,136 Z" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="1.6"/>
+      <path d="M 535,30 L 615,62 L 615,112 Q 615,128 598,128 L 552,128 Q 535,128 535,112 Z" fill="#F59E0B" fill-opacity="0.22" stroke="#D97706" stroke-width="1.6"/>
+      <line x1="185" y1="54" x2="535" y2="30" stroke="#D97706" stroke-dasharray="4,3"/>
+      <line x1="265" y1="86" x2="615" y2="62" stroke="#D97706" stroke-dasharray="4,3"/>
+      <line x1="248" y1="152" x2="598" y2="128" stroke="#D97706" stroke-dasharray="4,3"/>
+      <path d="M 200,66 Q 405,46 608,62 Q 545,122 265,144 Q 214,122 200,66 Z" fill="#8B1E24" fill-opacity="0.34" stroke="#8B1E24" stroke-width="2"/>
+      <text x="225" y="114" font-size="11.5" font-weight="800" fill="#B45309" text-anchor="middle">Sm</text>
+      <text x="415" y="102" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">∇</text>
+      <text x="445" y="154" font-size="11.5" font-weight="800" fill="#B45309">E</text>
+      <text x="410" y="190" font-size="12.5" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.14 Coeficiente de afinamiento cilíndrico o prismático (φ)</text>
+    </svg></div>""", height=205)
 
     st.markdown("""<div class="upc-doc">
 <div class="upc-sec">1.11 &nbsp; Plano de formas</div>
-<p class="upc-p">Conjunto de tres planos sobre los que se proyectan las formas del casco: longitudinal (muestra el <b>arrufo</b> de cubierta, curvatura longitudinal más elevada en proa y popa), horizontal (líneas de agua) y transversal (secciones transversales o cuadernas, mostrando la <b>brusca</b> de cubierta y la <b>astilla muerta</b> del fondo, <a href="#fig-1-15" class="fig-link">Fig. 1.15</a>):</p>
+<p class="upc-p"><i>Plano de formas.</i> Como plano de formas o plano de trazado se entiende el conjunto de planos sobre los cuales se representan las formas del casco del buque (<b>Fig. 2.4</b>, del capítulo siguiente). Los planos de referencia son el longitudinal, el horizontal y el transversal.</p>
+<p class="upc-p">En el plano longitudinal se representan las intersecciones de planos paralelos al diametral con el casco. Cuando la línea que representa a la cubierta está más elevada en la proa y en la popa que en el centro, se dice que la cubierta tiene <b>arrufo</b>, siendo su misión evitar en lo posible que el agua embarque por los extremos, principalmente por la proa.</p>
+<p class="upc-p">En el plano horizontal se proyectan las líneas de agua que resultan de la intersección de los planos de las distintas flotaciones con el casco.</p>
+<p class="upc-p">En el plano transversal, se trazan las intersecciones de las secciones transversales o cuadernas con el casco. A la sección transversal de mayor área se le denomina aquí cuaderna maestra y suele coincidir con la sección transversal media.</p>
+<p class="upc-p">Se define como <b>brusca</b>, en una sección transversal, a la curvatura de la cubierta con pendiente del centro hacia los costados. Tiene una doble misión: desalojar rápidamente el agua embarcada y aumentar la resistencia longitudinal del buque.</p>
+<p class="upc-p" style="margin-bottom:18px;"><i>Astilla muerta.</i> El fondo del buque puede no ser plano. Si desde la quilla trazamos una tangente al fondo y una línea horizontal, el ángulo que forman es el <b>ángulo de astilla muerta</b> (<a href="#fig-1-15" class="fig-link">Fig. 1.15</a>). También puede definirse por la elevación de la tangente al fondo sobre la línea horizontal medida en la prolongación del costado:</p>
 </div>""", unsafe_allow_html=True)
     _eq(r"\tan \alpha = \frac{a}{M / 2}", "1.20")
 
@@ -820,20 +835,37 @@ html { scroll-behavior: smooth; }
     components.html("""<div style="font-family:'Plus Jakarta Sans',sans-serif;margin:6px 0 18px 0;">
     <svg viewBox="0 0 820 265" width="100%" height="260" xmlns="http://w3.org">
       <rect width="820" height="265" fill="#F8FAFC" rx="12" stroke="#E2E8F0"/>
+      <!-- Izquierda: Astilla muerta y brusca -->
       <line x1="210" y1="24" x2="210" y2="215" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="5,3"/><text x="210" y="18" font-size="13" font-weight="800" text-anchor="middle">℄</text>
       <path d="M 95,68 Q 210,48 325,68 L 325,168 L 210,192 L 95,168 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
       <line x1="80" y1="68" x2="340" y2="68" stroke="#64748B" stroke-dasharray="3,2"/><text x="255" y="54" font-size="10" font-weight="700" fill="#0369A1">Brusca</text>
       <line x1="80" y1="192" x2="345" y2="192" stroke="#0F172A" stroke-width="1.5"/><text x="125" y="206" font-size="10.5" font-weight="700">Línea base</text>
       <line x1="325" y1="168" x2="325" y2="192" stroke="#DC2626" stroke-width="2"/><text x="333" y="184" font-size="11" font-weight="800" fill="#DC2626">a</text>
       <text x="275" y="187" font-size="11" font-weight="700" fill="#DC2626">α</text>
-      <line x1="440" y1="115" x2="765" y2="115" stroke="#0F172A" stroke-width="1.6"/>
-      <line x1="602" y1="30" x2="602" y2="205" stroke="#0F172A" stroke-width="1.6"/>
-      <text x="602" y="24" font-size="12" font-weight="800" text-anchor="middle">⊗ / ℄ (+Z arriba)</text>
-      <text x="445" y="108" font-size="11" font-weight="700" fill="#DC2626">Proa (–) / Br (–)</text>
-      <text x="760" y="108" font-size="11" font-weight="700" fill="#059669" text-anchor="end">Popa (+) / Er (+)</text>
-      <circle cx="668" cy="72" r="5" fill="#0284C7" stroke="#0F172A" stroke-width="1.5"/><text x="678" y="76" font-size="12" font-weight="800" fill="#0284C7">G</text>
-      <line x1="602" y1="72" x2="668" y2="72" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/><text x="635" y="66" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">+⊗G / +℄G</text>
-      <line x1="668" y1="72" x2="668" y2="115" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="4,2"/><text x="675" y="98" font-size="10.5" font-weight="700" fill="#0369A1">+KG</text>
+
+      <!-- Derecha: Convenio oficial de signos simétrico (+G y –G') -->
+      <line x1="435" y1="115" x2="775" y2="115" stroke="#0F172A" stroke-width="1.6"/>
+      <line x1="605" y1="28" x2="605" y2="205" stroke="#0F172A" stroke-width="1.6"/>
+      <text x="605" y="21" font-size="11.5" font-weight="800" text-anchor="middle">⊗ / ℄ (+Z arriba)</text>
+      <text x="438" y="108" font-size="10.5" font-weight="700" fill="#DC2626">Proa (–) / Br (–)</text>
+      <text x="772" y="108" font-size="10.5" font-weight="700" fill="#059669" text-anchor="end">Popa (+) / Er (+)</text>
+
+      <!-- Ejemplo Positivo G (cuadrante superior derecho) -->
+      <circle cx="675" cy="70" r="5" fill="#059669" stroke="#0F172A" stroke-width="1.5"/>
+      <text x="685" y="74" font-size="12" font-weight="800" fill="#047857">G (+)</text>
+      <line x1="605" y1="70" x2="675" y2="70" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="640" y="63" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">+⊗G / +℄G</text>
+      <line x1="675" y1="70" x2="675" y2="115" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="681" y="96" font-size="10" font-weight="700" fill="#0369A1">+Z</text>
+
+      <!-- Ejemplo Simétrico Negativo G' (cuadrante inferior izquierdo) -->
+      <circle cx="535" cy="160" r="5" fill="#DC2626" stroke="#0F172A" stroke-width="1.5"/>
+      <text x="525" y="164" font-size="12" font-weight="800" fill="#DC2626" text-anchor="end">G' (–)</text>
+      <line x1="605" y1="160" x2="535" y2="160" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="570" y="174" font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">–⊗G' / –℄G'</text>
+      <line x1="535" y1="115" x2="535" y2="160" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <text x="529" y="142" font-size="10" font-weight="700" fill="#DC2626" text-anchor="end">–Z</text>
+
       <text x="410" y="248" font-size="13" font-style="italic" font-weight="700" fill="#0F172A" text-anchor="middle" font-family="'STIX Two Text',Georgia,serif">Fig. 1.15 Astilla muerta, brusca y convenio de signos</text>
     </svg></div>""", height=270)
 
@@ -841,3 +873,5 @@ html { scroll-behavior: smooth; }
 <div class="upc-sec">1.13 &nbsp; Curvas hidrostáticas (CH)</div>
 <p class="upc-p">Son gráficas o tablas numéricas calculadas por el astillero para el buque adrizado en su asiento de construcción en las que, entrando con el <b>calado medio (C<sub>m</sub>)</b>, se leen directamente el desplazamiento (Δ), volumen de carena (∇), coordenadas del centro de carena (KC, ⊗C), superficie de flotación (S<sub>F</sub>), centro de flotación (⊗F), toneladas por centímetro (T<sub>c</sub>), momento unitario (M<sub>u</sub>), radios y alturas metacéntricas (KM<sub>T</sub>, KM<sub>L</sub>) y los coeficientes de afinamiento (tal como figuran en el <b>Apéndice I</b> para los buques <i>Sirius</i> y <i>Echo</i>).</p>
 </div>""", unsafe_allow_html=True)
+
+    render_test_cap1()

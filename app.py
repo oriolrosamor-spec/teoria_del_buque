@@ -66,7 +66,7 @@ st.sidebar.markdown("---")
 st.sidebar.subheader("Buque de Referencia (Apéndice I)")
 buque = modo_vista = st.sidebar.radio(
     "Navegación:",
-    ["Suite de Cálculo y Formulario", "📖 Libro Online (Manual Teórico)"],
+    ["Suite de Cálculo y Formulario", "Libro Online (Manual Teórico)"],
     label_visibility="collapsed",
     key="nav_libro_sidebar"
 )
@@ -100,7 +100,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #64748B; font-size: 0.9rem; margin-bottom: 1.2rem;'>Basado en la obra de Joan Olivella Puig (Edicions UPC) | Apéndice I</p>", unsafe_allow_html=True)
 
-if modo_vista == "📖 Libro Online (Manual Teórico)":
+if modo_vista == "Libro Online (Manual Teórico)":
     renderizar_libro_online()
 else:
     tab_abaco, tab2, tab3, tab4, tab5 = st.tabs([
