@@ -64,14 +64,14 @@ else:
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("Buque de Referencia (Apéndice I)")
-buque = modo_vista = st.sidebar.radio(
+modo_vista = st.sidebar.radio(
     "Navegación:",
     ["Suite de Cálculo y Formulario", "Libro Online (Manual Teórico)"],
     label_visibility="collapsed",
     key="nav_libro_sidebar"
 )
 st.sidebar.markdown("---")
-st.sidebar.selectbox("Selecciona embarcación:", ["Buque Sirius", "Buque Echo"])
+buque = st.sidebar.selectbox("Selecciona embarcación:", ["Buque Sirius", "Buque Echo"])
 
 if buque == "Buque Sirius":
     df_ch = cargar_hidrostaticas("data/sirius_ch.csv")
@@ -103,13 +103,21 @@ st.markdown("<p style='text-align: center; color: #64748B; font-size: 0.9rem; ma
 if modo_vista == "Libro Online (Manual Teórico)":
     renderizar_libro_online()
 else:
-    tab_abaco, tab2, tab3, tab4, tab5 = st.tabs([
+    tab_planos, tab_abaco, tab2, tab3, tab4, tab5 = st.tabs([
+        "📐 Planos y Disposición",
         "Curvas Hidrostáticas",
         "Simulador de Calados y Asientos",
         "Condición de Carga, Calados Finales y Curva GZ",
         "Permiso de Río y Densidad",
         "Formulario"
     ])
+
+    with tab_planos:
+        if "Echo" in buque:
+            from core.plano_echo import render_plano_echo
+            render_plano_echo()
+        else:
+            st.info(f"Has seleccionado **{buque}**. El plano interactivo apaisado completo está disponible al seleccionar **Buque Echo (Tipo «E»)** en el menú de la izquierda.")
 
     with tab_abaco:
         renderizar_abaco_hidrostatico(buque, df_ch, c_verano)
