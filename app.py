@@ -103,8 +103,9 @@ st.markdown("<p style='text-align: center; color: #64748B; font-size: 0.9rem; ma
 if modo_vista == "Libro Online (Manual Teórico)":
     renderizar_libro_online()
 else:
-    tab_planos, tab_abaco, tab2, tab3, tab4, tab5 = st.tabs([
-        "📐 Planos y Disposición",
+    tab_planos, tab_formas, tab_abaco, tab2, tab3, tab4, tab5 = st.tabs([
+        "Disposición General",
+        "Plano de Formas",
         "Curvas Hidrostáticas",
         "Simulador de Calados y Asientos",
         "Condición de Carga, Calados Finales y Curva GZ",
@@ -119,7 +120,14 @@ else:
         else:
             st.info(f"Has seleccionado **{buque}**. El plano interactivo apaisado completo está disponible al seleccionar **Buque Echo (Tipo «E»)** en el menú de la izquierda.")
 
+    with tab_formas:
+        from core.plano_formas_graf import render_plano_formas_completo
+        render_plano_formas_completo(buque)
+
     with tab_abaco:
+        if "Echo" in buque:
+            from core.curvas_echo_a3 import render_curvas_echo_a3
+            render_curvas_echo_a3()
         renderizar_abaco_hidrostatico(buque, df_ch, c_verano)
 
     with tab2:

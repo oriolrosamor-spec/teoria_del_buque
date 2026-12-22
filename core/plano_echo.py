@@ -136,3 +136,93 @@ def render_plano_echo():
 </script>
 </div>"""
     components.html(html.replace("__B64__", b64).replace("__B64_P__", b64_p), height=845)
+    render_tabla_echo()
+
+import streamlit as st
+import pandas as pd
+
+DATOS_ECHO = [
+    ("CONDICIÓN ROSCA", "Buque en Rosca", "—", "3.050,000", "6,450", "19.672,500", "+9,500", "+28.975,000", "—", "—", "—"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 11", "70,000", "60,000", "0,600", "36,000", "+20,700", "+1.242,000", "-3,500", "-210,000", "40,0"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 12", "70,000", "60,000", "0,600", "36,000", "+20,700", "+1.242,000", "+3,500", "+210,000", "40,0"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 13", "105,000", "90,000", "0,750", "67,500", "+34,400", "+3.096,000", "-3,000", "-270,000", "30,0"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 14", "105,000", "90,000", "0,750", "67,500", "+34,400", "+3.096,000", "+3,000", "+270,000", "30,0"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 15", "43,000", "37,000", "7,700", "284,900", "+22,200", "+821,400", "-1,500", "-55,500", "1,7"),
+    ("COMBUSTIBLE G.O.", "Tanque nº 16", "43,000", "37,000", "7,700", "284,900", "+22,200", "+821,400", "+1,500", "+55,500", "1,7"),
+    ("LUBRICANTE", "Lubricante", "25,000", "20,000", "7,500", "150,000", "+28,300", "+566,000", "—", "—", "—"),
+    ("AGUA DULCE A.D.", "Tanque nº 7", "100,000", "100,000", "0,600", "60,000", "+7,800", "+780,000", "-4,000", "-400,000", "9,0"),
+    ("AGUA DULCE A.D.", "Tanque nº 8", "100,000", "100,000", "0,600", "60,000", "+7,800", "+780,000", "+4,000", "+400,000", "9,0"),
+    ("AGUA DULCE A.D.", "Tanque nº 9", "20,000", "20,000", "10,400", "208,000", "+24,000", "+480,000", "-5,100", "-102,000", "1,4"),
+    ("AGUA DULCE A.D.", "Tanque nº 10", "20,000", "20,000", "10,400", "208,000", "+24,000", "+480,000", "+5,100", "+102,000", "1,4"),
+    ("CONSUMOS", "Provisiones y Víveres", "—", "15,000", "7,700", "115,500", "+32,400", "+486,000", "—", "—", "—"),
+    ("CONSUMOS", "Tripulación y Efectos", "—", "5,000", "13,000", "65,000", "+38,400", "+192,000", "—", "—", "—"),
+    ("CARGA", "Bodega nº 1", "1.390,000", "700,000", "4,300", "3.010,000", "-32,000", "-22.400,000", "—", "—", "—"),
+    ("CARGA", "Bodega nº 2", "1.540,000", "770,000", "3,220", "2.580,000", "-18,400", "-14.168,000", "—", "—", "—"),
+    ("CARGA", "Bodega nº 3", "2.052,000", "1.026,000", "3,410", "3.499,000", "+12,000", "+12.312,000", "—", "—", "—"),
+    ("CARGA", "Entrepuente nº 1", "920,000", "460,000", "7,400", "3.404,000", "-35,000", "-16.100,000", "—", "—", "—"),
+    ("CARGA", "Entrepuente nº 2", "1.140,000", "660,000", "7,700", "5.082,000", "-13,000", "-8.580,000", "—", "—", "—"),
+    ("CARGA", "Entrepuente nº 3", "1.050,000", "530,000", "7,700", "4.081,000", "+12,800", "+6.784,000", "—", "—", "—"),
+    ("CARGA", "Deep Tank Central, Babor", "350,000", "175,000", "3,650", "638,700", "-3,300", "-577,500", "—", "—", "50,0"),
+    ("CARGA", "Deep Tank Central, Estribor", "350,000", "175,000", "3,650", "638,700", "-3,300", "-577,500", "—", "—", "50,0"),
+    ("DESPLAZ. VERANO", "Condición Desplazamiento Verano", "—", "8.200,000", "5,390", "44.198,000", "-0,030", "-246,000", "—", "—", "—"),
+    ("AGUA DE LASTRE A.L.", "Pique de Proa", "100,000", "102,500", "4,100", "420,660", "-50,000", "-5.130,000", "—", "—", "2,5"),
+    ("AGUA DE LASTRE A.L.", "Deep Tank Proa", "360,000", "369,300", "3,970", "1.466,000", "-44,700", "-16.507,700", "—", "—", "30,0"),
+    ("AGUA DE LASTRE A.L.", "Pique de Popa", "40,000", "41,040", "5,230", "214,630", "+51,500", "+2.113,560", "—", "—", "10,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 1", "90,000", "92,340", "0,650", "60,000", "-32,100", "-2.964,110", "+3,200", "+295,480", "45,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 2", "90,000", "92,340", "0,650", "60,000", "-32,100", "-2.964,110", "-3,200", "-295,480", "45,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 3", "130,000", "133,380", "0,600", "80,000", "-16,400", "-2.187,430", "+3,900", "+520,180", "110,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 4", "130,000", "133,380", "0,600", "80,000", "-16,400", "-2.187,430", "-3,900", "-520,180", "110,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 5", "60,000", "61,560", "0,600", "37,000", "-3,300", "-203,150", "+3,900", "+240,000", "50,0"),
+    ("AGUA DE LASTRE A.L.", "Tanque nº 6", "60,000", "61,560", "0,600", "37,000", "-3,300", "-203,150", "-3,900", "-240,000", "50,0"),
+]
+
+def render_tabla_echo():
+    st.markdown("""<style>
+@import url('https://googleapis.com');
+.upc-card { font-family:'STIX Two Text',Georgia,serif !important; margin-top:16px; margin-bottom:12px; padding:16px 20px; background:#FAFAFA; border:1px solid #CBD5E1; border-radius:10px; color:#1E293B; }
+.upc-card * { font-family:'STIX Two Text',Georgia,serif !important; }
+.upc-tbl-wrap { width:100%; overflow-x:visible; margin-top:8px; border:1px solid #CBD5E1; border-radius:8px; background:#FFFFFF; }
+.upc-tbl { width:100%; border-collapse:collapse; font-family:'STIX Two Text',Georgia,serif !important; font-size:0.88rem; line-height:1.4; }
+.upc-tbl th { background:#F1F5F9; color:#0F172A; font-weight:700; padding:8px 6px; text-align:center; border:1px solid #CBD5E1; font-size:0.82rem; }
+.upc-tbl td { padding:5px 7px; border:1px solid #E2E8F0; text-align:right; color:#1E293B; white-space:nowrap; }
+.upc-tbl td.txt-l { text-align:left; font-weight:600; }
+.upc-tbl td.grp { text-align:left; font-weight:700; color:#475569; font-size:0.80rem; }
+.upc-tbl tr:nth-child(even) { background:#FAFAFA; }
+.upc-tbl tr.tot-row { background:#F1F5F9 !important; font-weight:700; border-top:1.5px solid #94A3B8; border-bottom:1.5px solid #94A3B8; }
+</style>
+<div class="upc-card">
+  <div style="font-size:1.18rem;font-weight:700;color:#0F172A;margin-bottom:10px;border-bottom:1.5px solid #334155;padding-bottom:6px;">Capacidades, Centros de Gravedad y Momentos de Bodegas y Tanques — Buque Tipo «E»</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 24px;font-size:0.96rem;color:#334155;">
+    <div><span style="color:#475569;">Eslora entre perpendiculares:</span> <b style="color:#0F172A;">110,00 m</b></div>
+    <div><span style="color:#475569;">Manga de trazado:</span> <b style="color:#0F172A;">17,30 m</b></div>
+    <div><span style="color:#475569;">Puntal cubierta superior:</span> <b style="color:#0F172A;">8,90 m</b></div>
+    <div><span style="color:#475569;">Desplazamiento de verano:</span> <b style="color:#0F172A;">8.200,00 Tm</b></div>
+    <div><span style="color:#475569;">Peso muerto:</span> <b style="color:#0F172A;">5.150,00 Tm</b></div>
+    <div><span style="color:#475569;">Calado de verano:</span> <b style="color:#0F172A;">5,80 m</b></div>
+  </div>
+</div>""", unsafe_allow_html=True)
+
+    grupos = ["Todos"] + list(dict.fromkeys(r[0] for r in DATOS_ECHO))
+    sel = st.selectbox("Filtrar por compartimento / fluido:", grupos, key="filtro_tabla_echo")
+    filas = [r for r in DATOS_ECHO if sel == "Todos" or r[0] == sel]
+
+    th = """<tr>
+      <th style="text-align:left;">Grupo</th>
+      <th style="text-align:left;">Descripción</th>
+      <th>Cap.<br>(m³)</th>
+      <th>Peso<br>(Tm)</th>
+      <th>KG<br>(m)</th>
+      <th>Mom. Vert.<br>(Tm·m)</th>
+      <th>Dist. ⊗<br>(m)</th>
+      <th>Mom. Long.<br>(Tm·m)</th>
+      <th>Dist. ℄<br>(m)</th>
+      <th>Mom. Transv.<br>(Tm·m)</th>
+      <th>ΔGM libre<br>(mm)</th>
+    </tr>"""
+    trs = []
+    for r in filas:
+        cls = ' class="tot-row"' if "CONDICIÓN" in r[0] or "DESPLAZ." in r[0] else ""
+        tds = f'<td class="grp">{r[0]}</td><td class="txt-l">{r[1]}</td>' + "".join(f"<td>{c}</td>" for c in r[2:])
+        trs.append(f"<tr{cls}>{tds}</tr>")
+
+    st.markdown(f'<div class="upc-tbl-wrap"><table class="upc-tbl"><thead>{th}</thead><tbody>{"".join(trs)}</tbody></table></div>', unsafe_allow_html=True)
