@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Líneas de carga, capítulo 5</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.eq{max-width:720px;margin:18px auto;display:flex;align-items:center;gap:16px;font-size:1.12rem}.eq>span:first-child{flex:1;text-align:center;line-height:3.2}.eq .fr{vertical-align:middle;margin:0 4px}.eq small{display:inline-block;vertical-align:middle;border-left:2px solid #0F172A;padding-left:10px;text-align:left;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-style:italic;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid #0F172A;padding:0 8px 2px}.fr>span:last-child{padding:2px 8px 0}
+sub{font-size:.72em;line-height:0}.ind{padding-left:clamp(16px,6vw,48px)}ol.lib{max-width:720px;margin:8px auto;padding-left:26px}
+table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;font-family:inherit}table.lib td{border:0;text-align:left;padding:3px 20px 3px 0;white-space:normal;cursor:auto}
+.viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
+button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+math{font-family:'STIX Two Math','Cambria Math',math;font-size:1.06em}.eq{overflow-x:auto;overflow-y:hidden}.eq>span:first-child{line-height:normal}.eq math{display:inline-block}
+.eq+.eq{margin-top:8px}h3.sub{max-width:720px;margin:26px auto 4px;font-size:1.08rem;font-weight:700;color:#0F172A}h3.cur{font-weight:400;font-style:italic}
+.def{max-width:720px;margin:6px auto;display:grid;grid-template-columns:minmax(64px,max-content) 1fr;gap:2px 18px}.def dt{font-style:italic}.def dd{margin:0}
+ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{margin:4px 0}
+.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem 'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 89–103</span></header>
+<h1>5 &nbsp;Líneas de carga</h1>
+<h2 class="upc-sec">5.1 Antecedentes del francobordo</h2>
+<p class="upc-p">La necesidad de establecer principios y reglas para limitar el calado de los buques ha sido, históricamente, tema de discusión. En Gran Bretaña, a principios del siglo XIX, los aseguradores establecieron una regla muy simple, por la cual el francobordo debería tener de 2 a 3 pulgadas por cada pie de puntal de bodega. Hacia el año 1.835 la Lloyd's Register, para limitar el calado de los buques, fijó tres pulgadas de francobordo por cada pie de puntal de bodega. En 1.875 Samuel Plimsoll, miembro del parlamento, promovió la legislación de una marca en los costados del buque, para indicar el calado hasta el cual podía cargar. Esta marca es conocida como Disco Plimsoll, aunque su denominación oficial es la de marca de francobordo.</p>
+<p class="upc-p">Posteriormente la IMO estableció los Convenios Internacionales sobre Líneas de Carga de 1.930 y de 1.966.</p>
+<h2 class="upc-sec">5.2 Funciones del francobordo</h2>
+<p class="upc-p">Hay tres razones fundamentales para tener un volumen mínimo del casco del buque fuera del agua:</p>
+<ol class="lib" start="1"><li>Como reserva de flotabilidad, para que cuando el buque navegue entre olas el agua embarcada sea la mínima.</li><li>En caso de inundación del buque, también la reserva de flotabilidad evitará su hundimiento, o por lo menos lo retrasará el máximo tiempo posible.</li><li>El francobordo influye en la estabilidad transversal, ya que al aumentar el francobordo, el ángulo para el cual se anula la estabilidad, también aumenta.</li></ol>
+<p class="upc-p">El primer y tercer puntos serán objeto de estudio a lo largo de este libro, mientras que la inundación no será tratada, ya que no figura entre los objetivos que se pretenden.</p>
+<h2 class="upc-sec">5.3 Condiciones de estabilidad y de resistencia estructural</h2>
+<p class="upc-p">Las reglas suponen que la naturaleza de la carga, lastre, etc., son adecuados para asegurar una estabilidad suficiente del buque y evitar esfuerzos estructurales excesivos, y que se han cumplido las prescripciones internacionales respecto a la estabilidad y subdivisión, caso de que existan.</p>
+<p class="upc-p">La resistencia estructural del buque deberá ser suficiente para el calado correspondiente al francobordo.</p>
+<h2 class="upc-sec">5.4 Definiciones</h2>
+<p class="upc-p"><i>Eslora (L).</i> Se tomará como eslora el 96% de la eslora total en una línea de flotación situada a una distancia de la quilla igual al 85% del puntal mínimo de trazado, medida desde el canto alto de dicha quilla, o la eslora desde la cara de proa de la roda hasta el eje de la mecha del timón en dicha flotación, si ésta fuera mayor. En los barcos proyectados con asiento de quilla, la flotación en la que se mide esta eslora deberá ser paralela a la flotación de proyecto en carga.</p>
+<p class="upc-p"><i>Perpendiculares.</i> Las perpendiculares de proa y de popa deberán tomarse en los extremos de proa y de popa de la eslora (L). La perpendicular de proa deberá coincidir con la cara de proa de la roda en la flotación en que se mide la eslora.</p>
+<p class="upc-p"><i>Centro del buque.</i> El centro del buque será el punto medio de la eslora (L).</p>
+<p class="upc-p"><i>Manga (B).</i> A menos que se indique expresamente otra cosa, la manga será la manga máxima del buque, medida en el centro del mismo hasta la línea de trazado de la cuaderna, en los buques de forro metálico, o hasta la superficie exterior del casco, en los buques con forro de otros materiales.</p>
+<h3 class="sub cur">Puntal de trazado</h3>
+<p class="upc-p">a) El puntal de trazado será la distancia vertical medida desde el canto alto de la quilla hasta el canto alto del bao de la cubierta de francobordo en el costado. En los barcos de madera y de construcción mixta esta distancia se medirá desde el canto inferior del alefriz. Cuando la forma de la parte inferior de la cuaderna maestra es cóncava o cuando existen tracas de aparadura de gran espesor, esta distancia se medirá desde el punto en que la línea del plano del fondo, prolongada hacia el interior, corte el costado de la quilla.</p>
+<p class="upc-p">b) En los buques que tengan trancaniles redondeados, el puntal de trazado se medirá hasta el punto de intersección de la línea de trazado de la cubierta con la de las planchas del costado, prolongando las líneas como si el trancanil fuera de forma angular.</p>
+<p class="upc-p">c) Cuando la cubierta de francobordo tenga un escalonamiento y la parte elevada de la cubierta pase por encima del punto en el que ha de determinarse el puntal de trazado, éste se medirá hasta una superficie de referencia formada prolongando la parte más baja de la cubierta paralelamente a la parte más elevada.</p>
+<p class="upc-p"><i>Puntal de francobordo (D).</i> El puntal de francobordo será el puntal de trazado en el centro del buque más el espesor de la plancha de trancanil de la cubierta de francobordo, cuando exista, más <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>L</mi><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">/</mi><mtext> </mtext><mi>L</mi></mrow></semantics></math>, si la cubierta de francobordo a la intemperie estuviera forrada, siendo:</p>
+<dl class="def"><dt>e</dt><dd>espesor medio del forro a la intemperie</dd><dt>L</dt><dd>eslora</dd><dt>S</dt><dd>longitud total de las superestructuras, (la longitud de cada superestructura será la longitud media de la parte de superestructura situada dentro de la eslora, L).</dd></dl>
+<p class="upc-p"><i>Coeficiente de bloque (Kb).</i> Vendrá dado por la fórmula:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mi>b</mi><mo>=</mo><mfrac><mi mathvariant="normal">∇</mi><mrow><mi>L</mi><mtext> </mtext><mi>B</mi><mtext> </mtext><msub><mi>d</mi><mn>1</mn></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt>∇</dt><dd>volumen de trazado del buque, excluidos los apéndices, en un buque con forro metálico, y el volumen de la superficie exterior del casco en los buques con forro de cualquier otro material, ambos tomados a un calado de trazado de <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow></semantics></math></dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow></semantics></math></dt><dd>85% del puntal mínimo de trazado</dd></dl>
+<p class="upc-p"><i>Cubierta de francobordo.</i> La cubierta de francobordo será normalmente la cubierta completa más alta expuesta a la intemperie y a la mar, dotada de medios permanentes de cierre en todas las aberturas en la parte expuesta de la misma, y bajo la cual todas las aberturas en los costados del buque estén dotadas de medios permanentes de cierre estanco.</p>
+<h3 class="sub cur">Superestructura</h3>
+<p class="upc-p">a) Una superestructura será una construcción cubierta dispuesta encima de la cubierta de francobordo, que se extienda de banda a banda del buque o cuyo forro lateral no esté separado del forro del costado más de un 4% de la manga (B). Un saltillo se considerará como superestructura.</p>
+<p class="upc-p">b) Una superestructura cerrada será aquella:</p>
+<p class="upc-p ind">i) que posea mamparos de cierre de construcción eficiente.</p>
+<p class="upc-p ind">ii) cuyas aberturas de acceso, si existen en estos mamparos, estarán provistas de puertas que sean estancas a la intemperie.</p>
+<p class="upc-p ind">iii) en la que todas las demás aberturas, en los costados o en los extremos de la superestructura, estarán dotadas de medios eficientes de cierre, estancos a la intemperie.</p>
+<p class="upc-p">c) La altura de una superestructura será la altura mínima vertical medida en el costado desde el canto alto de los baos de la cubierta de la superestructura hasta el canto alto de los baos de la cubierta de francobordo.</p>
+<p class="upc-p">d) la longitud de una superestructura (S) será la longitud media de la parte de superestructura situada dentro de la eslora (L).</p>
+<p class="upc-p"><i>Buque de cubierta corrida.</i> Un buque de cubierta corrida será el que no tiene superestructuras sobre la cubierta de francobordo.</p>
+<p class="upc-p"><i>Estanco a la intemperie.</i> Estanco a la intemperie significa que el agua no penetrará en el buque sea cual sea el estado de la mar.</p>
+<h2 class="upc-sec">5.5 Línea de cubierta</h2>
+<p class="upc-p">La línea de cubierta será una línea horizontal de 300 milímetros (12 pulgadas) de longitud y 25 milímetros (1 pulgada) de ancho. Estará marcada en el centro del buque, a cada costado, y su borde superior pasará, normalmente, por el punto en que la prolongación hacia el exterior de la cara superior de la cubierta de francobordo corte a la superficie exterior del forro, como se indica en la <a class="fig-link" href="#fig-5-1">figura 5.1</a>.</p>
+<div id="fig-5-1"></div><figure class=""><svg id="g1-2d" class="full" role="img" aria-label="Línea de cubierta y su posición según el trancanil"></svg><div id="g1-b" class="ctl chips"></div><output id="g1-o"></output><figcaption>Fig. 5.1 Línea de cubierta</figcaption></figure>
+<h2 class="upc-sec">5.6 Francobordo</h2>
+<p class="upc-p">El francobordo asignado será la distancia medida verticalmente hacia abajo, en el centro del buque, desde el canto alto de la línea de cubierta, definida de acuerdo con el Convenio Internacional sobre Líneas de Carga, hasta el canto alto de la línea de carga correspondiente, (<a class="fig-link" href="#fig-5-2">Fig. 5.2</a>).</p>
+<div id="fig-5-2"></div><figure class=""><svg id="g2-2d" class="full" role="img" aria-label="Marca y líneas de francobordo acotadas"></svg><figcaption>Fig. 5.2 Marca y líneas de francobordo</figcaption></figure>
+<h2 class="upc-sec">5.7 Marca de francobordo</h2>
+<p class="upc-p">La marca de francobordo estará formada por un anillo de 300 milímetros (12 pulgadas) de diámetro exterior y 25 milímetros (1 pulgada) de ancho, cortado por una línea horizontal de 450 milímetros (18 pulgadas) de longitud y 25 milímetros (1 pulgada) de anchura, cuyo borde superior pasa por el centro del anillo. El centro del anillo deberá colocarse en el centro del buque y a una distancia igual al francobordo mínimo de verano asignado, medida verticalmente por debajo del borde superior de la línea de cubierta, (<a class="fig-link" href="#fig-5-2">Fig. 5.2</a>).</p>
+<h2 class="upc-sec">5.8 Cálculo del francobordo mínimo de verano</h2>
+<p class="upc-p">Para el cálculo del francobordo mínimo de verano, los buques se dividen en tipo "A" y tipo "B".</p>
+<h3 class="sub">5.8.1 Buque tipo "A"</h3>
+<p class="upc-p">Un buque de tipo "A" es aquel proyectado para transportar solamente cargas líquidas a granel, y en el cual los tanques de carga tienen sólo pequeñas aberturas de acceso cerradas por tapas de acero u otro material equivalente, estancas y dotadas de frisas. Estos buques necesariamente tendrán las siguientes características propias:</p>
+<p class="upc-p ind">a) una gran integridad de la cubierta expuesta, y</p>
+<p class="upc-p ind">b) gran seguridad contra la inundación, por la pequeña permeabilidad de los espacios llenos de carga y por el grado de compartimentación utilizado habitualmente.</p>
+<p class="upc-p">A estos buques se les asignarán francobordos no inferiores a los obtenidos en la tabla de francobordo para buques de tipo "A", tabla que figura en el Reglamento del Convenio Internacional sobre Líneas de Carga.</p>
+<h3 class="sub">5.8.2 Buque tipo "B"</h3>
+<p class="upc-p">Buques de tipo "B" son todos aquellos que no cumplan con las condiciones indicadas para los buques de tipo "A". El francobordo mínimo en milímetros se determina de acuerdo con las tablas correspondientes del Reglamento, entrando con la eslora en metros.</p>
+<h3 class="sub">5.8.3 Correcciones al francobordo tabular</h3>
+<p class="upc-p">Dependiendo de la construcción del buque existen una serie de correcciones a aplicar a los francobordos tabulares, las cuales se relacionan a continuación:</p>
+<ol class="lib" start="1"><li>Corrección al francobordo para buques de eslora inferior a 100 metros</li><li>Corrección por coeficiente de bloque</li><li>Corrección por puntal</li><li>Corrección por posición de la línea de cubierta</li><li>Reducción por superestructuras y troncos</li><li>Arrufo</li><li>Altura mínima de proa</li></ol>
+<h2 class="upc-sec">5.9 Francobordos mínimos</h2>
+<p class="upc-p"><i>Francobordo de verano.</i> El francobordo mínimo de verano será el francobordo obtenido de las tablas, más las modificaciones y correcciones, según el Reglamento del Convenio Internacional sobre Líneas de Carga.</p>
+<p class="upc-p"><i>Francobordo tropical.</i> El francobordo mínimo en la zona tropical será el francobordo obtenido restando del de verano un cuarenta y ochoavo del calado de verano, medido desde el canto alto de la quilla al centro del disco de la marca de francobordo.</p>
+<p class="upc-p"><i>Francobordo de invierno.</i> El francobordo mínimo de invierno será el francobordo obtenido añadiendo al francobordo de verano un cuarenta y ochoavo del calado de verano, medido desde el canto alto de la quilla hasta el centro del anillo de la marca de francobordo.</p>
+<p class="upc-p"><i>Francobordo para el Atlántico Norte, invierno.</i> El francobordo mínimo para buques de eslora no superior a 100 metros que naveguen por cualquier parte del Atlántico Norte, definido de acuerdo con el Reglamento del Convenio Internacional sobre Líneas de Carga, durante el período estacional de invierno, será el francobordo de invierno más 50 mm (2 pulgadas). Para los demás buques el francobordo para el Atlántico Norte, invierno, será el francobordo de invierno.</p>
+<p class="upc-p"><i>Francobordo de agua dulce.</i> El francobordo mínimo en agua dulce de densidad igual a la unidad se obtendrá restando del francobordo mínimo en agua salada:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi mathvariant="normal">Δ</mi><mi>V</mi></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>desplazamiento en agua salada, en toneladas, en la flotación en carga de verano</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>toneladas por centímetro de inmersión en agua salada, en la flotación en carga de verano</dd></dl>
+<p class="upc-p">Cuando el desplazamiento en la flotación en carga de verano no pueda determinarse con seguridad, la deducción será un cuarenta y ochoavo del calado de verano medido desde el canto alto de la quilla hasta el centro del anillo de la marca de francobordo.</p>
+<h2 class="upc-sec">5.10 Líneas de máxima carga</h2>
+<p class="upc-p">De acuerdo con las definiciones de francobordos mínimos, se obtienen las siguientes líneas de máxima carga, (<a class="fig-link" href="#fig-5-3">Fig. 5.3</a>):</p>
+<h3 class="sub cur">Calado de verano</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>V</mi></msub></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado tropical</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>T</mi></msub><mo>=</mo><msub><mi>C</mi><mi>V</mi></msub><mo>+</mo><mfrac><msub><mi>C</mi><mi>V</mi></msub><mn>48</mn></mfrac></mrow></semantics></math></span></div>
+<div id="fig-5-3"></div><figure class=""><div class="ctl"><label for="g3-c">Calado de verano Cv (m)</label><input type="range" id="g3-c" min="4" max="8" step="0.05" value="6"></div><div id="g3-b" class="ctl chips"></div><svg id="g3-2d" class="full" role="img" aria-label="Líneas de máxima carga a escala"></svg><output id="g3-o"></output><p class="ay">Buque de ejemplo. Las separaciones están a escala con el disco de 300 mm.</p><figcaption>Fig. 5.3 Líneas de máxima carga</figcaption></figure>
+<h3 class="sub cur">Calado de invierno</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>I</mi></msub><mo>=</mo><msub><mi>C</mi><mi>V</mi></msub><mo>−</mo><mfrac><msub><mi>C</mi><mi>V</mi></msub><mn>48</mn></mfrac></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado para el Atlántico Norte, invierno</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>A</mi><mi>N</mi><mi>I</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>I</mi></msub><mo>−</mo><mn>50</mn><mtext> </mtext><mi>m</mi><mi>m</mi><mi mathvariant="normal">.</mi></mrow></semantics></math></span></div>
+<p class="upc-p">aplicable sólo a buques de eslora no superior a 100 metros.</p>
+<p class="upc-p">Para buques de eslora igual o mayor a 100 metros:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>A</mi><mi>N</mi><mi>I</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>I</mi></msub></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado de agua dulce</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><msub><mi>C</mi><mi>V</mi></msub><mo>+</mo><mfrac><msub><mi>D</mi><mi>V</mi></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msub><mi>D</mi><mi>V</mi></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>desplazamiento para el calado de verano</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>toneladas por centímetro correspondientes al calado de verano</dd><dt>p</dt><dd>permiso de agua dulce</dd></dl>
+<h3 class="sub cur">Calado agua dulce, tropical</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>D</mi><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>D</mi></msub><mo>+</mo><mfrac><msub><mi>C</mi><mi>V</mi></msub><mn>48</mn></mfrac></mrow></semantics></math></span></div>
+<h2 class="upc-sec">5.11 Líneas que se usarán con la marca de francobordo</h2>
+<p class="upc-p">Las líneas de carga que indican los francobordos serán trazos horizontales de 230 milímetros (9 pulgadas) de longitud y 25 milímetros (1 pulgada) de anchura, que se extenderán hacia proa, a menos que expresamente se disponga de otro modo, y formando ángulo recto con una línea vertical de 25 milímetros (1 pulgada) de anchura marcada a una distancia de 540 milímetros (21 pulgadas) a proa del centro del anillo, como se indica en la <a class="fig-link" href="#fig-5-2">figura 5.2</a>.</p>
+<p class="upc-p">Se usarán las siguientes líneas de carga:</p>
+<p class="upc-p ind">a) La línea de carga de verano, indicada por el borde superior de la línea que pasa por el centro del anillo y también por el borde superior de una línea marcada V.</p>
+<p class="upc-p ind">b) La línea de carga de invierno, indicada por el borde superior de una línea marcada I.</p>
+<p class="upc-p ind">c) La línea de carga de invierno en el Atlántico Norte, indicada en el borde superior de una línea marcada ANI.</p>
+<p class="upc-p ind">d) La línea de carga tropical, indicada por el borde superior de una línea marcada T.</p>
+<p class="upc-p ind">e) La línea de carga de verano en agua dulce, indicada por el borde superior de una línea marcada D. La línea de carga de verano en agua dulce se marcará hacia popa de la línea vertical. La diferencia entre la línea de carga de verano en agua dulce y la línea de carga de verano representará la concesión que corresponde, para cargar en agua dulce, sobre las otras líneas de carga.</p>
+<p class="upc-p ind">f) la línea de carga en agua dulce tropical vendrá indicada por el borde superior de una línea marcada TD y dispuesta a popa de la línea vertical.</p>
+<h2 class="upc-sec">5.12 Prescripciones especiales para buques a los que se asigne un francobordo para el transporte de madera en cubierta</h2>
+<h3 class="sub">5.12.1 Definiciones</h3>
+<p class="upc-p"><i>Cubertada de madera.</i> El término "cubertada de madera" significa una carga de madera transportada sobre una parte sin cubrir de una cubierta de francobordo o de superestructura. Este término no incluye la pulpa de madera o cargas análogas.</p>
+<p class="upc-p"><i>Línea de carga para el transporte de madera en cubierta.</i> Puede considerarse que una cubertada de madera proporciona al buque flotabilidad adicional y una mayor protección contra la mar. Por esta razón, a los buques que lleven carga de madera en cubierta se les podrá conceder una reducción en el francobordo, que se calculará de acuerdo con lo previsto en el reglamento del Convenio Internacional sobre Líneas de Carga, y se marcará en los costados del buque. Sin embargo, con objeto de que este francobordo especial pueda concederse y usarse, tanto la cubertada de madera como el propio buque deberán cumplir ciertas condiciones que se especifican en el reglamento.</p>
+<p class="upc-p"><i>Estabilidad.</i> Se deberá prever un margen seguro de estabilidad en todos los momentos del viaje, teniendo en cuenta tanto los posibles aumentos de peso por absorción de agua y formación de hielo, como las disminuciones por consumo de combustible y provisiones.</p>
+<h3 class="sub">5.12.2 Francobordos mínimos</h3>
+<p class="upc-p"><i>Francobordo de verano.</i> El francobordo mínimo de verano para el transporte de madera en cubierta se calculará a partir del francobordo de verano correspondiente al disco, aplicándole un porcentaje de deducción por longitud efectiva total de las superestructuras.</p>
+<p class="upc-p"><i>Francobordo tropical.</i> El francobordo tropical para transporte de madera se obtendrá restando del francobordo de verano para transporte de madera un cuarenta y ochoavo del calado de trazado de verano correspondiente.</p>
+<p class="upc-p"><i>Francobordo de invierno.</i> El francobordo de invierno para el transporte de madera en cubierta, se obtendrá añadiendo al francobordo de verano para transporte de madera un treinta y seisavo del calado de trazado de verano para madera.</p>
+<p class="upc-p"><i>Francobordo para el Atlántico Norte, invierno.</i> El francobordo de invierno en el Atlántico Norte para transporte de madera será el mismo francobordo de invierno en el Atlántico Norte.</p>
+<p class="upc-p"><i>Francobordo de agua dulce.</i> El francobordo de agua dulce para transporte de madera se calculará deduciendo el permiso de agua dulce calculado a partir del francobordo de verano para transporte de madera. Cuando el desplazamiento en la flotación en carga de verano para transporte de madera no pueda medirse con seguridad, la deducción será un cuarenta y ochoavo del calado de verano para el transporte de madera, medido desde el canto superior de la quilla hasta la línea de carga de verano para el transporte de madera en cubierta.</p>
+<h3 class="sub">5.12.3 Líneas de máxima carga</h3>
+<h3 class="sub cur">Calado de verano</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado tropical</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo>+</mo><mfrac><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mn>48</mn></mfrac></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado de invierno</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>I</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo>−</mo><mfrac><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mn>36</mn></mfrac></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado Atlántico Norte, invierno</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>A</mi><mi>N</mi><mi>I</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>A</mi><mi>N</mi><mi>I</mi></mrow></msub></mrow></semantics></math></span></div>
+<h3 class="sub cur">Calado de agua dulce</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>D</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo>+</mo><mfrac><msub><mi>D</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo>=</mo><mfrac><msub><mi>D</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub></mrow></semantics></math></dt><dd>desplazamiento del calado de verano para el transporte de madera en cubierta</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>c</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub></mrow></semantics></math></dt><dd>toneladas por centímetro del calado de verano para el transporte de madera en cubierta</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub></mrow></semantics></math></dt><dd>permiso de agua dulce del calado de verano para el transporte de madera en cubierta</dd></dl>
+<h3 class="sub cur">Calado de agua dulce, tropical</h3>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>M</mi><mi>D</mi><mi>T</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>M</mi><mi>D</mi></mrow></msub><mo>+</mo><mfrac><msub><mi>C</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mn>48</mn></mfrac></mrow></semantics></math></span></div>
+<h3 class="sub">5.12.4 Líneas que se usarán con la marca de francobordo para el transporte de madera en cubierta</h3>
+<p class="upc-p">Si se asignan francobordos para el transporte de madera en cubierta, además de las líneas de carga ordinarias, se marcarán las líneas de carga para madera sobre cubierta. Estas líneas serán trazos horizontales de 230 milímetros (9 pulgadas) de longitud y 25 milímetros (1 pulgada) de anchura, dispuestas hacia popa, a menos que se disponga expresamente otra cosa, y formando ángulo recto con una línea vertical de 25 milímetros (1 pulgada) de anchura, situada a una distancia de 540 milímetros (21 pulgadas) a popa del centro del anillo.</p>
+<p class="upc-p">Se usarán las siguientes líneas de carga para madera, (<a class="fig-link" href="#fig-5-4">Fig. 5.4</a>):</p>
+<div id="fig-5-4"></div><figure class="ancha"><svg id="g4-2d" class="full" role="img" aria-label="Líneas de carga ordinarias y de madera"></svg><figcaption>Fig. 5.4 Líneas de máxima carga para el transporte de madera en cubierta</figcaption></figure>
+<p class="upc-p ind">a) La línea de carga de verano, para el transporte de madera en cubierta, indicada por el borde superior de una línea marcada MV.</p>
+<p class="upc-p ind">b) La línea de carga de invierno, para el transporte de madera en cubierta, indicada por el borde superior de una línea marcada MI.</p>
+<p class="upc-p ind">c) La línea de carga de invierno en el Atlántico Norte, para el transporte de madera en cubierta, indicada por el borde superior de una línea marcada MANI.</p>
+<p class="upc-p ind">d) La línea de carga tropical para el transporte de madera en cubierta, indicada por el borde superior de una línea marcada MT.</p>
+<p class="upc-p ind">e) La línea de carga de verano en agua dulce para el transporte de madera en cubierta, indicada por el borde superior de una línea marcada MD, y dispuesta hacia proa de la línea vertical.</p>
+<p class="upc-p">La diferencia entre la línea de carga de verano en agua dulce, para el transporte de madera en cubierta y la línea de carga de verano para madera representará la concesión que corresponde, para cargar en agua dulce, sobre las otras líneas de carga para madera.</p>
+<p class="upc-p ind">f) La línea de carga en agua dulce, para el transporte de madera en cubierta, en la zona tropical, indicada por el borde superior de una línea marcada MTD, y dispuesta hacia proa de la línea vertical.</p>
+<h2 class="upc-sec">5.13 Líneas de carga de un buque de vela</h2>
+<p class="upc-p">En los barcos de vela sólo será necesario marcar las líneas de carga de agua dulce y de Atlántico Norte, invierno, como se indica en la <a class="fig-link" href="#fig-5-5">figura 5.5</a>. Las líneas de máxima carga serán las siguientes:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>V</mi></msub><mo>=</mo><msub><mi>C</mi><mi>T</mi></msub><mo>=</mo><msub><mi>C</mi><mi>I</mi></msub></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>D</mi></msub><mo>=</mo><msub><mi>C</mi><mi>V</mi></msub><mo>+</mo><mfrac><msub><mi>D</mi><mi>V</mi></msub><mrow><mn>40</mn><mtext>  </mtext><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>A</mi><mi>N</mi><mi>I</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>V</mi></msub><mo>−</mo><mn>50</mn><mtext> </mtext><mi>m</mi><mi>m</mi><mi mathvariant="normal">.</mi></mrow></semantics></math></span></div>
+<div id="fig-5-5"></div><figure class=""><svg id="g5-2d" class="full" role="img" aria-label="Líneas de carga de un buque de vela"></svg><figcaption>Fig. 5.5 Líneas de carga de un buque de vela</figcaption></figure>
+<h2 class="upc-sec">5.14 Zonas, regiones y períodos estacionales</h2>
+<p class="upc-p">El reglamento incluye un mapa de zonas permanentes y periódicas en el que se indica el calado máximo permitido en las zonas y regiones marítimas, así como los períodos estacionales, en su caso.</p>
+<p class="upc-p">Los criterios generales en los que están basadas las zonas y regiones definidas son:</p>
+<p class="upc-p ind">a) Verano. 10% como máximo de vientos de fuerza 8 Beaufort (34 nudos) o mayor.</p>
+<p class="upc-p ind">b) Tropical. 1% como máximo de vientos de fuerza 8 Beaufort (34 nudos) o mayor. No más de una tormenta tropical cada 10 años, en una superficie de 5° en cuadro en uno cualquiera de los meses del año por separado.</p>
+<p class="upc-p">Sin embargo, en algunas regiones especiales y por razones prácticas, se ha considerado conveniente adoptar cierta flexibilidad en la aplicación de este criterio.</p>
+<p class="upc-p">Un puerto situado en el límite de dos zonas o regiones adyacentes se considerará como situado dentro de la zona o región de donde procede o hacia la que se dirige el buque.</p>
+<h2 class="upc-sec">5.15 Calados máximos permitidos</h2>
+<ol class="lib" start="1"><li>Salvo en los casos previstos en los párrafos 2 y 3 siguientes, las líneas de carga apropiadas, marcadas, sobre el costado del buque y correspondientes a la estación del año, zona y región en la que pueda encontrarse el buque, no deben quedar sumergidas en ningún momento, ni al salir el buque a la mar, ni durante el viaje ni a la llegada.</li><li>Cuando un buque navegue por agua dulce de densidad igual a la unidad, la línea de carga apropiada puede sumergirse a una profundidad correspondiente a la corrección para agua dulce indicada en el Certificado Internacional de Francobordo de 1.966. Cuando la densidad del agua no sea igual a la unidad, la corrección será proporcional a la diferencia entre 1.025 y la densidad real.</li></ol>
+<figure class=""><div class="ctl"><label for="ga-s">Densidad del agua (t/m³)</label><input type="range" id="ga-s" min="1" max="1.025" step="0.001" value="1.01"></div><svg id="ga-2d" class="full" role="img" aria-label="Costado con la marca y la superficie del agua"></svg><output id="ga-o"></output><figcaption>Gráfico añadido, no figura en el libro: Corrección por densidad en la línea de carga de verano del buque de ejemplo</figcaption></figure>
+<ol class="lib" start="3"><li>Cuando un buque salga de un puerto situado en río o en aguas interiores, se le permite aumentar su carga en una cantidad que corresponda a los pesos de combustible y de todos los otros materiales que haya de consumir entre el puerto de partida y la mar.</li></ol>
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/handle/2099.3/36216" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+
+const GENTE={"capitan": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#0F172A\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#0F172A\"/><path d=\"M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#FDBA74\"/><ellipse cx=\"0\" cy=\"-23.6\" rx=\"5\" ry=\"2\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".6\"/><rect x=\"-3.8\" y=\"-22.6\" width=\"7.6\" height=\"1.4\" fill=\"#0F172A\"/><circle cx=\"0\" cy=\"-23.4\" r=\".9\" fill=\"#FBBF24\"/><rect x=\"2\" y=\"-21.6\" width=\"5\" height=\"2.4\" rx=\"1\" fill=\"#1E293B\"/><path d=\"M-2,-14H-1M-2,-11H-1\" stroke=\"#FBBF24\" stroke-width=\"1.2\"/>", "marinero": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#1D4ED8\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#fff\"/><path d=\"M4,-15L8,-21M-4,-15L-6,-10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#C68642\"/><path d=\"M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".7\"/><path d=\"M-4,-14.5H4M-4,-11.5H4\" stroke=\"#1D4ED8\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\".6\"/>", "estibador": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#334155\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#EA580C\"/><path d=\"M4,-15L8,-13M-4,-15L-7,-19\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#8D5524\"/><path d=\"M-4,-21A4,4 0 0 1 4,-21Z\" fill=\"#FACC15\" stroke=\"#0F172A\" stroke-width=\".6\"/><path d=\"M-4,-12H4\" stroke=\"#FEF08A\" stroke-width=\"1.6\"/>"};
+/* hidrostáticas del casco de ejemplo */
+const hid=c=>{const n=160,dx=115/n,m=26;let V=0,Mx=0,Mz=0,S=0,Fx=0,Vp=0;for(let i=0;i<=n;i++){const x=-7+i*dx;let a=0,az=0;for(let j=0;j<=m;j++){const t=j/m,z=c*t*t,w=(j?z-c*((j-1)/m)**2:0)/2+(j<m?c*((j+1)/m)**2-z:0)/2,y=2*semi(x,z);a+=y*w;az+=y*z*w}const y=2*semi(x,c-1e-6);V+=a*dx;Mx+=a*x*dx;Mz+=az*dx;S+=y*dx;Fx+=y*x*dx;if(x<50)Vp+=a*dx;else if(x-dx<50)Vp+=a*(dx/2-(x-50))}
+  let Sm=0;for(let j=0;j<200;j++)Sm+=2*semi(50,c*(j+.5)/200)*c/200;return{V,S,xF:Fx/S,xC:Mx/V,KC:Mz/V,Sm,Vp,Vr:V-Vp}};
+const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}), sg2=n=>(n<0?'−':'+')+F2(Math.abs(n)), F3=n=>n.toFixed(3).replace('.',',');
+const M16=2*B;
+const fle=(x1,y1,x2,y2,c,w=1.6)=>{const l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,p=(x,y,s)=>`M${x+s*(u*8-v*3.6)},${y+s*(v*8+u*3.6)}L${x},${y}L${x+s*(u*8+v*3.6)},${y+s*(v*8-u*3.6)}`;return ruta(`M${x1},${y1}L${x2},${y2}${p(x1,y1,1)}${p(x2,y2,-1)}`,c,w)};
+const yo=(t,x,y,s=.8,v=1)=>`<g transform="translate(${x},${y}) scale(${s*v},${s})">${GENTE[t]}</g>`;
+const obs=(id,f)=>{const el=$(id);const o=new ResizeObserver(()=>el.clientWidth&&f(el));o.observe(el);return()=>el.clientWidth&&f(el)};
+
+/* ===== Escena 3D ===== */
+function escena(id,yaw0,pit0,dib){
+  const cv=$(id+'-3d');let yaw=yaw0,pit=pit0,W=0,H=0,cola=0;
+  function pinta(){if(!W)return;const g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit),ext=Math.abs(cA)*63+Math.abs(sA)*12,k=Math.min((W-28)/2/ext,H/2/(10+(Math.abs(sA)*57+Math.abs(cA)*10)*Math.abs(sP)));
+    const P=([x,y,z])=>{x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]},V=[-sA*cP,-cA*cP,sP],L=[-.25,-.55,.8];
+    const A={g,W,H,P,V,
+      poli(p,o={}){g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});if(o.c!==0)g.closePath();if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.setLineDash(o.d||[]);g.strokeStyle=o.s;g.lineWidth=o.w||1;g.stroke();g.setLineDash([])}},
+      casco(e=2,v=99,sg=-1,alfa=1){const r=[];for(const m of malla){const q=recorta(m.q,e,v,sg);if(q.length<3)continue;const a=q[0],b=q[1],c=q[2],f=q[q.length-1],u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[f[0]-b[0],f[1]-b[1],f[2]-b[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+          if(alfa<1){const my=q.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;if(ok===null)continue;if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<=0)continue}
+          else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+          const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
+        r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
+      punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
+    dib(A)}
+  const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;cv.addEventListener('pointerdown',e=>{ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!ag)return;yaw+=(e.clientX-ag[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-ag[1])*.006,-.5,1.45);ag=[e.clientX,e.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  $(id+'-r').addEventListener('click',()=>{yaw=yaw0;pit=pit0;pide()});
+  const s=$(id+'-s');if(s)s.addEventListener('input',pide);return pide}
+const flot=z=>{const c=cAgua(z);return[...c.map(q=>[q[0],q[1],z]),...c.reverse().map(q=>[q[0],-q[1],z])]};
+const secc=(x,z)=>{const c=cCuad(50).filter(q=>q[1]<z);c.push([semi(50,z),z]);return[...c.map(q=>[x,q[0],q[1]]),...c.reverse().map(q=>[x,-q[0],q[1]])]};
+const perf=[...popaPerfil.filter(q=>q[1]<=cub(q[0])+SUP).reverse(),...proaPerfil.filter(q=>q[1]<=cub(q[0])+SUP)].map(q=>[q[0],0,q[1]]);
+
+
+/* gráfico cartesiano: devuelve X,Y y el dibujo de los ejes */
+const ejes=(s,h,x,y,o={})=>{const w=marco(s,h),l=o.l??46,r=o.r??26,t=o.t??26,b=o.b??44,X=v=>l+(v-x[0])/(x[1]-x[0])*(w-l-r),Y=v=>h-b-(v-y[0])/(y[1]-y[0])*(h-t-b);
+  let d=lin(X(x[0]),Y(o.y0??Math.max(0,y[0])),w-r+12,Y(o.y0??Math.max(0,y[0])),C.t,1.4)+lin(X(o.x0??x[0]),h-b,X(o.x0??x[0]),t-12,C.t,1.4);
+  const oy=Y(o.y0??Math.max(0,y[0])),ox=X(o.x0??x[0]);d+=ruta(`M${w-r+6},${oy-4}L${w-r+13},${oy}L${w-r+6},${oy+4}M${ox-4},${t-6}L${ox},${t-13}L${ox+4},${t-6}`,C.t,1.4);
+  if(o.nx)d+=txt(w-r+8,oy+20,o.nx,C.t,'end');if(o.ny)d+=txt(ox+8,t-6,o.ny,C.t,'start');
+  for(const v of o.tx||[])d+=lin(X(v),oy-3,X(v),oy+3,C.t)+txt(X(v),oy+17,(o.fx||String)(v),C.s);
+  for(const v of o.ty||[])d+=lin(X(x[0]),Y(v),w-r,Y(v),'#E2E8F0')+txt(ox-7,Y(v)+4,(o.fy||String)(v),C.s,'end');
+  return{w,h,X,Y,d}};
+const cur=(f,a,b,X,Y,n=80)=>pl(rango(a,b,n).map(v=>[v,f(v)]),q=>X(q[0]),q=>Y(q[1]));
+const area=(f,a,b,X,Y,col,op=.3,z=0,n=60)=>`<path d="${cur(f,a,b,X,Y,n)}L${X(b)},${Y(z)}L${X(a)},${Y(z)}Z" fill="${col}" fill-opacity="${op}"/>`;
+const sub=(a,b)=>`${a}<tspan dy="4" font-size="10">${b}</tspan>`;
+const pun=(x,y,n,c=C.t,dx=9,dy=-7,an='start')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`+(n?`<text x="${x+dx}" y="${y+dy}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text>`:'');
+const eti=(x,y,t,c=C.t,an='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const val=i=>+$(i).value;
+/* une mandos y dibujo */
+const fig=(id,ms,f)=>{const p=obs(id+'-2d',f);for(const m of ms)$(m).addEventListener('input',p);return p};
+const botones=(id,ns,ini,f)=>{const b=$(id+'-b');b.innerHTML=ns.map((n,i)=>`<button type="button" aria-pressed="${i===ini}">${n}</button>`).join('');[...b.children].forEach((x,i)=>x.onclick=()=>{[...b.children].forEach((o,j)=>o.setAttribute('aria-pressed',i===j));f(i)})};
+/* perfil de buque: devuelve escalas y piezas */
+const nave=(s,h,o={})=>{const w=marco(s,h),l=o.l??16,r=o.r??16,k=(w-l-r)/118,kv=Math.max(k*(o.v||1.3),o.m||7),zb=o.zb??h-30,X=x=>l+(x+8.5)*k,Z=z=>zb-z*kv,g=w<560?.62:.85;
+ const cb=e=>{const c=cCub(e);return ruta(pl(c,q=>X(q[0]),q=>Z(q[2])),C.t,1.3)};
+ const casa=(x=2,y=TOLD)=>{const b=cub(8)+SUP,u=(a,c,z0,z1,f='#F8FAFC')=>`<rect x="${X(a)}" y="${Z(z1)}" width="${(c-a)*k}" height="${(z1-z0)*kv}" rx="2" fill="${f}" stroke="${C.t}" stroke-width="1.4"/>`;
+  let t=`<path d="M${X(2)},${Z(b)}V${Z(b+5.6)}Q${X(2)},${Z(b+6.8)} ${X(3.2)},${Z(b+6.8)}H${X(4.6)}Q${X(5.6)},${Z(b+6.8)} ${X(5.6)},${Z(b+5.6)}V${Z(b)}Z" fill="${C.c}" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(2)}" y="${Z(b+5.2)}" width="${3.6*k}" height="${.9*kv}" fill="#fff"/>`+u(4.6,12.8,b,b+2.4)+u(5.4,13,b+2.4,b+4.6)+u(5.6,14.6,b+4.6,b+4.95,'#CBD5E1')+u(6.4,13.4,b+4.95,b+6.9);
+  t+=`<rect x="${X(8.6)}" y="${Z(b+6.5)}" width="${4.8*k}" height="${.95*kv}" fill="${C.a}" fill-opacity=".55"/>`;for(let i=0;i<4;i++)t+=`<circle cx="${X(6+i*1.8)}" cy="${Z(b+1.3)}" r="${Math.min(3,k*.42)}" fill="${C.a}" fill-opacity=".6" stroke="${C.t}" stroke-width=".8"/>`;
+  return t+lin(X(9.6),Z(b+6.9),X(9.6),Z(b+10),C.t,1.6)+`<circle cx="${X(7)}" cy="${Z(b+3.5)}" r="${Math.min(4,k*.55)}" fill="none" stroke="#EA580C" stroke-width="2"/>`};
+ return{w,h,X,Z,k,kv,g,cb,casa,casco:(f='#fff')=>`<path d="${perfilD(X,Z)}" fill="${f}" stroke="${C.t}" stroke-width="2.2"/>`,quilla:Z(0),
+  timon:`<path d="M${X(-2)},${Z(4.6)}L${X(1.3)},${Z(4.6)}L${X(1.3)},${Z(.5)}L${X(-1.6)},${Z(.5)}Z" fill="${C.casco}"/>`+lin(X(0),Z(9.4),X(0),Z(.2),C.casco,2),
+  gente:(t,x,z,v=1)=>yo(t,X(x),Z(z),g,v),mar:(z,c=C.a)=>lin(X(-8.5),Z(z),X(109.5),Z(z),c,1.6)}};
+const cadena=(...p)=>p.map(q=>`${q[0]},${q[1]}`).join(' ');
+const pg=(p,f='none',c=C.t,w=1.6,x='')=>`<polygon points="${cadena(...p)}" fill="${f}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const vert=(x,y,t,c=C.t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const RAYAS=(i,c=C.a)=>`<defs><pattern id="${i}a" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${c}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${c}" stroke-width="1.6"/></pattern><pattern id="${i}b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="${C.l}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.l}" stroke-width="1.6"/></pattern></defs>`;
+const frac=(x,y,a,b,c=C.t)=>`<g fill="${c}" text-anchor="middle"><text x="${x}" y="${y-3}">${a}</text><line x1="${x-7}" x2="${x+7}" y1="${y}" y2="${y}" stroke="${c}"/><text x="${x}" y="${y+13}">${b}</text></g>`;
+
+const N=C.t,U=25;
+/* e = px/mm; y = borde superior de la línea que pasa por el centro */
+const disco=(x,y,e,c=N)=>`<circle cx="${x}" cy="${y}" r="${137.5*e}" fill="none" stroke="${c}" stroke-width="${U*e}"/><rect x="${x-225*e}" y="${y}" width="${450*e}" height="${U*e}" fill="${c}"/>`;
+/* peine: xv = canto del trazo vertical; ls=[mm sobre V, lado(+1 proa/-1 popa), nombre, color] */
+const peine=(xv,y,e,ls,c=N,dn=0)=>{const zs=ls.map(l=>l[0]),a=Math.max(...zs),b=Math.min(...zs);return`<rect x="${xv}" y="${y-a*e}" width="${U*e}" height="${(a-b+U)*e}" fill="${c}"/>`+ls.map(([z,l,n,k])=>`<rect x="${l>0?xv+U*e:xv-230*e}" y="${y-z*e}" width="${230*e}" height="${U*e}" fill="${k||c}"/>`+eti(l>0?xv+262*e:xv-237*e,y-z*e+U*e/2+5+dn*(n==='ANI'?1:0),n,k||c,l>0?'start':'end')).join('')};
+const lc=(x,y,e)=>`<rect x="${x-150*e}" y="${y}" width="${300*e}" height="${U*e}" fill="${N}"/>`;
+const ej=(x,a,b)=>lin(x,a,x,b,C.s,1.1,'stroke-dasharray="7 3 1 3"');
+const gu=(x1,y1,x2,y2)=>lin(x1,y1,x2,y2,C.s,1,'stroke-dasharray="4 3"');
+const pp=(x,y)=>eti(x-16,y,'← Popa',C.s,'end')+eti(x+16,y,'Proa →',C.s,'start');
+/* 5.1 */
+{let k=0;const D=['Cubierta plana, costado vertical','Cubierta con caída y forrada','Trancanil redondeado','Costado inclinado'];
+ const p=fig('g1',[],s=>{const w=s.clientWidth,h=250;marco(s,h);const y=96,c=Math.min(w*.28,190),x2=w-Math.min(w*.26,170),t=12;let q='';
+  if(k===0)q=pg([[c-130,y],[c,y],[c,y+t],[c-130,y+t]],C.g,N)+pg([[c-t,y-60],[c,y-60],[c,h-16],[c-t,h-16]],'#F1F5F9',N);
+  if(k===1)q=pg([[c-130,y-2],[c-t,y+24],[c-t,y+24+t],[c-130,y-2+t]],C.g,N)+pg([[c-110,y-14],[c-t,y+5],[c-t,y+24],[c-110,y+2]],'#D6A461',N,1.2)+pg([[c-t,y-60],[c,y-60],[c,h-16],[c-t,h-16]],'#F1F5F9',N)+gu(c-t,y+4,c,y)+eti(c-66,y-20,'Forro',C.l);
+  if(k===2)q=`<path d="M${c-130},${y}H${c-52}Q${c},${y} ${c},${y+52}V${h-16}H${c-t}V${y+54}Q${c-t},${y+t} ${c-54},${y+t}H${c-130}Z" fill="${C.g}" stroke="${N}" stroke-width="1.6"/>`+gu(c-52,y,c,y)+gu(c,y,c,y+52);
+  if(k===3){const m=.28,X=v=>c-(v-y)*m;q=pg([[c-130,y],[X(y),y],[X(y+t),y+t],[c-130,y+t]],C.g,N)+pg([[X(y-60)-t,y-60],[X(y-60),y-60],[X(h-16),h-16],[X(h-16)-t,h-16]],'#F1F5F9',N)}
+  s.innerHTML=q+gu(c,y,x2+75,y)+`<rect x="${x2-66}" y="${y}" width="132" height="11" fill="${N}"/>`+eti(x2,y-16,'Línea de cubierta')+fle(x2-66,y+30,x2+66,y+30,N)+eti(x2,y+48,'300 mm.')+lin(x2-80,y-22,x2-80,y-2,N,1.4)+lin(x2-80,y+13,x2-80,y+34,N,1.4)+ruta(`M${x2-84},${y-8}L${x2-80},${y-1}L${x2-76},${y-8}M${x2-84},${y+19}L${x2-80},${y+12}L${x2-76},${y+19}`,N,1.4)+eti(x2-86,y-14,'25 mm.',N,'end')+eti(c-66,h-20,'Interior',C.s)+(k===1?'':yo('marinero',c-70,y,1.05))+(k===1?yo('estibador',c-46,y-3,1.05):'')+yo('capitan',x2,h-10,1.2,-1);
+  $('g1-o').textContent=D[k]+': el borde superior coincide con la prolongación de la cara superior de la cubierta.'});
+ botones('g1',['Cubierta plana','Forrada','Redondeado','Inclinado'],0,i=>{k=i;p()})}
+/* 5.2 */
+fig('g2',[],s=>{const w=s.clientWidth,ap=w<460,e=Math.min((w-(ap?46:110))/1190,.5),h=1010*e+120,x=(ap?24:60)+290*e+(w-(ap?46:110)-1190*e)/2,y0=66,y=y0+560*e;marco(s,h);const xv=x+540*e,u=v=>v*e;
+ s.innerHTML=ej(x,18,y+u(330))+lc(x,y0,e)+eti(x,y0-10,'Línea de cubierta')+disco(x,y,e)+peine(xv,y,e,[[285,-1,'TD'],[180,-1,'D'],[100,1,'T'],[0,1,'V'],[-100,1,'I'],[-165,1,'ANI']],N,ap?5:0)+pp(x,14)
+ +gu(x-u(330),y0,x,y0)+gu(x-u(330),y,x-u(225),y)+fle(x-u(280),y0,x-u(280),y,C.c)+vert(x-u(280)-8,(y0+y)/2,ap?'Francobordo':'Francobordo mínimo de verano',C.c)
+ +gu(xv,y0+u(70),xv,y-u(285))+fle(x,y0+u(110),xv,y0+u(110),C.a)+eti((x+xv)/2,y0+u(110)-7,'540 mm',C.a)+fle(xv+u(25),y-u(150),xv+u(255),y-u(150),C.a)+eti(xv+u(140),y-u(150)-8,'230 mm',C.a)
+ +gu(x-u(150),y,x-u(150),y+u(215))+gu(x+u(150),y,x+u(150),y+u(215))+fle(x-u(150),y+u(205),x+u(150),y+u(205),N)+eti(x,y+u(205)-6,'300 mm')+gu(x-u(225),y,x-u(225),y+u(300))+gu(x+u(225),y,x+u(225),y+u(300))+fle(x-u(225),y+u(290),x+u(225),y+u(290),N)+eti(x,y+u(290)-6,'450 mm')
+ +eti(xv+u(12),y+u(215)+16,ap?'25 mm':'Todas las líneas: 25 mm de ancho',C.s)+yo('marinero',xv+u(190),h-4,1.3)+yo('capitan',xv+u(190)-40,h-4,1.3)});
+/* 5.3 */
+{let may=0;const p=fig('g3',['g3-c'],s=>{const c=val('g3-c'),H=hid(c),D=H.V*1.025,Tc=H.S*1.025/100,m=c*1000/48,pd=D/(40*Tc)*10,w=s.clientWidth,ap=w<460,e=Math.min((w-(ap?70:170))/1080,.62),h=ap?430:560,x=(ap?8:40)+230*e+(w-(ap?70:170)-1080*e)/2,y=h*.5,xv=x+540*e,u=v=>v*e;marco(s,h);
+  const an=may?-m:-m-50,g=(a,b,t,l,k)=>{const X=l>0?xv+u(255)+(ap?26:40):xv-u(230)-(ap?14:22);return gu(l>0?xv+u(255):xv-u(230),y-u(a),X+(l>0?6:-6),y-u(a))+gu(l>0?xv+u(255):xv-u(230),y-u(b),X+(l>0?6:-6),y-u(b))+fle(X,y-u(a),X,y-u(b),k,1.6)+eti(X+(l>0?7:-7),(y-u(a)+y-u(b))/2+4,t,k,l>0?'start':'end')};
+  s.innerHTML=ej(x,16,y+u(230))+lc(x,42,e)+eti(x+u(165),42+u(14),'Línea de cubierta',N,'start')+disco(x,y,e)+peine(xv,y,e,[[pd+m,-1,''],[pd,-1,''],[m,1,''],[0,1,''],[-m,1,''],...(may?[]:[[an,1,'']])])
+  +['DT','D'].map((n,i)=>eti(xv-u(115),y-u(i?pd:pd+m)-4,n)).join('')+[['T',m],['V',0],['I',-m]].map(([n,z])=>eti(xv+u(140),y-u(z)-4,n)).join('')+eti(xv+u(140),y-u(an)+u(25)+15,may?'ANI = I':'ANI')
+  +g(pd+m,pd,'Cv/48',-1,C.l)+g(pd,0,ap?'p':'Dv/40Tcᵥ',-1,C.v)+g(m,0,'Cv/48',1,C.l)+g(0,-m,'Cv/48',1,C.l)+(may?'':g(-m,an,'50 mm',1,C.c))
+  +fle(xv-u(90),y,xv-u(90),h-26,C.a)+eti(xv-u(90)-8,h-60,`Cv = ${F2(c)} m`,C.a,'end')+lin(12,h-26,w-12,h-26,N,2.4)+eti(16,h-32,'Línea de la quilla',N,'start');
+  $('g3-o').innerHTML=`C<sub>V</sub>/48 = ${mil(m)} mm · p = ${mil(D)}/(40·${F2(Tc)}) = ${F1(pd/10)} cm · C<sub>T</sub> ${F2(c+m/1000)} · C<sub>I</sub> ${F2(c-m/1000)} · C<sub>ANI</sub> ${F2(c+an/1000)} · C<sub>D</sub> ${F2(c+pd/1000)} · C<sub>DT</sub> ${F2(c+(pd+m)/1000)} m`});
+ botones('g3',['Eslora ≤ 100 m','Eslora > 100 m'],0,i=>{may=i;p()})}
+/* 5.4 */
+fig('g4',[],s=>{const w=s.clientWidth,ap=w<560,e=Math.min((w-(ap?96:150))/1590,.5),h=880*e+(ap?96:86),x=w/2,y=h-300*e-30,u=v=>v*e;marco(s,h);const xv=x+540*e,xm=x-565*e;
+ s.innerHTML=ej(x,26,h-24)+pp(x,16)+lc(x,34,e)+disco(x,y,e)+peine(xv,y,e,[[285,-1,'DT'],[180,-1,'D'],[100,1,'T'],[0,1,'V'],[-100,1,'I'],[-165,1,'ANI']],N,ap?7:0)
+ +peine(xm,y,e,[[430,1,'MTD'],[345,1,'MD'],[300,-1,'MT'],[170,-1,'MV'],[20,-1,'MI'],[-165,-1,'MANI']],C.l)+eti(xm+u(12),h-8,'Madera en cubierta',C.l)+eti(xv+u(12),h-8,'Ordinarias')});
+/* 5.5 */
+fig('g5',[],s=>{const w=s.clientWidth,e=Math.min((w-110)/1090,.42),h=800*e+70,x=50+225*e+(w-110-1090*e)/2,y0=34,y=y0+u5(540,e),xv=x+540*e,u=v=>v*e;marco(s,h);
+ s.innerHTML=ej(x,12,y+u(230))+lc(x,y0,e)+disco(x,y,e)+peine(xv,y,e,[[130,-1,'D'],[-90,1,'ANI']])+gu(x-u(330),y0,x,y0)+gu(x-u(330),y,x-u(225),y)+fle(x-u(280),y0,x-u(280),y,C.c)+vert(x-u(280)-8,(y0+y)/2,w<460?'Francobordo':'Francobordo mínimo de verano',C.c)
+ +(()=>{const vx=xv+u(40),vy=y0+u(330),k=Math.min(1,e*2.6);return`<g transform="translate(${vx},${vy}) scale(${k})" stroke="${C.t}" stroke-width="1.6" stroke-linejoin="round"><path d="M-70,0H78L62,18H-52Z" fill="${C.c}"/><path d="M-30,0V-86M22,0V-94" fill="none" stroke-width="2.4"/><path d="M-27,-82Q6,-46 -27,-10ZM25,-90Q62,-50 25,-10ZM-34,-74Q-66,-40 -64,-8H-34Z" fill="#F8FAFC"/><path d="M34,-80L88,-6H60" fill="#fff" fill-opacity=".7"/></g>`+yo('capitan',vx-14*k,vy,.55*k)+lin(vx-96*k,vy+13*k,vx+100*k,vy+13*k,C.a,1.8)})()});
+function u5(v,e){return v*e}
+/* añadido: densidad */
+fig('ga',['ga-s'],s=>{const r=val('ga-s'),c=6,H=hid(c),pmm=H.V*1.025/(40*H.S*1.025/100)*10,q=pmm*(1.025-r)/.025,w=s.clientWidth,ap=w<460,e=Math.min((w-(ap?84:60))/1000,.5),h=330,x=(ap?34:30)+230*e+(w-(ap?84:60)-1000*e)/2,y=170,ya=y-q*e;marco(s,h);const m=c*1000/48;
+ let ol='';for(let i=0;i<=40;i++)ol+=`${i?'L':'M'}${w*i/40},${ya+(i%2?1.5:-1.5)}`;
+ s.innerHTML=`<rect width="${w}" height="${h}" fill="${C.casco}" fill-opacity=".07"/>`+disco(x,y,e)+peine(x+540*e,y,e,[[pmm+m,-1,'DT'],[pmm,-1,'D'],[m,1,'T'],[0,1,'V'],[-m,1,'I'],[-m-50,1,'ANI']],N,w<460?6:0)+`<path d="${ol}V${h}H0Z" fill="${C.a}" fill-opacity=".28"/>`+ruta(ol,C.a,2)+eti(12,ya-8,'Agua',C.a,'start')+(ap?'':yo('marinero',w-34,ya+16,1.2,-1)+`<path d="M${w-72},${ya+2}H${w-6}L${w-16},${ya+18}H${w-62}Z" fill="${C.l}" stroke="${N}" stroke-width="1.4"/>`);
+ $('ga-o').textContent=`p = ${F1(pmm/10)} cm · corrección = p · (1,025 − ${F3(r)}) / 0,025 = ${F1(q/10)} cm · calado permitido ${F2(c+q/1000)} m`});
+
+}</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>

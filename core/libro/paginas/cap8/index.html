@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Isocarenas e isoclinas, capítulo 8</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.eq{max-width:720px;margin:18px auto;display:flex;align-items:center;gap:16px;font-size:1.12rem}.eq>span:first-child{flex:1;text-align:center;line-height:3.2}.eq .fr{vertical-align:middle;margin:0 4px}.eq small{display:inline-block;vertical-align:middle;border-left:2px solid #0F172A;padding-left:10px;text-align:left;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-style:italic;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid #0F172A;padding:0 8px 2px}.fr>span:last-child{padding:2px 8px 0}
+sub{font-size:.72em;line-height:0}.ind{padding-left:clamp(16px,6vw,48px)}ol.lib{max-width:720px;margin:8px auto;padding-left:26px}
+table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;font-family:inherit}table.lib td{border:0;text-align:left;padding:3px 20px 3px 0;white-space:normal;cursor:auto}
+.viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
+button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+math{font-family:'STIX Two Math','Cambria Math',math;font-size:1.06em}.eq{overflow-x:auto;overflow-y:hidden}.eq>span:first-child{line-height:normal}.eq math{display:inline-block}
+.eq+.eq{margin-top:8px}h3.sub{max-width:720px;margin:26px auto 4px;font-size:1.08rem;font-weight:700;color:#0F172A}h3.cur{font-weight:400;font-style:italic}
+.def{max-width:720px;margin:6px auto;display:grid;grid-template-columns:minmax(64px,max-content) 1fr;gap:2px 18px}.def dt{font-style:italic}.def dd{margin:0}
+ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{margin:4px 0}
+.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem 'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 139–149</span></header>
+<h1>8 &nbsp;Isocarenas e isoclinas</h1>
+<h2 class="upc-sec">8.1 Definiciones</h2>
+<p class="upc-p"><i>Isocarenas.</i> Para un buque determinado, las isocarenas son carenas de igual volumen. También se pueden denominar equivolúmenes.</p>
+<p class="upc-p"><i>Flotaciones isocarenas.</i> Se llaman así a las flotaciones que limitan a las isocarenas.</p>
+<p class="upc-p"><i>Inclinaciones isocarenas.</i> Son las inclinaciones que puede tomar un buque, de manera que las flotaciones resultantes sean isocarenas.</p>
+<p class="upc-p"><i>Eje de inclinación.</i> Eje definido por la intersección de dos flotaciones. Si el ángulo de inclinación es pequeño se demostrará más adelante que el eje de inclinación pasa por el centro de gravedad de las dos superficies de flotación, y que, por tanto, éste es común para ambas.</p>
+<p class="upc-p"><i>Plano de inclinación.</i> Se llama plano de inclinación a un plano cualquiera que sea perpendicular al eje de inclinación.</p>
+<p class="upc-p"><i>Cuñas de inmersión y emersión.</i> Cuando se produce una inclinación isocarena, a la parte del buque que entra en el agua se le llama cuña de inmersión y a la parte que sale del agua, cuña de emersión. Dicho de otro modo, son los volúmenes limitados por las flotaciones isocarenas y el casco del buque, (<a class="fig-link" href="#fig-8-1">Fig. 8.1</a>).</p>
+<p class="upc-p"><i>Flotaciones isoclinas.</i> Superficies de flotación paralelas entre sí.</p>
+<p class="upc-p"><i>Zona o rebanada.</i> Al volumen comprendido entre dos flotaciones paralelas o isoclinas, se le llama zona o rebanada isocarena, (<a class="fig-link" href="#fig-8-2">Fig. 8.2</a>).</p>
+<p class="upc-p"><i>Rebanadas isocarenas.</i> Dos rebanadas son isocarenas cuando las flotaciones que las limitan son isoclinas e isocarenas, (<a class="fig-link" href="#fig-8-2">Fig. 8.2</a>).</p>
+<div id="fig-8-1"></div><figure class="ancha"><div class="ctl"><label for="i1-t">Inclinación θ (°), + a estribor</label><input type="range" id="i1-t" min="-18" max="18" step="1" value="14"></div><output id="i1-o"></output><svg id="i1-2d" class="full" role="img" aria-label="Sección con las cuñas de inmersión y emersión"></svg><figcaption>Fig. 8.1 Cuñas de inmersión y emersión</figcaption></figure>
+<div id="fig-8-2"></div><figure class="ancha"><div class="ctl tres"><div><label for="i2-t">Inclinación (°)</label><input type="range" id="i2-t" min="-14" max="14" step="1" value="7"></div><div><label for="i2-h">Separación (m)</label><input type="range" id="i2-h" min="0.5" max="3" step="0.1" value="3"></div></div><output id="i2-o"></output><svg id="i2-2d" class="full" role="img" aria-label="Dos rebanadas isocarenas"></svg><figcaption>Fig. 8.2 Rebanadas o zonas isocarenas</figcaption></figure>
+<h2 class="upc-sec">8.2 Superficie y curvas "C"</h2>
+<p class="upc-p">Se llama superficie "C" al lugar geométrico de los infinitos centros de carena correspondientes a las infinitas flotaciones isocarenas que pueda tomar el buque para un desplazamiento determinado.</p>
+<p class="upc-p">La curva "C" trayectoria, o curva "C", queda definida por las posiciones que toma el centro de carena de un buque al efectuar un giro de 360° con respecto a un mismo eje.</p>
+<p class="upc-p">Tomando como plano de inclinación el que pasa por el centro de carena correspondiente a una posición cualquiera del buque, si se proyecta ortogonalmente la superficie "C" sobre este plano se obtendrán dos curvas, una de ellas sobre la propia superficie "C" y que coincide con la ya definida curva "C", y la otra sobre el plano de inclinación, que será la llamada curva "C" proyección.</p>
+<p class="upc-p">Existen dos planos de inclinación típicos en el estudio de la Teoría del Buque que son el plano de inclinación transversal que queda definido por el eje de inclinación popa-proa y por el plano que pasa por el centro de carena de la posición de adrizado del buque, y el plano de inclinación longitudinal al que corresponde el eje de inclinación estribor-babor y el plano que pasa por la posición inicial del centro de carena.</p>
+<figure class="ancha"><div class="ctl"><label for="i3-t">Giro (°)</label><input type="range" id="i3-t" min="0" max="360" step="1" value="35"></div><output id="i3-o"></output><svg id="i3-2d" class="full" role="img" aria-label="Sección girando con las curvas C y F"></svg><figcaption>Gráfico añadido, no figura en el libro: La curva "C" y la curva "F" de la sección maestra en un giro de 360°</figcaption></figure>
+<h2 class="upc-sec">8.3 Superficie y curvas "F"</h2>
+<p class="upc-p">A la superficie formada por los centros de gravedad de las flotaciones isocarenas se le llama superficie "F". De la misma forma que se ha hecho para el centro de carena, se pueden definir el plano de inclinación, la curva "F" y la curva "F" proyección.</p>
+<h2 class="upc-sec">8.4 Superficie y curvas "R"</h2>
+<p class="upc-p">Recibe la denominación de superficie "R" de una rebanada isocarena el lugar geométrico de los infinitos centros de gravedad correspondientes a las infinitas posiciones que pueda tomar la rebanada isocarena.</p>
+<p class="upc-p">La curva "R" trayectoria, o curva "R", será la que queda formada por las posiciones del centro de gravedad de la rebanada al efectuar el buque un giro de 360° con respecto a un mismo eje de inclinación.</p>
+<p class="upc-p">La curva "R" proyectada ortogonalmente sobre el plano de inclinación que pasa por el centro de gravedad de la rebanada correspondiente a una posición cualquiera del buque define sobre este plano la curva "R" proyección.</p>
+<p class="upc-p">Planos de inclinación a tener en cuenta en el estudio de las rebanadas y curvas "R", son el transversal, para la posición de adrizado, y el longitudinal, coincidiendo con el plano diametral del buque.</p>
+<h2 class="upc-sec">8.5 Inclinaciones isocarenas. Teorema de Euler</h2>
+<p class="upc-p">Supóngase el buque adrizado, escora cero, y en aguas iguales, asiento cero, y tomando como planos de inclinación el transversal y el longitudinal, aunque también podría generalizarse para cualquier otro plano. La acción de una fuerza externa produciendo un momento que de lugar a una inclinación isocarena, se traduciría sobre los planos mencionados, en escora o asiento, respectivamente. Se va a demostrar que para inclinaciones pequeñas, la línea que define la intersección de las flotaciones isocarenas, eje de inclinación, pasa por el centro de gravedad de las superficies de ambas flotaciones. Adicionalmente supóngase, también, que los costados del barco en la zona próxima a la flotación son verticales, es decir, paralelos entre sí.</p>
+<h3 class="sub">8.5.1 Plano de inclinación transversal</h3>
+<p class="upc-p">En la <a class="fig-link" href="#fig-8-3">figura 8.3</a>, las flotaciones FL y <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub></mrow></semantics></math> son isocarenas y delimitan, conjuntamente con el casco, la cuña de emersión y la cuña de inmersión que tendrán el mismo volumen y serán simétricas con respecto a la línea central debido a la condición impuesta de costados verticales.</p>
+<div id="fig-8-3"></div><figure class="ancha"><div class="ctl tres"><div><label for="i4-t">dθ (°)</label><input type="range" id="i4-t" min="-14" max="14" step="0.5" value="10"></div><div><label for="i4-y">y = y′ (m)</label><input type="range" id="i4-y" min="0.6" max="7.4" step="0.1" value="5"></div></div><output id="i4-o"></output><svg id="i4-2d" class="full" role="img" aria-label="Cuñas transversales con sus áreas elementales"></svg><figcaption>Fig. 8.3 Inclinaciones transversales isocarenas. Teorema de Euler</figcaption></figure>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></span><span>(8.1)</span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub></mrow></semantics></math></dt><dd>volumen de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></dt><dd>volumen de inmersión</dd></dl>
+<p class="upc-p">Para determinar el volumen de las cuñas se supondrán formadas por volúmenes elementales, con la base sobre la flotación inicial, FL. Los valores de estos volúmenes elementales se calcularán multiplicando el área de la base por la altura, como se indica a continuación.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><mi>d</mi><mi>S</mi><mo>⋅</mo><mi>y</mi><mo>⋅</mo><mi>d</mi><mi>θ</mi></mrow></semantics></math></span><span>(8.2)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><mi>θ</mi></mrow></semantics></math></span><span>(8.3)</span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>e</mi></msub></mrow></semantics></math></dt><dd>volumen elemental de la cuña de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></dt><dd>volumen elemental de la cuña de inmersión</dd><dt>dS</dt><dd>área elemental (cuña de emersión)</dd><dt>dS'</dt><dd>área elemental (cuña de inmersión)</dd><dt>dθ</dt><dd>ángulo de escora</dd><dt>y, y'</dt><dd>distancias desde el centro de gravedad de cada área elemental al eje de inclinación</dd></dl>
+<p class="upc-p">El volumen de cada una de las cuñas será la suma de los volúmenes elementales, obteniéndose por integración sobre cada una de las superficies de las cuñas, tomadas sobre la superficie de flotación FL.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msub><mo>∫</mo><mi>S</mi></msub><mi>y</mi><mo>⋅</mo><mi>d</mi><mi>θ</mi><mo>⋅</mo><mi>d</mi><mi>S</mi><mo>=</mo><mi>d</mi><mi>θ</mi><msub><mo>∫</mo><mi>S</mi></msub><mi>y</mi><mo>⋅</mo><mi>d</mi><mi>S</mi></mrow></semantics></math></span><span>(8.4)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><mi>θ</mi><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>d</mi><mi>θ</mi><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></semantics></math></span><span>(8.5)</span></div>
+<dl class="def"><dt>S</dt><dd>superficie de la cuña de emersión</dd><dt>S'</dt><dd>superficie de la cuña de inmersión</dd></dl>
+<p class="upc-p">dado que</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><mi>S</mi></msub><mi>y</mi><mo>⋅</mo><mi>d</mi><mi>S</mi><mo>=</mo><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></semantics></math></span></div>
+<p class="upc-p">siendo:</p>
+<dl class="def"><dt>dS·y, dS'·y'</dt><dd>momentos de las áreas elementales con respecto al eje de inclinación</dd></dl>
+<p class="upc-p">por tanto,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub><mo>=</mo><msub><mi>M</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub></mrow></semantics></math>, MS'</dt><dd>momento del área de flotación de cada cuña con respecto al eje de inclinación</dd></dl>
+<p class="upc-p">La suma de estos momentos será el momento total de la superficie de flotación, FL, con respecto al eje de inclinación.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub><mo>−</mo><msub><mi>M</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo>=</mo><msub><mi>M</mi><mi>F</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>F</mi></msub><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><msub><mi>y</mi><mi>F</mi></msub></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>momento de la flotación FL con respecto al eje de inclinación longitudinal</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>superficie de la flotación FL</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>brazo transversal</dd></dl>
+<p class="upc-p">La expresión anterior indica que el brazo transversal debe ser cero, por tanto que el eje de inclinación debe pasar por el centro de gravedad, F, de la superficie de flotación.</p>
+<p class="upc-p">Argumentando de igual forma para la flotación <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub></mrow></semantics></math>, se concluye que la línea de intersección de las flotaciones isocarenas, FL y <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub></mrow></semantics></math>, también debe pasar por el centro de gravedad de la flotación <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub></mrow></semantics></math>. En definitiva, para ángulos de escora pequeños, el centro de flotación, F, no modifica su posición transversal inicial.</p>
+<h3 class="sub">8.5.2 Plano de inclinación longitudinal</h3>
+<p class="upc-p">Sobre el plano longitudinal la demostración del Teorema de Euler se hará de la misma forma; pero en su aplicación y conclusiones hay que tener en cuenta una consideración importante, como es que el buque no es simétrico longitudinalmente, lo cual hace más crítico el concepto de ángulo de inclinación longitudinal pequeño.</p>
+<div id="fig-8-4"></div><figure class="ancha"><div class="ctl tres"><div><label for="i5-t">Asiento A (m)</label><input type="range" id="i5-t" min="-3.5" max="3.5" step="0.1" value="-3"></div><div><label for="i5-x">x = x′ (m)</label><input type="range" id="i5-x" min="6" max="38" step="1" value="30"></div></div><output id="i5-o"></output><svg id="i5-2d" class="full" role="img" aria-label="Cuñas longitudinales con sus áreas elementales"></svg><figcaption>Fig. 8.4 Inclinaciones longitudinales. Teorema de Euler</figcaption></figure>
+<p class="upc-p">Siguiendo, por tanto, los mismos pasos realizados para el plano transversal, en el plano de inclinación longitudinal será, (<a class="fig-link" href="#fig-8-4">Fig. 8.4</a>):</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><mi>d</mi><mi>S</mi><mo>⋅</mo><mi>x</mi><mo>⋅</mo><mi>d</mi><mi>ψ</mi></mrow></semantics></math></span><span>(8.6)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><mi>ψ</mi></mrow></semantics></math></span><span>(8.7)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub><mo>=</mo><msub><mo>∫</mo><mi>S</mi></msub><mi>x</mi><mo>⋅</mo><mi>d</mi><mi>ψ</mi><mo>⋅</mo><mi>d</mi><mi>S</mi><mo>=</mo><mi>d</mi><mi>ψ</mi><msub><mo>∫</mo><mi>S</mi></msub><mi>x</mi><mo>⋅</mo><mi>d</mi><mi>S</mi></mrow></semantics></math></span><span>(8.8)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><mi>ψ</mi><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>d</mi><mi>ψ</mi><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></semantics></math></span><span>(8.9)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><mi>S</mi></msub><mi>x</mi><mo>⋅</mo><mi>d</mi><mi>S</mi><mo>=</mo><msub><mo>∫</mo><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>⋅</mo><mi>d</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub><mo>−</mo><msub><mi>M</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo>=</mo><msub><mi>M</mi><mi>F</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>F</mi></msub><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><msub><mi>x</mi><mi>F</mi></msub></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub></mrow></semantics></math></dt><dd>volumen de la cuña longitudinal de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></dt><dd>volumen de la cuña longitudinal de inmersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>e</mi></msub></mrow></semantics></math></dt><dd>volumen elemental de la cuña de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>i</mi></msub></mrow></semantics></math></dt><dd>volumen elemental de la cuña de inmersión</dd><dt>dS</dt><dd>área elemental (cuña de emersión)</dd><dt>dS'</dt><dd>área elemental (cuña de inmersión)</dd><dt>dΨ</dt><dd>ángulo de inclinación longitudinal</dd><dt>x, x'</dt><dd>distancias desde el centro de gravedad de cada área elemental al eje de inclinación</dd><dt>S</dt><dd>superficie de flotación de la cuña de emersión</dd><dt>S'</dt><dd>superficie de flotación de la cuña de inmersión</dd><dt>dS·x</dt><dd>momento del área elemental con respecto al eje de inclinación</dd><dt>dS'·x'</dt><dd>momento del área elemental con respecto al eje de inclinación</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub></mrow></semantics></math></dt><dd>momento del área de flotación de la cuña de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub></mrow></semantics></math></dt><dd>momento del área de flotación de la cuña de emersión</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>momento de la flotación FL con respecto al eje de inclinación transversal</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>área de la superficie de flotación</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>brazo longitudinal</dd></dl>
+<div class="upc-p"><p class="ed"><b>Nota de esta edición.</b> En la definición de <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><msup><mi>S</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub></mrow></semantics></math> el libro dice «cuña de emersión»; por el desarrollo se trata de la cuña de inmersión.</p></div>
+<p class="upc-p">Por tanto, el eje de inclinación transversal pasa por el centro de gravedad, F, de la superficie de flotación. Nuevamente esto se demostraría para <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub></mrow></semantics></math>, llegando a la misma conclusión. Para ángulos de inclinación longitudinal pequeños, el comportamiento del buque es como si no se modificara la posición longitudinal de F, centro de gravedad de la superficie de flotación.</p>
+<h2 class="upc-sec">8.6 Propiedades del centro de flotación</h2>
+<p class="upc-p">A pesar de que ya han sido citadas, se hace una nueva referencia a las dos grandes propiedades del centro de flotación, pero en este caso desde el punto de vista de las definiciones dadas sobre flotaciones isocarenas y flotaciones isoclinas.</p>
+<ol class="lib" start="1"><li>Para pequeños ángulos de inclinación, las flotaciones isocarenas se cortan según el eje de inclinación que pasa por el centro de gravedad de la superficie de flotación. Por tanto, el buque escora o cabecea según un eje longitudinal o transversal, respectivamente, que pasa por el centro de flotación.</li><li>Suponiendo un buque de costados verticales en la zona de la flotación, cuando se carga o descarga un peso pequeño en la vertical del centro de gravedad de la superficie de flotación, el buque tomará una flotación isoclina con respecto a la inicial.</li></ol>
+<h2 class="upc-sec">8.7 Simetría transversal del buque</h2>
+<p class="upc-p">El plano diametral del buque es un plano de simetría; por tanto, las bandas de estribor y de babor del buque son simétricas, como ya se había citado. Tomando como plano de inclinación el transversal, las curvas "C", "F" y "R" serán simétricas con respecto a la línea central, aunque no estarán contenidas en este plano de inclinación transversal. Sin embargo, con respecto al plano de inclinación longitudinal, no habrá simetría en las curvas "C", "F" y "R", pero estarán contenidas en dicho plano, por ser el eje de inclinación perpendicular al plano de simetría.</p>
+<h2 class="upc-sec">8.8 Curvas hidrostáticas</h2>
+<p class="upc-p">Aquella información del buque que viene determinada por sus formas, y que es interesante a la hora de resolver los problemas de calados, escora y estabilidad, viene representada en las curvas hidrostáticas, (Apéndice I).</p>
+<p class="upc-p">Las curvas se determinan en función de los calados de las diferentes flotaciones isoclinas. Cuando el asiento y la escora sean cero, se denominan flotaciones isoclinas rectas, y cuando tienen asiento, flotaciones isoclinas inclinadas. Si bien se podría hablar de inclinaciones longitudinales o transversales, estas últimas no suelen calcularse; es más, lo usual es que las hidrostáticas se basen en flotaciones isoclinas rectas. Tratándose de las curvas hidrostáticas se emplean también las denominaciones de carenas rectas y carenas inclinadas.</p>
+<p class="upc-p">Las curvas hidrostáticas de los buques, mercantes principalmente, se suelen calcular, según lo dicho, para asiento cero y para la condición de adrizado. De modo que, para aquellas situaciones que no se correspondan con las del cálculo, se obtendrán datos aproximados, aunque, en la mayoría de los casos, suficientemente válidos. La aproximación de los datos estará en relación inversa con los valores de asiento y escora que tenga el buque en una condición de carga, es decir, cuanto menores sean éstos valores, mayor será el grado de aproximación.</p>
+<p class="upc-p">En las curvas hidrostáticas se entra en ordenadas con el calado medio correspondiente a la vertical de F, por tanto, corregido por asiento en su caso, y en abscisas se encontrarán datos tales como:</p>
+<ul class="lib"><li>Desplazamiento</li><li>Volumen sumergido</li><li>Área de la flotación</li><li>Área de la cuaderna maestra</li><li>Superficie mojada</li><li>⊗F</li><li>KC</li><li>⊗C</li><li>Toneladas por centímetro de inmersión</li><li>Momento unitario para variar el asiento 1 cm</li><li>Radio metacéntrico transversal</li><li>Radio metacéntrico longitudinal</li><li>Coeficientes de afinamiento</li><li>Etc.</li></ul>
+<figure class="ancha"><div class="ctl"><label for="i6-c">Calado medio (m)</label><input type="range" id="i6-c" min="1" max="8.7" step="0.05" value="6"></div><output id="i6-o"></output><svg id="i6-2d" class="full" role="img" aria-label="Curvas hidrostáticas"></svg><figcaption>Gráfico añadido, no figura en el libro: Curvas hidrostáticas del buque de ejemplo</figcaption></figure>
+<p class="upc-p">Cada una de las curvas puede tener su escala, o utilizar una equivalencia entre el número de divisiones leídas en las abscisas y el valor que deben representar en cada caso. Las unidades utilizadas son toneladas y metros, salvo cuando se trata de las curvas de <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>C</mi></msub></mrow></semantics></math>, toneladas por centímetro, y Mu, momento unitario para variar el asiento un centímetro, este último en Tm x m / cm. Los coeficientes de afinamiento son adimensionales.</p>
+<p class="upc-p">Finalmente, dos observaciones:</p>
+<p class="upc-p">a) las curvas de las áreas de las flotaciones y de toneladas por centímetro, serán paralelas, y</p>
+<p class="upc-p">b) la curva del volumen sumergido será, también, el desplazamiento del buque flotando en agua de densidad igual a uno.</p>
+<h2 class="upc-sec">8.9 Propiedad de la curva del volumen sumergido</h2>
+<p class="upc-p">El volumen sumergido, ∇, en función del calado, z, puede calcularse por la integral</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><mi>S</mi><mo>⋅</mo><mi>d</mi><mi>z</mi></mrow></semantics></math></span><span>(8.10)</span></div>
+<p class="upc-p">siendo S el área de la superficie de flotación.</p>
+<p class="upc-p">Calculando el volumen sumergido para diferentes calados se obtendrá la correspondiente curva, (<a class="fig-link" href="#fig-8-5">Fig. 8.5</a>). A partir de la ecuación anterior, se establece que,</p>
+<div id="fig-8-5"></div><figure class="ancha"><div class="ctl"><label for="i7-c">Calado z (m)</label><input type="range" id="i7-c" min="1" max="8" step="0.1" value="4.5"></div><output id="i7-o"></output><svg id="i7-2d" class="full" role="img" aria-label="Curva del volumen sumergido y su tangente"></svg><figcaption>Fig. 8.5 Propiedad de la curva del volumen sumergido</figcaption></figure>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi mathvariant="normal">∇</mi><mo>=</mo><mi>S</mi><mo>⋅</mo><mi>d</mi><mi>z</mi></mrow></semantics></math></span><span>(8.11)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi mathvariant="normal">∇</mi></mrow><mrow><mi>d</mi><mi>z</mi></mrow></mfrac></mrow></semantics></math></span><span>(8.12)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>z</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi mathvariant="normal">∇</mi></mrow><mi>S</mi></mfrac></mrow></semantics></math></span><span>(8.13)</span></div>
+<p class="upc-p">De la <a class="fig-link" href="#fig-8-5">figura 8.5</a></p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi>α</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi mathvariant="normal">∇</mi></mrow><mrow><mi>d</mi><mi>z</mi></mrow></mfrac></mrow></semantics></math></span><span>(8.14)</span></div>
+<p class="upc-p">de lo que se deduce que,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi>α</mi><mo>=</mo><mi>S</mi></mrow></semantics></math></span><span>(8.15)</span></div>
+<p class="upc-p">En consecuencia, la tangente del ángulo α, cuyos lados son la tangente a un punto de la curva del volumen sumergido y el eje vertical, tiene por valor el área de la flotación del calado correspondiente al punto de tangencia.</p>
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/handle/2099.3/36216" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+
+const GENTE={"capitan": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#0F172A\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#0F172A\"/><path d=\"M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#FDBA74\"/><ellipse cx=\"0\" cy=\"-23.6\" rx=\"5\" ry=\"2\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".6\"/><rect x=\"-3.8\" y=\"-22.6\" width=\"7.6\" height=\"1.4\" fill=\"#0F172A\"/><circle cx=\"0\" cy=\"-23.4\" r=\".9\" fill=\"#FBBF24\"/><rect x=\"2\" y=\"-21.6\" width=\"5\" height=\"2.4\" rx=\"1\" fill=\"#1E293B\"/><path d=\"M-2,-14H-1M-2,-11H-1\" stroke=\"#FBBF24\" stroke-width=\"1.2\"/>", "marinero": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#1D4ED8\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#fff\"/><path d=\"M4,-15L8,-21M-4,-15L-6,-10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#C68642\"/><path d=\"M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".7\"/><path d=\"M-4,-14.5H4M-4,-11.5H4\" stroke=\"#1D4ED8\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\".6\"/>", "estibador": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#334155\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#EA580C\"/><path d=\"M4,-15L8,-13M-4,-15L-7,-19\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#8D5524\"/><path d=\"M-4,-21A4,4 0 0 1 4,-21Z\" fill=\"#FACC15\" stroke=\"#0F172A\" stroke-width=\".6\"/><path d=\"M-4,-12H4\" stroke=\"#FEF08A\" stroke-width=\"1.6\"/>"};
+/* hidrostáticas del casco de ejemplo */
+const hid=c=>{const n=160,dx=115/n,m=26;let V=0,Mx=0,Mz=0,S=0,Fx=0,Vp=0;for(let i=0;i<=n;i++){const x=-7+i*dx;let a=0,az=0;for(let j=0;j<=m;j++){const t=j/m,z=c*t*t,w=(j?z-c*((j-1)/m)**2:0)/2+(j<m?c*((j+1)/m)**2-z:0)/2,y=2*semi(x,z);a+=y*w;az+=y*z*w}const y=2*semi(x,c-1e-6);V+=a*dx;Mx+=a*x*dx;Mz+=az*dx;S+=y*dx;Fx+=y*x*dx;if(x<50)Vp+=a*dx;else if(x-dx<50)Vp+=a*(dx/2-(x-50))}
+  let Sm=0;for(let j=0;j<200;j++)Sm+=2*semi(50,c*(j+.5)/200)*c/200;return{V,S,xF:Fx/S,xC:Mx/V,KC:Mz/V,Sm,Vp,Vr:V-Vp}};
+const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}), sg2=n=>(n<0?'−':'+')+F2(Math.abs(n)), F3=n=>n.toFixed(3).replace('.',',');
+const M16=2*B;
+const fle=(x1,y1,x2,y2,c,w=1.6)=>{const l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,p=(x,y,s)=>`M${x+s*(u*8-v*3.6)},${y+s*(v*8+u*3.6)}L${x},${y}L${x+s*(u*8+v*3.6)},${y+s*(v*8-u*3.6)}`;return ruta(`M${x1},${y1}L${x2},${y2}${p(x1,y1,1)}${p(x2,y2,-1)}`,c,w)};
+const yo=(t,x,y,s=.8,v=1)=>`<g transform="translate(${x},${y}) scale(${s*v},${s})">${GENTE[t]}</g>`;
+const obs=(id,f)=>{const el=$(id);const o=new ResizeObserver(()=>el.clientWidth&&f(el));o.observe(el);return()=>el.clientWidth&&f(el)};
+
+/* ===== Escena 3D ===== */
+function escena(id,yaw0,pit0,dib){
+  const cv=$(id+'-3d');let yaw=yaw0,pit=pit0,W=0,H=0,cola=0;
+  function pinta(){if(!W)return;const g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit),ext=Math.abs(cA)*63+Math.abs(sA)*12,k=Math.min((W-28)/2/ext,H/2/(10+(Math.abs(sA)*57+Math.abs(cA)*10)*Math.abs(sP)));
+    const P=([x,y,z])=>{x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]},V=[-sA*cP,-cA*cP,sP],L=[-.25,-.55,.8];
+    const A={g,W,H,P,V,
+      poli(p,o={}){g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});if(o.c!==0)g.closePath();if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.setLineDash(o.d||[]);g.strokeStyle=o.s;g.lineWidth=o.w||1;g.stroke();g.setLineDash([])}},
+      casco(e=2,v=99,sg=-1,alfa=1){const r=[];for(const m of malla){const q=recorta(m.q,e,v,sg);if(q.length<3)continue;const a=q[0],b=q[1],c=q[2],f=q[q.length-1],u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[f[0]-b[0],f[1]-b[1],f[2]-b[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+          if(alfa<1){const my=q.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;if(ok===null)continue;if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<=0)continue}
+          else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+          const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
+        r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
+      punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
+    dib(A)}
+  const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;cv.addEventListener('pointerdown',e=>{ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!ag)return;yaw+=(e.clientX-ag[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-ag[1])*.006,-.5,1.45);ag=[e.clientX,e.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  $(id+'-r').addEventListener('click',()=>{yaw=yaw0;pit=pit0;pide()});
+  const s=$(id+'-s');if(s)s.addEventListener('input',pide);return pide}
+const flot=z=>{const c=cAgua(z);return[...c.map(q=>[q[0],q[1],z]),...c.reverse().map(q=>[q[0],-q[1],z])]};
+const secc=(x,z)=>{const c=cCuad(50).filter(q=>q[1]<z);c.push([semi(50,z),z]);return[...c.map(q=>[x,q[0],q[1]]),...c.reverse().map(q=>[x,-q[0],q[1]])]};
+const perf=[...popaPerfil.filter(q=>q[1]<=cub(q[0])+SUP).reverse(),...proaPerfil.filter(q=>q[1]<=cub(q[0])+SUP)].map(q=>[q[0],0,q[1]]);
+
+
+/* gráfico cartesiano: devuelve X,Y y el dibujo de los ejes */
+const ejes=(s,h,x,y,o={})=>{const w=marco(s,h),l=o.l??46,r=o.r??26,t=o.t??26,b=o.b??44,X=v=>l+(v-x[0])/(x[1]-x[0])*(w-l-r),Y=v=>h-b-(v-y[0])/(y[1]-y[0])*(h-t-b);
+  let d=lin(X(x[0]),Y(o.y0??Math.max(0,y[0])),w-r+12,Y(o.y0??Math.max(0,y[0])),C.t,1.4)+lin(X(o.x0??x[0]),h-b,X(o.x0??x[0]),t-12,C.t,1.4);
+  const oy=Y(o.y0??Math.max(0,y[0])),ox=X(o.x0??x[0]);d+=ruta(`M${w-r+6},${oy-4}L${w-r+13},${oy}L${w-r+6},${oy+4}M${ox-4},${t-6}L${ox},${t-13}L${ox+4},${t-6}`,C.t,1.4);
+  if(o.nx)d+=txt(w-r+8,oy+20,o.nx,C.t,'end');if(o.ny)d+=txt(ox+8,t-6,o.ny,C.t,'start');
+  for(const v of o.tx||[])d+=lin(X(v),oy-3,X(v),oy+3,C.t)+txt(X(v),oy+17,(o.fx||String)(v),C.s);
+  for(const v of o.ty||[])d+=lin(X(x[0]),Y(v),w-r,Y(v),'#E2E8F0')+txt(ox-7,Y(v)+4,(o.fy||String)(v),C.s,'end');
+  return{w,h,X,Y,d}};
+const cur=(f,a,b,X,Y,n=80)=>pl(rango(a,b,n).map(v=>[v,f(v)]),q=>X(q[0]),q=>Y(q[1]));
+const area=(f,a,b,X,Y,col,op=.3,z=0,n=60)=>`<path d="${cur(f,a,b,X,Y,n)}L${X(b)},${Y(z)}L${X(a)},${Y(z)}Z" fill="${col}" fill-opacity="${op}"/>`;
+const sub=(a,b)=>`${a}<tspan dy="4" font-size="10">${b}</tspan>`;
+const pun=(x,y,n,c=C.t,dx=9,dy=-7,an='start')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`+(n?`<text x="${x+dx}" y="${y+dy}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text>`:'');
+const eti=(x,y,t,c=C.t,an='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const val=i=>+$(i).value;
+/* une mandos y dibujo */
+const fig=(id,ms,f)=>{const p=obs(id+'-2d',f);for(const m of ms)$(m).addEventListener('input',p);return p};
+const botones=(id,ns,ini,f)=>{const b=$(id+'-b');b.innerHTML=ns.map((n,i)=>`<button type="button" aria-pressed="${i===ini}">${n}</button>`).join('');[...b.children].forEach((x,i)=>x.onclick=()=>{[...b.children].forEach((o,j)=>o.setAttribute('aria-pressed',i===j));f(i)})};
+/* perfil de buque: devuelve escalas y piezas */
+const nave=(s,h,o={})=>{const w=marco(s,h),l=o.l??16,r=o.r??16,k=(w-l-r)/118,kv=Math.max(k*(o.v||1.3),o.m||7),zb=o.zb??h-30,X=x=>l+(x+8.5)*k,Z=z=>zb-z*kv,g=w<560?.62:.85;
+ const cb=e=>{const c=cCub(e);return ruta(pl(c,q=>X(q[0]),q=>Z(q[2])),C.t,1.3)};
+ const casa=(x=2,y=TOLD)=>{const b=cub(8)+SUP,u=(a,c,z0,z1,f='#F8FAFC')=>`<rect x="${X(a)}" y="${Z(z1)}" width="${(c-a)*k}" height="${(z1-z0)*kv}" rx="2" fill="${f}" stroke="${C.t}" stroke-width="1.4"/>`;
+  let t=`<path d="M${X(2)},${Z(b)}V${Z(b+5.6)}Q${X(2)},${Z(b+6.8)} ${X(3.2)},${Z(b+6.8)}H${X(4.6)}Q${X(5.6)},${Z(b+6.8)} ${X(5.6)},${Z(b+5.6)}V${Z(b)}Z" fill="${C.c}" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(2)}" y="${Z(b+5.2)}" width="${3.6*k}" height="${.9*kv}" fill="#fff"/>`+u(4.6,12.8,b,b+2.4)+u(5.4,13,b+2.4,b+4.6)+u(5.6,14.6,b+4.6,b+4.95,'#CBD5E1')+u(6.4,13.4,b+4.95,b+6.9);
+  t+=`<rect x="${X(8.6)}" y="${Z(b+6.5)}" width="${4.8*k}" height="${.95*kv}" fill="${C.a}" fill-opacity=".55"/>`;for(let i=0;i<4;i++)t+=`<circle cx="${X(6+i*1.8)}" cy="${Z(b+1.3)}" r="${Math.min(3,k*.42)}" fill="${C.a}" fill-opacity=".6" stroke="${C.t}" stroke-width=".8"/>`;
+  return t+lin(X(9.6),Z(b+6.9),X(9.6),Z(b+10),C.t,1.6)+`<circle cx="${X(7)}" cy="${Z(b+3.5)}" r="${Math.min(4,k*.55)}" fill="none" stroke="#EA580C" stroke-width="2"/>`};
+ return{w,h,X,Z,k,kv,g,cb,casa,casco:(f='#fff')=>`<path d="${perfilD(X,Z)}" fill="${f}" stroke="${C.t}" stroke-width="2.2"/>`,quilla:Z(0),
+  timon:`<path d="M${X(-2)},${Z(4.6)}L${X(1.3)},${Z(4.6)}L${X(1.3)},${Z(.5)}L${X(-1.6)},${Z(.5)}Z" fill="${C.casco}"/>`+lin(X(0),Z(9.4),X(0),Z(.2),C.casco,2),
+  gente:(t,x,z,v=1)=>yo(t,X(x),Z(z),g,v),mar:(z,c=C.a)=>lin(X(-8.5),Z(z),X(109.5),Z(z),c,1.6)}};
+const cadena=(...p)=>p.map(q=>`${q[0]},${q[1]}`).join(' ');
+const pg=(p,f='none',c=C.t,w=1.6,x='')=>`<polygon points="${cadena(...p)}" fill="${f}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const vert=(x,y,t,c=C.t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const RAYAS=(i,c=C.a)=>`<defs><pattern id="${i}a" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${c}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${c}" stroke-width="1.6"/></pattern><pattern id="${i}b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="${C.l}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.l}" stroke-width="1.6"/></pattern></defs>`;
+const frac=(x,y,a,b,c=C.t)=>`<g fill="${c}" text-anchor="middle"><text x="${x}" y="${y-3}">${a}</text><line x1="${x-7}" x2="${x+7}" y1="${y}" y2="${y}" stroke="${c}"/><text x="${x}" y="${y+13}">${b}</text></g>`;
+/* tabla hidrostática del buque de ejemplo e interpolación */
+const TH=(()=>{let t;return()=>t||(t=rango(.5,8.75,33).map(c=>{const h=hid(c);return{c,...h,D:h.V*1.025,Tc:h.S*.01025}}))})();
+const itp=(k,v)=>{const t=TH();let i=1;while(i<t.length-1&&t[i][k]<v)i++;const a=t[i-1],b=t[i],q=(v-a[k])/(b[k]-a[k]),o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*q;return o};
+const porC=c=>itp('c',c),porD=D=>itp('D',D);
+const guia=(x1,y1,x2,y2,c=C.s)=>lin(x1,y1,x2,y2,c,1,'stroke-dasharray="4 3"');
+const eje2=(x,a,b,t,c=C.s)=>lin(x,a,x,b,c,1.1,'stroke-dasharray="7 3 1 3"')+(t?eti(x,a-5,t,c):'');
+/* grúa de cubierta con pluma en celosía; (x,y) base, (xp,yp) gancho */
+const grua=(x,y,xp,yp,k=1,yt=0)=>{const px=x,py=y-34*k,tx=xp,ty=yt||Math.min(y-74*k,yp-26*k),l=Math.hypot(tx-px,ty-py),u=(tx-px)/l,v=(ty-py)/l,n=Math.max(4,Math.round(l/(11*k))),w=5*k,P=(t,s)=>[px+u*l*t-v*s*w*(1-.7*t),py+v*l*t+u*s*w*(1-.7*t)];let z='';for(let i=0;i<=n;i++){const p=P(i/n,i%2?1:-1);z+=(i?'L':'M')+p.map(q=>q.toFixed(1)).join()}
+ return`<rect x="${x-5*k}" y="${y-28*k}" width="${10*k}" height="${28*k}" fill="#EAB308" stroke="${C.t}" stroke-width="1.2"/><path d="M${P(0,1)}L${P(1,1)}M${P(0,-1)}L${P(1,-1)}${z}" fill="none" stroke="#A16207" stroke-width="1.6"/>`+lin(x-8*k*Math.sign(u||1),y-52*k,tx,ty,C.t,1)+lin(x-8*k*Math.sign(u||1),y-52*k,x,y-40*k,C.t,1.6)
+ +`<rect x="${x-10*k}" y="${y-43*k}" width="${20*k}" height="${16*k}" rx="2" fill="#FACC15" stroke="${C.t}" stroke-width="1.2"/><rect x="${x+(u<0?-8:1)*k}" y="${y-40*k}" width="${7*k}" height="${7*k}" fill="${C.a}" fill-opacity=".6"/>`+lin(tx,ty,xp,yp-6*k,C.t,1.3)+ruta(`M${xp},${yp-7*k}q${4*k},${2*k} ${2*k},${5*k}q${-3*k},${3*k} ${-5*k},${-1*k}`,C.t,1.8)};
+const peso=(x,y,a,b,t='')=>`<rect x="${x-a/2}" y="${y-b/2}" width="${a}" height="${b}" rx="2" fill="${C.l}" stroke="${C.t}" stroke-width="1.5"/>`+rango(1,4,3).map(i=>lin(x-a/2+a*i/5,y-b/2+3,x-a/2+a*i/5,y+b/2-3,'#fff',1,'stroke-opacity=".55"')).join('')+`<circle cx="${x}" cy="${y}" r="3.4" fill="${C.t}" stroke="#fff"/>`+(t?eti(x+a/2+6,y+5,t,C.l,'start'):'');
+/* sección maestra a escala, escotilla abierta; y + a estribor (derecha) */
+const mano=(s,h,o={})=>{const w=marco(s,h),ap=w<560,e=o.e||Math.min((w-(ap?70:260))/16.6,20),cx=o.cx??(ap||o.centro?w/2:w/2-60),zb=o.zb??h-34,Y=y=>cx+y*e,Z=z=>zb-z*e,H=PUNTAL,cz=y=>H+.35*(1-(y/8)**2),es=o.es??4.8;
+ const lado=q=>rango(0,1,30).map(t=>{const z=H*t*t;return[q*semi(50,z),z]}),p=[...lado(-1).reverse(),...lado(1)];
+ return{w,h,ap,e,cx,Y,Z,cz,casco:(f='#fff')=>`<path d="M${p.map(q=>Y(q[0]).toFixed(1)+','+Z(q[1]).toFixed(1)).join('L')}${es?`L${Y(es)},${Z(cz(es))}V${Z(cz(es)+1)}M${Y(-8)},${Z(H)}L${Y(-es)},${Z(cz(es))}V${Z(cz(es)+1)}`:'L'+rango(8,-8,20).map(y=>Y(y)+','+Z(cz(y))).join('L')}" fill="${f}" stroke="${C.t}" stroke-width="2.2" stroke-linejoin="round"/>`+(o.fondo===0?'':lin(Y(-semi(50,1.2)),Z(1.2),Y(semi(50,1.2)),Z(1.2),C.g,1.4)),
+  agua:(c,o2=.12)=>`<rect x="0" y="${Z(c)}" width="${w}" height="${h-Z(c)}" fill="${C.a}" fill-opacity="${o2}"/>`+lin(0,Z(c),w,Z(c),C.a,1.8),
+  gente:(t,y,z,v=1)=>yo(t,Y(y),Z(z??cz(y)),ap?.7:.95,v),
+  muelle:(gx,gz,alt)=>{if(ap)return'';const x=Math.min(Y(8)+70,w-70),y=Z(8.2);return`<path d="M${x-44},${h}V${y}H${w}V${h}Z" fill="#E2E8F0" stroke="${C.s}" stroke-width="1.4"/>`+rango(0,3,4).map(i=>lin(x-44,y+14+i*26,x-38,y+14+i*26,C.s,4)).join('')+grua(x+8,y,Y(gx),Z(gz),1.15,alt)+yo('capitan',Math.min(x+50,w-14),y,.95,-1)}}};
+/* ===== carenas inclinadas: + estribor (derecha) hacia abajo; altura h = z·cosθ − y·senθ ≤ d ===== */
+const RAD=Math.PI/180;
+const polX=(()=>{const m={};return x=>m[x]||(m[x]=(()=>{const H=cub(x),r=rango(0,1,18).map(t=>H*t*t).map(z=>[semi(x,z),z]);return[...r,...r.slice().reverse().map(q=>[-q[0],q[1]])]})())})();
+const recP=(p,a,b,d)=>{const r=[];for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],hu=a*u[0]+b*u[1]-d,hv=a*v[0]+b*v[1]-d;if(hu<=0)r.push(u);if((hu<0&&hv>0)||(hu>0&&hv<0)){const t=hu/(hu-hv);r.push([u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t])}}return r};
+const cenP=p=>{let A=0,Y=0,Z=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],c=u[0]*v[1]-v[0]*u[1];A+=c;Y+=(u[0]+v[0])*c;Z+=(u[1]+v[1])*c}return A?{A:Math.abs(A/2),y:Y/3/A,z:Z/3/A}:{A:0,y:0,z:0}};
+const bisec=(f,a,b,n=36)=>{for(let i=0;i<n;i++){const m=(a+b)/2;f(m)<0?a=m:b=m}return(a+b)/2};
+/* sección x con área A y escora θ (grados) */
+const secI=(g,A,x=50)=>{const s=Math.sin(g*RAD),c=Math.cos(g*RAD),p=polX(x),d=bisec(q=>cenP(recP(p,-s,c,q)).A-A,-16,16),r=recP(p,-s,c,d);return{d,s,c,p:r,...cenP(r)}};
+const EST=rango(-6,108,38).map((x,i)=>({x,w:3*(i%38?1:.5)}));
+const carI=(g,d)=>{const s=Math.sin(g*RAD),c=Math.cos(g*RAD);let V=0,Y=0,Z=0,X=0;for(const e of EST){const q=cenP(recP(polX(e.x),-s,c,d));V+=q.A*e.w;Y+=q.A*q.y*e.w;Z+=q.A*q.z*e.w;X+=q.A*e.x*e.w}return{V,y:V?Y/V:0,z:V?Z/V:0,x:V?X/V:0,d}};
+const isoV=(g,V)=>carI(g,bisec(d=>carI(g,d).V-V,-16,16,30));
+/* inercias de la flotación recta de calado c */
+const ine=c=>{const h=hid(c);let T=0,L=0;const n=230,dx=115/n;for(let i=0;i<=n;i++){const x=-7+i*dx,y=semi(x,c-1e-6);T+=2/3*y**3*dx;L+=2*y*(x-h.xF)**2*dx}return{...h,IT:T,IL:L,D:h.V*1.025,RMT:T/h.V,RML:L/h.V,KMT:h.KC+T/h.V,KML:h.KC+L/h.V}};
+
+const nM=v=>v<0?'−'+F2(-v):F2(v),pol=(n,p,f,o=1,c='none',w=1)=>`<polygon points="${p.map(q=>n.Y(q[0]).toFixed(1)+','+n.Z(q[1]).toFixed(1)).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${c}" stroke-width="${w}"/>`;
+const cu=(g,A)=>{const a=secI(0,A),b=secI(g,A),P=polX(50),im=recP(recP(P,-b.s,b.c,b.d),0,-1,-a.d),em=recP(recP(P,0,1,a.d),b.s,-b.c,-b.d);return{a,b,im,em,ci:cenP(im),ce:cenP(em)}};
+const wl=(n,q,c,w=2,k=9.2)=>{const z=y=>(q.d+y*q.s)/q.c;return lin(n.Y(-k),n.Z(z(-k)),n.Y(k),n.Z(z(k)),c,w)};
+const A6=secI(0,1).p&&cenP(recP(polX(50),0,1,6)).A,sec=(s,h,zb)=>{const ap=s.clientWidth<560;return mano(s,ap?h*.8:h,{centro:1,es:0,e:Math.min((s.clientWidth-(ap?76:220))/16.6,(h-90)/11.5,24),zb:ap?h*.8-30:h-36})};
+const tri=n=>n.gente('marinero',-5.5)+n.gente('capitan',0)+n.gente('estibador',5.2,undefined,-1);
+fig('i1',['i1-t'],s=>{const t=val('i1-t'),n=sec(s,360),{Y,Z}=n,q=cu(t,A6),g=t>=0?1:-1;
+ s.innerHTML=n.casco('#fff')+pol(n,q.b.p,C.a,.12)+(t?pol(n,q.im,C.a,.5)+pol(n,q.em,C.l,.42):'')+wl(n,q.a,C.a)+(t?wl(n,q.b,C.c):'')+eje2(n.cx,24,Z(-.9),'℄')+eti(Y(-9.2)-8,Z(6)-(t<0?-16:7),'F',C.a)+eti(Y(9.2)+8,Z(6)-(t>0?-16:7),'L',C.a)
+ +(t?eti(Y(-9.2)-8,Z(6-9.2*Math.tan(t*RAD))+(t<0?-7:16),"F'",C.c)+eti(Y(9.2)+8,Z(6+9.2*Math.tan(t*RAD))+(t>0?-7:16),"L'",C.c)+guia(Y(0),Z(6),Y(q.ce.y),Z(q.ce.z))+guia(Y(0),Z(6),Y(q.ci.y),Z(q.ci.z))+pun(Y(q.ce.y),Z(q.ce.z),sub('h','1'),C.l,-g*10,5,g>0?'end':'start')+pun(Y(q.ci.y),Z(q.ci.z),sub('h','2'),C.a,g*10,5,g>0?'start':'end')+lin(Y(0),Z(q.a.z),Y(q.b.y),Z(q.b.z),C.v,2.5):'')+pun(Y(0),Z(q.a.z),'C',C.t,-g*10,5,g>0?'end':'start')+(t?pun(Y(q.b.y),Z(q.b.z),"C'",C.v,g*10,5,g>0?'start':'end'):'')+tri(n);
+ $('i1-o').textContent=t?`Cuña de inmersión ${F2(q.ci.A)} m² = cuña de emersión ${F2(q.ce.A)} m² · CC′ = ${F2(Math.hypot(q.b.y,q.b.z-q.a.z))} m`:'Sin inclinación no hay cuñas'});
+fig('i2',['i2-t','i2-h'],s=>{const t=val('i2-t'),h=val('i2-h'),n=sec(s,360),{Y,Z}=n,c0=4,A=c=>cenP(recP(polX(50),0,1,c)).A,a=secI(t,A(c0)),b=secI(t,A(c0+h)),a0=secI(0,A(c0)),b0=secI(0,A(c0+h)),r=recP(b.p,a.s,-a.c,-a.d),r0=recP(b0.p,0,-1,-c0),tg=Math.tan(t*RAD),k=9.2,u=t>=0?1:-1;
+ s.innerHTML=n.casco('#fff')+pol(n,r0,C.a,.35)+(t?pol(n,r,C.c,.22):'')+[[a0,C.a],[b0,C.a],...(t?[[a,C.c],[b,C.c]]:[])].map(q=>wl(n,q[0],q[1])).join('')+eje2(n.cx,24,Z(-.9),'℄')
+ +[[c0,''],[c0+h,"'"]].map(([z,p])=>eti(Y(-k)-10,Z(z)+(u>0?-5:14),'F'+p,C.a)+eti(Y(k)+10,Z(z)+(u>0?14:-5),'L'+p,C.a)+(Math.abs(t)>3?eti(Y(-k)-10,Z(z-k*tg)+(u>0?14:-5),sub('F'+p,'1'),C.c)+eti(Y(k)+10,Z(z+k*tg)+(u>0?-5:14),sub('L'+p,'1'),C.c):'')).join('')+tri(n);
+ $('i2-o').textContent=`Rebanada recta ${F2(cenP(r0).A)} m² · rebanada inclinada ${F2(cenP(r).A)} m²: son isocarenas`});
+/* curvas C y F */
+const CF=rango(0,360,120).map(g=>{const q=secI(g,A6),P=polX(50),cr=[];for(let i=0;i<P.length;i++){const u=P[i],v=P[(i+1)%P.length],f=w=>-q.s*w[0]+q.c*w[1]-q.d,a=f(u),b=f(v);if(a*b<0){const t=a/(a-b);cr.push([u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t])}}return{g,d:q.d,y:q.y,z:q.z,f:cr.length>1?[(cr[0][0]+cr[1][0])/2,(cr[0][1]+cr[1][1])/2]:null}});
+fig('i3',['i3-t'],s=>{const t=val('i3-t'),w=s.clientWidth,h=w<560?330:400;marco(s,h);const e=Math.min((w-40)/19,h/20),z0=5,X=y=>w/2+y*e,Z=z=>h/2-(z-z0)*e,q=CF[Math.round(t/3)%120],g=q.g*RAD,c=Math.cos(g),n=Math.sin(g),hz=h/2-(q.d-z0*c)*e,R=(y,z)=>[w/2+(y*c+(z-z0)*n)*e,h/2-((z-z0)*c-y*n)*e];
+ const cas=polX(50),C1=CF.map(p=>`${X(p.y).toFixed(1)},${Z(p.z).toFixed(1)}`).join(' '),F1_=CF.filter(p=>p.f).map(p=>`${X(p.f[0]).toFixed(1)},${Z(p.f[1]).toFixed(1)}`).join(' '),pc=R(q.y,q.z),pf=R(...q.f);
+ s.innerHTML=`<g transform="rotate(${q.g} ${w/2} ${h/2})"><polygon points="${cas.map(p=>X(p[0])+','+Z(p[1])).join(' ')}" fill="#fff" stroke="${C.t}" stroke-width="2.2" stroke-linejoin="round"/>${lin(X(0),Z(-.8),X(0),Z(10),C.s,1,'stroke-dasharray="7 3 1 3"')}<polygon points="${F1_}" fill="none" stroke="${C.l}" stroke-width="2.2"/><polygon points="${C1}" fill="${C.v}" fill-opacity=".12" stroke="${C.v}" stroke-width="2.6"/>${yo('marinero',X(-4.5),Z(PUNTAL),.85)}${yo('capitan',X(4.5),Z(PUNTAL),.85,-1)}</g><rect x="0" y="${hz}" width="${w}" height="${h-hz}" fill="${C.a}" fill-opacity=".2"/>`+lin(0,hz,w,hz,C.a,2)+guia(pc[0],h-6,pc[0],pc[1])+pun(...pc,'C',C.v,10,16)+pun(...pf,'F',C.l,10,-8);
+ $('i3-o').textContent=`Giro ${q.g}° · área sumergida constante ${F1(A6)} m² · ℄C = ${nM(q.y)} m, KC = ${F2(q.z)} m`});
+fig('i4',['i4-t','i4-y'],s=>{const t=val('i4-t'),y=val('i4-y'),n=sec(s,360),{Y,Z}=n,q=cu(t,A6),tg=Math.tan(t*RAD),g=t>=0?1:-1,a=.45,id=s.id,tira=(u,c)=>pol(n,[[u-a,6],[u+a,6],[u+a,6+(u+a)*tg],[u-a,6+(u-a)*tg]],c,.75,C.t,1.2);
+ s.innerHTML=RAYAS(id)+n.casco('#fff')+pol(n,recP(polX(50),0,1,6),C.a,.08)+(t?pol(n,q.im,`url(#${id}a)`)+pol(n,q.em,`url(#${id}b)`)+tira(-y,g>0?C.l:C.a)+tira(y,g>0?C.a:C.l):'')+wl(n,q.a,C.a)+(t?wl(n,q.b,C.c):'')+eje2(n.cx,24,Z(-.9),'℄')
+ +fle(Y(-y),Z(6)+g*-12,Y(0),Z(6)-g*12,C.t)+eti(Y(-y/2),Z(6)-g*12+(g>0?-6:18),g>0?'y':"y'")+fle(Y(0),Z(6)+g*12,Y(y),Z(6)+g*12,C.t)+eti(Y(y/2),Z(6)+g*12+(g>0?18:-6),g>0?"y'":'y')+(Math.abs(t)>3?eti(Y(-y),Z(6-y*tg)+(g>0?20:-10),g>0?'dS':"dS'",g>0?C.l:C.a)+eti(Y(y),Z(6+y*tg)+(g>0?-10:20),g>0?"dS'":'dS',g>0?C.a:C.l)+eti(Y(9.2)+(n.ap?2:16),Z(6+4.4*tg)+4,'dθ',C.c):'')+eti(Y(-9.2)-10,Z(6)-(g>0?6:-15),'F',C.a)+eti(Y(9.2)+10,Z(6)+(g>0?15:-6),'L',C.a)+(Math.abs(t)>2?eti(Y(-9.2)-10,Z(6-9.2*tg)+(g>0?16:-6),sub('F','1'),C.c)+eti(Y(9.2)+10,Z(6+9.2*tg)+(g>0?-6:16),sub('L','1'),C.c):'')+tri(n);
+ const th=Math.abs(t*RAD);$('i4-o').innerHTML=`dθ = ${F3(th)} rad · altura del elemento y · dθ = ${F2(y*th)} m · v<sub>e</sub> = v<sub>i</sub>: el eje pasa por F`});
+fig('i5',['i5-t','i5-x'],s=>{const A=val('i5-t'),x=val('i5-x'),ap=s.clientWidth<560,n=nave(s,ap?270:350,{v:1.6,m:9,l:ap?24:50,r:ap?24:50,zb:ap?236:306}),{X,Z}=n,h0=porC(6),xF=h0.xF,id=s.id,zz=u=>6+A*(xF-u)/100,g=A<0?1:-1,a=1.6,cp='c'+id;
+ const P=(p,f,o=1,c='none')=>`<polygon points="${p.map(q=>X(q[0])+','+Z(q[1])).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${c}" stroke-width="1.2"/>`,ti=(u,c)=>P([[u-a,6],[u+a,6],[u+a,zz(u+a)],[u-a,zz(u-a)]],c,.75,C.t);
+ const xa=xF-x,xb=xF+x,yo1=Z(6)-g*11,yo2=Z(6)+g*11;
+ s.innerHTML=RAYAS(id)+`<defs><clipPath id="${cp}"><path d="${perfilD(X,Z)}"/></clipPath></defs>`+n.casa()+n.casco('#fff')+(A?`<g clip-path="url(#${cp})">`+P([[xF,6],[-9,6],[-9,zz(-9)]],`url(#${id}${g>0?'b':'a'})`)+P([[xF,6],[111,6],[111,zz(111)]],`url(#${id}${g>0?'a':'b'})`)+'</g>'+ti(xa,g>0?C.l:C.a)+ti(xb,g>0?C.a:C.l):'')+lin(X(-9),Z(6),X(111),Z(6),C.a,2)+(A?lin(X(-9),Z(zz(-9)),X(111),Z(zz(111)),C.c,2):'')+eje2(X(50),22,Z(-1.2),'⊗')
+ +fle(X(xa),yo1,X(xF),yo1,C.t)+eti(X((xa+xF)/2),yo1+(g>0?-6:18),g>0?'x':"x'")+fle(X(xF),yo2,X(xb),yo2,C.t)+eti(X((xF+xb)/2),yo2+(g>0?18:-6),g>0?"x'":'x')+(Math.abs(A)>.8?eti(X(xa),Z(zz(xa))+(g>0?19:-9),g>0?'dS':"dS'",g>0?C.l:C.a)+eti(X(xb),Z(zz(xb))+(g>0?-9:19),g>0?"dS'":'dS',g>0?C.a:C.l)+eti(X(ap?103:109),(Z(6)+Z(zz(ap?103:109)))/2+4,'dψ',C.c):'')
+ +eti(X(-9)+(ap?-6:-14),Z(6)+(g>0?-5:15),'F',C.a)+eti(X(111)+(ap?6:14),Z(6)+(g>0?15:-5),'L',C.a)+(Math.abs(A)>.8?eti(X(-9)+(ap?-6:-14),Z(zz(-9))+(g>0?15:-5),sub('F','1'),C.c)+eti(X(111)+(ap?6:14),Z(zz(111))+(g>0?-5:15),sub('L','1'),C.c):'')+pun(X(xF),Z(6),'F',C.t,0,g>0?-20:30,'middle')+n.gente('capitan',13.4,cub(8)+SUP+4.95)+n.gente('marinero',26,cub(26))+n.gente('estibador',70,cub(70),-1);
+ $('i5-o').innerHTML=`dψ = ${Math.abs(A/100).toFixed(3).replace('.',',')} rad · altura del elemento x · dψ = ${F2(x*Math.abs(A)/100)} m · F a ${F2(Math.abs(50-xF))} m ${xF<50?'a popa':'a proa'} de ⊗`});
+/* curvas hidrostáticas */
+const HH=rango(.6,8.8,30).map(c=>({c,...ine(c)})),HF=c=>{let i=1;while(i<HH.length-1&&HH[i].c<c)i++;const a=HH[i-1],b=HH[i],q=(c-a.c)/(b.c-a.c),o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*q;return o},tope=HH.at(-1);
+const CUR=[['⊗F',h=>50-h.xF,'#7C3AED',2,2.4],['⊗C',h=>50-h.xC,'#BE185D',2,1.5],['KC',h=>h.KC,C.v,1.35],['Mu',h=>h.D*h.RML/1e4,'#4D7C0F',5],['A<sub>M</sub>',h=>h.Sm,C.s,6],[sub('T','C'),h=>h.S*.01025,C.l,7.2],[sub('S','F'),h=>h.S,'#CA8A04',8.1],['∇',h=>h.V,C.a,9.1],['D',h=>h.D,C.c,10]];CUR[4][0]=sub('A','M');
+const absc=(k,h)=>k<2?CUR[k][3]+CUR[k][1](h)/2.2:CUR[k][1](h)/CUR[k][1](tope)*CUR[k][3];
+fig('i6',['i6-c'],s=>{const c=val('i6-c'),h=HF(c),ap=s.clientWidth<560,e=ejes(s,ap?380:470,[0,10.6],[0,ap?10.6:9.8],{nx:'Divisiones',ny:'Calado medio (m)',l:ap?26:46,r:ap?10:30,t:34,tx:ap?[0,2,4,6]:rango(0,9,9).map(Math.round),ty:[2,4,6,8]}),{X,Y}=e;
+ s.innerHTML=e.d+CUR.map((u,k)=>ruta(pl(HH,q=>X(absc(k,q)),q=>Y(q.c)),u[2],2.4)).join('')+lin(X(0),Y(c),X(10.6),Y(c),C.t,1.4,'stroke-dasharray="5 4"')+CUR.map((u,k)=>`<circle cx="${X(absc(k,h))}" cy="${Y(c)}" r="4" fill="${u[2]}" stroke="#fff"/>`).join('')+CUR.map((u,k)=>eti(X(absc(k,tope))+0,Y(8.8)-(ap&&k%2?20:7),u[0],u[2])).join('');
+ $('i6-o').innerHTML=`D = ${mil(h.D)} t · ∇ = ${mil(h.V)} m³ · S<sub>F</sub> = ${mil(h.S)} m² · T<sub>C</sub> = ${F2(h.S*.01025)} t/cm · Mu = ${F1(h.D*h.RML/1e4)} t·m/cm · KC = ${F2(h.KC)} m · ⊗F = ${nM(50-h.xF)} · ⊗C = ${nM(50-h.xC)} m · radio metacéntrico transversal ${F2(h.RMT)} m, longitudinal ${F1(h.RML)} m`});
+fig('i7',['i7-c'],s=>{const c=val('i7-c'),h=HF(c),ap=s.clientWidth<560,e=ejes(s,ap?330:390,[0,11500],[0,9.4],{nx:'Volumen (m³)',ny:'Calados (m)',l:40,tx:ap?[3000,6000]:[2000,4000,6000,8000],fx:mil,ty:[2,4,6,8]}),{X,Y}=e,z0=c-h.V/h.S,v2=Math.min(11000,h.V+2600),x0=X(0),y0=Y(z0),al=Math.atan2(X(h.V)-x0,y0-Y(c)),r=34;
+ s.innerHTML=e.d+ruta(pl([{V:0,c:0},...HH],q=>X(q.V),q=>Y(q.c)),C.a,3)+lin(x0,y0,X(v2),Y(z0+v2/h.S),C.c,2)+guia(x0,Y(c),X(h.V),Y(c))+eti((x0+X(h.V))/2,Y(c)-7,'d∇')+(Y(z0)-Y(c)>70?eti(x0+6,(y0+Y(c))/2-4,'dz',C.t,'start'):'')+ruta(`M${x0},${y0-r}A${r},${r} 0 0 1 ${x0+r*Math.sin(al)},${y0-r*Math.cos(al)}`,C.c,1.5)+eti(x0+Math.sin(al/2)*(r+12),y0-Math.cos(al/2)*(r+12)+4,'α',C.c)+pun(X(h.V),Y(c),'',C.t);
+ $('i7-o').innerHTML=`tg α = d∇/dz = ${mil(h.V)} / ${F2(h.V/h.S)} = ${mil(h.S)} m² = S<sub>F</sub> a ${F2(c)} m de calado`});
+
+}</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>

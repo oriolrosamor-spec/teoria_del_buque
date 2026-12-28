@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Calados, capítulo 6</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.eq{max-width:720px;margin:18px auto;display:flex;align-items:center;gap:16px;font-size:1.12rem}.eq>span:first-child{flex:1;text-align:center;line-height:3.2}.eq .fr{vertical-align:middle;margin:0 4px}.eq small{display:inline-block;vertical-align:middle;border-left:2px solid #0F172A;padding-left:10px;text-align:left;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-style:italic;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid #0F172A;padding:0 8px 2px}.fr>span:last-child{padding:2px 8px 0}
+sub{font-size:.72em;line-height:0}.ind{padding-left:clamp(16px,6vw,48px)}ol.lib{max-width:720px;margin:8px auto;padding-left:26px}
+table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;font-family:inherit}table.lib td{border:0;text-align:left;padding:3px 20px 3px 0;white-space:normal;cursor:auto}
+.viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
+button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+math{font-family:'STIX Two Math','Cambria Math',math;font-size:1.06em}.eq{overflow-x:auto;overflow-y:hidden}.eq>span:first-child{line-height:normal}.eq math{display:inline-block}
+.eq+.eq{margin-top:8px}h3.sub{max-width:720px;margin:26px auto 4px;font-size:1.08rem;font-weight:700;color:#0F172A}h3.cur{font-weight:400;font-style:italic}
+.def{max-width:720px;margin:6px auto;display:grid;grid-template-columns:minmax(64px,max-content) 1fr;gap:2px 18px}.def dt{font-style:italic}.def dd{margin:0}
+ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{margin:4px 0}
+.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem 'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 105–120</span></header>
+<h1>6 &nbsp;Calados</h1>
+<h2 class="upc-sec">6.1 Propiedades del centro de flotación</h2>
+<p class="upc-p">Las dos grandes propiedades del centro de flotación relacionadas con el calado son la inmersión y la alteración.</p>
+<p class="upc-p"><i>1. Inmersión paralela.</i> Al cargar un peso pequeño en la vertical del centro de flotación, el buque aumentará su calado por igual a lo largo de toda la eslora. Por tanto, la nueva línea de flotación será paralela a la anterior.</p>
+<p class="upc-p">Cuando se cargue un peso se producirá una inmersión, l, y cuando se descargue un peso se producirá una emersión, E. Usualmente la inmersión y emersión se indicarán con la letra I, siendo su valor positivo o negativo según que la operación realizada sea carga o descarga, respectivamente.</p>
+<p class="upc-p"><i>2. Alteración.</i> Al cabecear o inclinarse longitudinalmente el buque, debido a W1 traslado, o a una carga o descarga de un peso pequeño, lo hará tomando como eje de giro un eje transversal, perpendicular al plano diametral, que pasa por el centro de flotación. El efecto de esta inclinación longitudinal es una alteración de los calados.</p>
+<h2 class="upc-sec">6.2 Corrección por asiento, C<sub>A</sub></h2>
+<p class="upc-p">Sea en la <a class="fig-link" href="#fig-6-1">figura 6.1</a>, FL, una flotación inicial para el buque en aguas iguales, lo que significa asiento cero y Cpp=Cpr=Cm. El buque cabecea, girando sobre el centro de flotación, F, siendo su nueva flotación F'L', que forma con la anterior un ángulo de inclinación longitudinal Ψ, supuesto de valor pequeño.</p>
+<p class="upc-p">Debido a que ⊗F suele tener un valor distinto de cero, la semisuma de los calados de popa y de proa, que da el calado en la perpendicular media, no coincide con el calado medio medido en la vertical de F.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><mi>m</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mi>p</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>p</mi><mi>r</mi></mrow><mn>2</mn></mfrac></mrow></semantics></math></span><span>(6.1)</span></div>
+<p class="upc-p">No hay duda de que si el buque no ha efectuado ninguna carga ni descarga, sino simplemente una inclinación longitudinal, debida, por ejemplo, a un traslado longitudinal de un peso pequeño, el calado medio del buque seguirá siendo el mismo, y así es, en efecto, dado que F, centro de flotación, no se ha movido.</p>
+<div id="fig-6-1"></div><figure class="ancha"><div class="ctl tres"><div><label for="g1-a">Asiento A (m)</label><input type="range" id="g1-a" min="-3" max="3" step="0.1" value="-2.4"></div><div><label for="g1-f">⊗F (m), + a popa</label><input type="range" id="g1-f" min="-15" max="15" step="0.5" value="12"></div></div><output id="g1-o"></output><svg id="g1-2d" class="full" role="img" aria-label="Perfil con las flotaciones FL y F prima L prima"></svg><figcaption>Fig. 6.1 Corrección por asiento</figcaption></figure>
+<p class="upc-p">En este caso concreto el Cm es inferior al Cpm obtenido por semisuma de los calados de las cabezas, siendo la diferencia una corrección que depende de la posición longitudinal de F, ⊗F, y del ángulo Ψ. La tangente de este ángulo es la relación entre el asiento, igual al calado de popa menos el calado de proa, con su signo, y la eslora entre perpendiculares.</p>
+<p class="upc-p">En la <a class="fig-link" href="#fig-6-2">figura 6.2</a> se representa el triángulo que tiene por vértices el centro de flotación, F, y las intersecciones de las flotaciones con la perpendicular media. Los datos que interesan de este triángulo son el ángulo en F, Ψ, y los lados ⊗F y el denominado <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math>, que será la corrección por asiento a aplicar al Cpm para obtener el Cm.</p>
+<p class="upc-p">El valor de la corrección por asiento se obtendrá de la siguiente forma:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt>Ψ</dt><dd>ángulo de inclinación longitudinal</dd><dt>A</dt><dd>asiento</dd></dl>
+<div id="fig-6-2"></div><figure class=""><svg id="g2-2d" class="full" role="img" aria-label="Triángulo de la corrección por asiento"></svg><output id="g2-o"></output><p class="ay">Usa el asiento y ⊗F elegidos en la figura 6.1.</p><figcaption>Fig. 6.2 Cálculo de la corrección por asiento</figcaption></figure>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>C</mi><mi>p</mi><mi>p</mi><mo>−</mo><mi>C</mi><mi>p</mi><mi>r</mi></mrow></semantics></math></span></div>
+<table class="lib"><tr><td>A > 0</td><td>Cpp > Cpr</td></tr><tr><td>A < 0</td><td>Cpp < Cpr</td></tr><tr><td>A = 0</td><td>Cpp = Cpr</td></tr></table>
+<dl class="def"><dt>E</dt><dd>eslora entre perpendiculares</dd></dl>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><msub><mi>C</mi><mi>A</mi></msub><mrow><mo>⊗</mo><mi>F</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math></dt><dd>corrección por asiento</dd><dt>⊗F</dt><dd>posición longitudinal de F con respecto a la cuaderna maestra, positivo, cuando F esté a popa de la cuaderna maestra, negativo, cuando F esté a proa de la cuaderna maestra.</dd></dl>
+<p class="upc-p">Igualando, se obtiene</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>C</mi><mi>A</mi></msub><mrow><mo>⊗</mo><mi>F</mi></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac><mo>⋅</mo><mo>⊗</mo><mi>F</mi></mrow></semantics></math></span><span>(6.2)</span></div>
+<p class="upc-p">A y ⊗F del mismo signo, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math> positivo</p>
+<p class="upc-p">A y ⊗F de diferente signo, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math> negativo</p>
+<p class="upc-p">Los valores de E y ⊗F se dan en metros, y el valor del asiento en metros o en centímetros; en el primer caso el valor de <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math> se obtendrá en metros y en el segundo en centímetros. El signo de la corrección vendrá determinado por el producto de los signos de A y de ⊗F.</p>
+<p class="upc-p">Aplicando la corrección con su signo al Cpm se obtendrá el Cm.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>m</mi><mo>=</mo><mi>C</mi><mi>p</mi><mi>m</mi><mo>+</mo><msub><mi>C</mi><mi>A</mi></msub></mrow></semantics></math></span><span>(6.3)</span></div>
+<p class="upc-p">Para hallar el valor de ⊗F se entra en las curvas hidrostáticas con el Cpm. El dato obtenido será suficientemente válido para el propósito de calcular la corrección por asiento, ya que la variación que pueda experimentar ⊗F, entre Cpm y Cm, será prácticamente inapreciable.</p>
+<p class="upc-p">Una vez obtenido el Cm, entrando en las curvas hldrostáticas con este valor se hallarán los demás datos que puedan ser de interés, tales como el desplazamiento o el volumen sumergido del buque.</p>
+<h2 class="upc-sec">6.3 Cálculo de los asientos de popa y de proa</h2>
+<p class="upc-p">A partir de una flotación FL en aguas iguales, (<a class="fig-link" href="#fig-6-3">Fig. 6.3</a>), produciendo en el buque una inclinación longitudinal Ψ, éste quedará en la flotación F'L' con asiento.</p>
+<div id="fig-6-3"></div><figure class="ancha"><div class="ctl tres"><div><label for="g3-a">Asiento A (m)</label><input type="range" id="g3-a" min="-3" max="3" step="0.1" value="-2.4"></div><div><label for="g3-f">⊗F (m), + a popa</label><input type="range" id="g3-f" min="-15" max="15" step="0.5" value="12"></div></div><output id="g3-o"></output><svg id="g3-2d" class="full" role="img" aria-label="Perfil con los asientos de popa y de proa"></svg><figcaption>Fig. 6.3 Cálculo de los asientos de popa y de proa</figcaption></figure>
+<p class="upc-p">La diferencia entre el Cpp y el Cm será el asiento de popa, App, y la diferencia entre el Cpr y el Cm, el asiento de proa, Apr.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>p</mi><mi>p</mi><mo>=</mo><mi>C</mi><mi>p</mi><mi>p</mi><mo>−</mo><mi>C</mi><mi>m</mi></mrow></semantics></math></span><span>(6.4)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>p</mi><mi>r</mi><mo>=</mo><mi>C</mi><mi>p</mi><mi>r</mi><mo>−</mo><mi>C</mi><mi>m</mi></mrow></semantics></math></span><span>(6.5)</span></div>
+<table class="lib"><tr><td>Cpp > Cm</td><td>App, positivo</td></tr><tr><td>Cpp < Cm</td><td>App, negativo</td></tr><tr><td>Cpr > Cm</td><td>Apr, positivo</td></tr><tr><td>Cpr < Cm</td><td>Apr, negativo</td></tr></table>
+<dl class="def"><dt>App</dt><dd>Asiento de popa</dd><dt>Apr</dt><dd>Asiento de proa</dd></dl>
+<p class="upc-p">La suma de los valores absolutos del App y el Apr dará el asiento total del buque.</p>
+<p class="upc-p">La deducción de los valores del App y Apr a partir del asiento total se realiza de la siguiente manera: Trabajando sobre el triángulo de la <a class="fig-link" href="#fig-6-3">figura 6.3</a>, con vértices en F y las intersecciones de las flotaciones FL y F'L' con la perpendicular de popa, siendo datos conocidos E, ⊗F, y A, se tiene,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>p</mi><mi>p</mi></mrow><mrow><mi>d</mi><mi>p</mi><mi>p</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>A</mi><mi>p</mi><mi>p</mi></mrow><mrow><mi>d</mi><mi>p</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>p</mi><mi>p</mi><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac><mo>⋅</mo><mi>d</mi><mi>p</mi><mi>p</mi></mrow></semantics></math></span><span>(6.6)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mi>p</mi><mo>=</mo><mfrac><mi>E</mi><mn>2</mn></mfrac><mo>−</mo><mo>⊗</mo><mi>F</mi></mrow></semantics></math></span><span>(6.7)</span></div>
+<dl class="def"><dt>dpp</dt><dd>distancia desde F a la Ppp, obtenida restando a E/2 el valor de ⊗F, con sus signos, teniendo en cuenta que E/2 será una distancia medida desde F hacia popa, por tanto, positiva, y consecuentemente dpp será positiva.</dd></dl>
+<p class="upc-p">En el triángulo con vértices en F y en las intersecciones de las flotaciones FL y F'L' con la perpendicular de proa, conocidos E, ⊗F, y A, será,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Ψ</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>p</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>p</mi><mi>r</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>A</mi><mi>p</mi><mi>r</mi></mrow><mrow><mi>d</mi><mi>p</mi><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>p</mi><mi>r</mi><mo>=</mo><mfrac><mi>A</mi><mi>E</mi></mfrac><mo>⋅</mo><mi>d</mi><mi>p</mi><mi>r</mi></mrow></semantics></math></span><span>(6.8)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mi>r</mi><mo>=</mo><mfrac><mi>E</mi><mn>2</mn></mfrac><mo>−</mo><mo>⊗</mo><mi>F</mi></mrow></semantics></math></span><span>(6.9)</span></div>
+<dl class="def"><dt>dpr</dt><dd>distancia desde F a la Ppr, obtenida restando a E/2 el valor de ⊗F, con sus signos, teniendo en cuenta que E/2 será una distancia medida desde F hacia proa, por tanto, negativa, y consecuentemente dpr será negativa.</dd></dl>
+<p class="upc-p">Los valores de la E y de las distancias a popa y a proa se darán en metros, y el A en metros o centímetros; en el primer caso los App y Apr se obtendrán en metros y en el segundo en centímetros.</p>
+<p class="upc-p">Para hallar los calados de popa y de proa, a partir de un calado medio y reparto de asientos, simplemente será la suma algebraica de,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><mi>p</mi><mo>=</mo><mi>C</mi><mi>m</mi><mo>+</mo><mi>A</mi><mi>p</mi><mi>p</mi></mrow></semantics></math></span><span>(6.10)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><mi>r</mi><mo>=</mo><mi>C</mi><mi>m</mi><mo>+</mo><mi>A</mi><mi>p</mi><mi>r</mi></mrow></semantics></math></span><span>(6.11)</span></div>
+<p class="upc-p">Aparte de aplicar los signos correctamente, como norma práctica se puede indicar que, cuando el asiento sea apopante, o sea, positivo, el App será positivo y el Apr negativo, y cuando el asiento sea aproante, negativo, el App será negativo y el Apr positivo.</p>
+<h2 class="upc-sec">6.4 Cálculo de las alteraciones de popa y de proa</h2>
+<p class="upc-p">Se recuerda que la alteración es igual a la diferencia entre el asiento final y el asiento inicial, con los signos correspondientes.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mi>A</mi><mi>f</mi><mo>−</mo><mi>A</mi><mi>i</mi></mrow></semantics></math></span><span>(6.12)</span></div>
+<dl class="def"><dt>a</dt><dd>alteración, que podrá ser positiva o negativa, alteración apopante o aproante, respectivamente</dd><dt>Af</dt><dd>asiento final, correspondiente a unos calados de popa y de proa finales</dd><dt>Ai</dt><dd>asiento inicial, correspondiente a unos calados de popa y de proa iniciales</dd></dl>
+<p class="upc-p">Los valores se darán en metros o en centímetros.</p>
+<p class="upc-p">En la <a class="fig-link" href="#fig-6-4">figura 6.4</a> se observan la alteración de popa, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub></mrow></semantics></math>, y la alteración de proa, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub></mrow></semantics></math>. Siendo la flotación inicial FL y la flotación final F'L', si sumamos con su signo, a los calados de popa y de proa iniciales, la <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub></mrow></semantics></math> y la <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub></mrow></semantics></math>, respectivamente, se hallarán los calados de popa y de proa finales.</p>
+<div id="fig-6-4"></div><figure class="ancha"><div class="ctl tres"><div><label for="g4-i">Asiento inicial Ai (m)</label><input type="range" id="g4-i" min="-3" max="3" step="0.1" value="-1.6"></div><div><label for="g4-f">Asiento final Af (m)</label><input type="range" id="g4-f" min="-3" max="3" step="0.1" value="1.4"></div></div><output id="g4-o"></output><svg id="g4-2d" class="full" role="img" aria-label="Perfil con las flotaciones inicial y final"></svg><figcaption>Fig. 6.4 Cálculo de las alteraciones de popa y de proa</figcaption></figure>
+<p class="upc-p">El reparto y los signos de la alteración, en <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub></mrow></semantics></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub></mrow></semantics></math>, se realiza en base a la misma proporcionalidad establecida para el asiento, es decir,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub><mo>=</mo><mfrac><mi>a</mi><mi>E</mi></mfrac><mo>⋅</mo><mi>d</mi><mi>p</mi><mi>p</mi></mrow></semantics></math></span><span>(6.13)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mi>p</mi><mo>=</mo><mfrac><mi>E</mi><mn>2</mn></mfrac><mo>−</mo><mo>⊗</mo><mi>F</mi><mspace width="2em"/><mfrac><mi>E</mi><mn>2</mn></mfrac><mtext> </mtext><mtext mathvariant="italic">y</mtext><mtext> </mtext><mi>d</mi><mi>p</mi><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><mtext mathvariant="italic">positivos</mtext></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mi>a</mi><mi>E</mi></mfrac><mo>⋅</mo><mi>d</mi><mi>p</mi><mi>r</mi></mrow></semantics></math></span><span>(6.14)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>p</mi><mi>r</mi><mo>=</mo><mfrac><mi>E</mi><mn>2</mn></mfrac><mo>−</mo><mo>⊗</mo><mi>F</mi><mspace width="2em"/><mfrac><mi>E</mi><mn>2</mn></mfrac><mtext> </mtext><mtext mathvariant="italic">y</mtext><mtext> </mtext><mi>d</mi><mi>p</mi><mi>r</mi><mo separator="true">,</mo><mtext> </mtext><mtext mathvariant="italic">negativos</mtext></mrow></semantics></math></span></div>
+<p class="upc-p">A partir de aquí y para hallar los calados finales de popa y de proa, se sumarán a los calados iniciales de las cabezas, las alteraciones de popa y proa producidas, con sus signos.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><msub><mi>p</mi><mi>f</mi></msub><mo>=</mo><mi>C</mi><mi>p</mi><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub></mrow></semantics></math></span><span>(6.15)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><msub><mi>r</mi><mi>f</mi></msub><mo>=</mo><mi>C</mi><mi>p</mi><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub></mrow></semantics></math></span><span>(6.16)</span></div>
+<p class="upc-p">Si la operación realizada es una carga o descarga, además se producirá inmersión, la cual deberá tenerse en cuenta, con su signo, al hallar los calados finales de popa y proa.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><msub><mi>p</mi><mi>f</mi></msub><mo>=</mo><mi>C</mi><mi>p</mi><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><mi>I</mi><mo>+</mo><msub><mi>a</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub></mrow></semantics></math></span><span>(6.17)</span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>p</mi><msub><mi>r</mi><mi>f</mi></msub><mo>=</mo><mi>C</mi><mi>p</mi><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><mi>I</mi><mo>+</mo><msub><mi>a</mi><mrow><mi>p</mi><mi>r</mi></mrow></msub></mrow></semantics></math></span><span>(6.18)</span></div>
+<h2 class="upc-sec">6.5 Toneladas por centímetros de inmersión, Tc</h2>
+<p class="upc-p">Las toneladas por centímetro de inmersión son el número de toneladas a cargar o descargar en la vertical del centro de flotación para que el calado aumente o disminuya paralelamente un centímetro. El peso a cargar o descargar debe ser un peso pequeño. Como se ve es una consecuencia de la primera propiedad del centro de flotación enunciada al principio del capítulo.</p>
+<p class="upc-p">Las toneladas por centímetro de inmersión tienen una aplicación práctica y muy útil, al ser aproximadamente el número de toneladas a cargar o descargar en cualquier punto del buque para que el calado medio aumente o disminuya un centímetro.</p>
+<p class="upc-p">El valor de las Tc para un calado determinado se puede obtener suponiendo que se carga un peso en la vertical de F, que produzca una inmersión paralela de un centímetro, (<a class="fig-link" href="#fig-6-5">Fig. 6.5</a>). La rebanada de incremento del volumen sumergido entre las flotaciones FL y F'L' será</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mi>I</mi></mrow></semantics></math></span></div>
+<dl class="def"><dt>v</dt><dd>volumen de la rebanada o zona entre flotaciones FL y F'L' en m³</dd><dt>S</dt><dd>superficie de flotación en m² (su valor prácticamente no debería variar para el calado medio inicial y el calado medio final)</dd><dt>I</dt><dd>inmersión de 1 cm = 0,01 m</dd></dl>
+<div id="fig-6-5"></div><figure class="ancha"><div class="ctl"><label for="g5-s">Calado (m)</label><input type="range" id="g5-s" min="2" max="8" step="0.1" value="6"></div><output id="g5-o"></output><svg id="g5-2d" class="full" role="img" aria-label="Rebanada entre dos flotaciones separadas un centímetro"></svg><p class="ay">La rebanada de 1 cm está muy ampliada para que se vea.</p><figcaption>Fig. 6.5 Toneladas por centímetro de inmersión</figcaption></figure>
+<p class="upc-p">El empuje producido por el incremento de este volumen será igual al peso cargado, obteniéndose el empuje al multiplicar el volumen por la densidad del agua en la que flota el buque.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mi>v</mi><mo>⋅</mo><mi>γ</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mi>I</mi><mo>⋅</mo><mi>γ</mi></mrow></semantics></math></span></div>
+<dl class="def"><dt>p</dt><dd>empuje producido igual al peso del agua desplazada</dd><dt>γ</dt><dd>densidad del agua en Tm/m³</dd></dl>
+<p class="upc-p">Al peso que produce una inmersión de 1 cm se le denomina, como se ha indicado, toneladas por centímetro de inmersión. Suponiendo una densidad del agua de mar de 1,025 Tm/m³ , será</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>c</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mn>0</mn><mo separator="true">,</mo><mn>01</mn><mo>⋅</mo><mn>1</mn><mo separator="true">,</mo><mn>025</mn></mrow></semantics></math></span><span>(6.19)</span></div>
+<dl class="def"><dt>Tc</dt><dd>toneladas por centímetro de inmersión</dd></dl>
+<p class="upc-p">Entrando en las curvas hidrostáticas con el calado medio se obtendrán las Tc. La curva corre paralela a la curva de áreas de las flotaciones, siendo explicable al observar la dependencia que existe entre ellas, puesto que para calcular las toneladas por centímetro se multiplica la superficie de flotación, del mismo calado, por un valor constante (0,01 x 1,025).</p>
+<h2 class="upc-sec">6.6 Toneladas por pulgada de inmersión, Tp</h2>
+<p class="upc-p">Las mismas definiciones del apartado anterior se pueden aplicar a las toneladas por pulgada de inmersión, es decir, utilizando unidades anglosajonas. En este caso la deducción de la fórmula para Tp, será</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mi>v</mi><mrow><mi>F</mi><mi>E</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<dl class="def"><dt>p</dt><dd>peso de la rebanada en <i>Long Tons</i></dd><dt>v</dt><dd>volumen de la rebanada en pies cúbicos</dd><dt>FE</dt><dd>factor de estiba en pies cúbicos/<i>Long Tons</i>, que para agua de mar es igual a 35.</dd></dl>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mi>I</mi></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>superficie de flotación en pies cuadrados.</dd><dt>I</dt><dd>inmersión producida de 1 pulgada = 1/12 pie.</dd></dl>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>p</mi><mo>=</mo><mfrac><msub><mi>S</mi><mi>F</mi></msub><mrow><mn>35</mn><mo>×</mo><mn>12</mn></mrow></mfrac><mo>=</mo><mfrac><msub><mi>S</mi><mi>F</mi></msub><mn>420</mn></mfrac></mrow></semantics></math></span><span>(6.20)</span></div>
+<h2 class="upc-sec">6.7 Cálculo de la inmersión y de la emersión</h2>
+<p class="upc-p">La inmersión producida por la carga de un peso pequeño se calculará dividiéndolo por las toneladas por centímetro de inmersión.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext mathvariant="italic">peso</mtext><mtext> </mtext><mtext mathvariant="italic">cargado</mtext></mrow><mrow><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<p class="upc-p">La emersión producida por una descarga de un peso pequeño se obtendrá dividiendo el peso por las toneladas por centímetro.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mtext mathvariant="italic">peso</mtext><mtext> </mtext><mtext mathvariant="italic">descargado</mtext></mrow><mrow><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<p class="upc-p">En los dos casos tratados se ha hecho referencia a que el peso ha de ser pequeño, lo cual es un término relativo, que viene condicionado por la verticalidad de los costados del buque en la zona de los calados en la que se esté trabajando, para que el valor de las toneladas por centímetro de inmersión no varíe entre los calados inicial y final, o que la variación sea prácticamente inapreciable.</p>
+<p class="upc-p">De acuerdo con la propuesta de unificar las fórmulas para carga y descarga, la ecuación de la inmersión será:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>p</mi><mrow><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span><span>(6.21)</span></div>
+<h2 class="upc-sec">6.8 Cálculo de la inmersión debida a un peso grande</h2>
+<p class="upc-p">Cuando el peso cargado o descargado sea un peso que no pueda tener la consideración de pequeño, de acuerdo con las formas de los costados del buque y de la variación de las Te para los calados inicial y final, la inmersión se calculará con la ayuda de las curvas hidrostáticas. Con el desplazamiento inicial y el peso, se calculará el desplazamiento final, y entrando con este último en las curvas se hallará el calado medio final.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>F</mi></msub><mo>=</mo><msub><mi>D</mi><mi>I</mi></msub><mo>+</mo><mi>p</mi></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>F</mi></msub><mo>⇢</mo><mi>C</mi><mi>H</mi><mo>⇢</mo><mi>C</mi><msub><mi>m</mi><mi>f</mi></msub></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mi>f</mi></msub><mo>−</mo><mi>C</mi><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mi>I</mi></mrow></semantics></math></span></div>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>F</mi></msub></mrow></semantics></math></dt><dd>desplazamiento final</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>I</mi></msub></mrow></semantics></math></dt><dd>desplazamiento inicial</dd><dt>p</dt><dd>peso cargado o descargado</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mi>i</mi></msub></mrow></semantics></math></dt><dd>calado medio inicial</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mi>f</mi></msub></mrow></semantics></math></dt><dd>calado medio final</dd><dt>I</dt><dd>inmersión</dd></dl>
+<figure class="ancha"><div class="ctl tres"><div><label for="gi-c">Calado inicial (m)</label><input type="range" id="gi-c" min="2" max="7" step="0.1" value="3"></div><div><label for="gi-p">Peso p (t)</label><input type="range" id="gi-p" min="-1500" max="3500" step="50" value="2500"></div></div><output id="gi-o"></output><svg id="gi-2d" class="full" role="img" aria-label="Curva de desplazamientos y su tangente"></svg><figcaption>Gráfico añadido, no figura en el libro: La inmersión de un peso, con las toneladas por centímetro y con la curva de desplazamientos del buque de ejemplo</figcaption></figure>
+<h2 class="upc-sec">6.9 Variación del calado por cambio de densidad</h2>
+<p class="upc-p">De la fórmula D = ∇·γ, se deduce que para un valor del desplazamiento constante, si varía la densidad del agua en la que está flotando el buque, varíará el volumen sumergido. Cuando la densidad disminuya, caso del buque que pasa de la mar al río, el volumen sumergido del buque aumentará, y. por tanto, aumentará el calado del mismo. En el paso de río a mar, el efecto será al contrario, es decir, aumentará la densidad, disminuirá el volumen sumergido, y disminuirá el calado.</p>
+<p class="upc-p">En definitiva, los efectos serán un aumento o disminución del calado medio, y debido a ello una pequeña alteración en los calados de popa y de proa, que no se tendrá en cuenta en este estudio.</p>
+<p class="upc-p">De la ecuación,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mo>=</mo><mfrac><mi>D</mi><mi>γ</mi></mfrac></mrow></semantics></math></span></div>
+<p class="upc-p">diferenciando, se obtiene</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi mathvariant="normal">∇</mi><mo>=</mo><mo>−</mo><mi>D</mi><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac></mrow></semantics></math></span></div>
+<p class="upc-p">Si d∇ es un valor pequeño, como es el caso,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi mathvariant="normal">∇</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mi>I</mi></mrow></semantics></math></span></div>
+<p class="upc-p">igualando</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mi>I</mi><mo>=</mo><mo>−</mo><mi>D</mi><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mo>−</mo><mfrac><mi>D</mi><msub><mi>S</mi><mi>F</mi></msub></mfrac><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac></mrow></semantics></math></span><span>(6.22)</span></div>
+<p class="upc-p">fórmula que da la inmersión producida debido al cambio de densidad.</p>
+<h3 class="sub cur">Paso de densidad de agua dulce a la de agua salada.</h3>
+<dl class="def"><dt>γ</dt><dd>1,000 Tm/m³</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>S</mi></msub></mrow></semantics></math></dt><dd>1,025 Tm/m³</dd></dl>
+<p class="upc-p">Poniendo el valor de la superficie de flotación en función de las toneladas por centímetro</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>c</mi><mo>=</mo><msub><mi>S</mi><mi>F</mi></msub><mo>⋅</mo><mn>0</mn><mo separator="true">,</mo><mn>01</mn><mo>⋅</mo><mi>γ</mi></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mi>T</mi><mi>c</mi></mrow><mrow><mn>0</mn><mo separator="true">,</mo><mn>01</mn><mo>⋅</mo><mi>γ</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<p class="upc-p">e introduciendo estos valores en la ecuación (6.22)</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mo>−</mo><mfrac><mi>D</mi><mrow><mi>T</mi><mi>c</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mn>0</mn><mo separator="true">,</mo><mn>01</mn><mo>⋅</mo><mi>γ</mi><mo>⋅</mo><mi>d</mi><mi>γ</mi></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>γ</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>025</mn><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>000</mn><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>025</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>40</mn></mrow></semantics></math></span></div>
+<p class="upc-p">siendo las unidades Tm y m.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>100</mn><mo>⋅</mo><mi>I</mi><mo>=</mo><mo>−</mo><mfrac><mi>D</mi><mrow><mn>40</mn><mo>⋅</mo><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>100</mn><mo>⋅</mo><mi>I</mi><mo>=</mo><mi>p</mi><mspace width="2em"/><mrow><mtext mathvariant="italic">en</mtext><mtext> </mtext><mtext mathvariant="italic">cm.</mtext></mrow></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mo>−</mo><mfrac><mi>D</mi><mrow><mn>40</mn><mo>⋅</mo><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span><span>(6.23)</span></div>
+<dl class="def"><dt>p</dt><dd>es el permiso de agua dulce, al que hace referencia el Convenio Internacional sobre Líneas de Carga. En este caso el signo es negativo, es decir, se producirá emersión, ya que pasamos de menor a mayor densidad.</dd></dl>
+<p class="upc-p">Como fórmula general del permiso se utilizará la que se indica en el reglamento del Convenio, y que es</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msub><mi>D</mi><mi>V</mi></msub><mrow><mn>40</mn><mo>⋅</mo><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span><span>(6.24)</span></div>
+<dl class="def"><dt>p</dt><dd>permiso de agua dulce, en cm</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>desplazamiento para la línea de carga de verano</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>toneladas por centímetro de inmersión, correspondientes al calado de verano</dd></dl>
+<p class="upc-p">El permiso de agua dulce suele ser del orden del 2% del calado de verano, en los buques de formas relativamente llenas.</p>
+<h2 class="upc-sec">6.10 Cálculo de la corrección por densidad</h2>
+<p class="upc-p">Siguiendo las indicaciones del reglamento del Convenio Intetnacional sobre Líneas de Carga, la corrección al calado entre la -y=1,025 y cualquier otJa densidad se obtendrá de acuerdo con la siguiente proporción:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msub><mi>D</mi><mi>V</mi></msub><mrow><mn>40</mn><mo>⋅</mo><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></mfrac></mrow></semantics></math></span></div>
+<table class="lib"><tr><td>p</td><td>(1,025 − 1,000)</td></tr><tr><td>c/γ</td><td>(1,025 − <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mi>R</mi><mi>I</mi><mi>O</mi></mrow></msub></mrow></semantics></math>)</td></tr></table>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mi mathvariant="normal">/</mi><mi>γ</mi><mo>=</mo><mi>p</mi><mo>⋅</mo><mfrac><mrow><mn>1</mn><mo separator="true">,</mo><mn>025</mn><mo>−</mo><msub><mi>γ</mi><mrow><mi>R</mi><mi>I</mi><mi>O</mi></mrow></msub></mrow><mrow><mn>0</mn><mo separator="true">,</mo><mn>025</mn></mrow></mfrac></mrow></semantics></math></span><span>(6.25)</span></div>
+<dl class="def"><dt>c/γ</dt><dd>corrección por densidad a aplicar al calado inicial</dd></dl>
+<p class="upc-p ind">a) Paso de mar a río: la corrección será positiva</p>
+<p class="upc-p ind">b) Paso de río a mar: la corrección será negativa</p>
+<h2 class="upc-sec">6.11 Problema de río</h2>
+<p class="upc-p">Un problema clásico para el marino es el de bailar los calados con los que llegará a la mar saliendo de puerto fluvial, teniendo en cuenta que durante el descenso del río existirá consumo de combustible. En los planteamientos teóricos siguientes se calcularán solamente los calados medios. Una observación importante es que el desplazamiento del buque que figura en las curvas hidrostáticas corresponde a la densidad del agua de mar; por tanto, al entrar con un calado de río, en lugar de la curva de desplazamientos, se utilizará la curva de volúmenes sumergidos, multiplicándose por la densidad del agua en la que esté flotando el buque.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi mathvariant="normal">∇</mi><mrow><mi>R</mi><mi>I</mi><mi>O</mi></mrow></msub><mo>⋅</mo><msub><mi>γ</mi><mrow><mi>R</mi><mi>I</mi><mi>O</mi></mrow></msub></mrow></semantics></math></span></div>
+<h3 class="sub cur">a) Salida del puerto fluvial: corrección por densidad y consumo, y calados al llegar a la mar.</h3>
+<p class="upc-p">Datos a la salida del puerto fluvial:</p>
+<dl class="def"><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>P</mi><mi>F</mi></mrow></msub></mrow></semantics></math></dt><dd>calado medio a la salida del puerto fluvial</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>desplazamiento de verano</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>c</mi><mi>V</mi></msub></mrow></semantics></math></dt><dd>toneladas por centímetro de inmersión del calado de verano</dd><dt><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mi>R</mi><mi>I</mi><mi>O</mi></mrow></msub></mrow></semantics></math></dt><dd>densidad del agua del puerto fluvial</dd><dt>c</dt><dd>consumo durante la bajada del río</dd></dl>
+<p class="upc-p">Se deberán calcular las correcciones por consumo y densidad. La corrección por consumo equivale a calcular la emersión producida debido a una descarga, cuyo peso es el del combustible consumido.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mi mathvariant="normal">/</mi><mi>c</mi><mo>=</mo><mfrac><mi>c</mi><mrow><mi>T</mi><mi>c</mi></mrow></mfrac></mrow></semantics></math></span><span>(6.26)</span></div>
+<dl class="def"><dt>c/c</dt><dd>corrección por consumo</dd><dt>c</dt><dd>peso del combustible consumido</dd><dt>Tc</dt><dd>toneladas por centímetro de inmersión, del calado medio de salida del puerto fluvial</dd></dl>
+<p class="upc-p">La corrección por densidad ya ha sido calculada en el apartado anterior. Entonces,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>M</mi><mi>A</mi><mi>R</mi></mrow></msub><mo>=</mo><mi>C</mi><msub><mi>m</mi><mrow><mi>P</mi><mi>F</mi></mrow></msub><mo>−</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>c</mi><mo>−</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>γ</mi></mrow></semantics></math></span><span>(6.27)</span></div>
+<figure class="ancha"><div class="ctl tres"><div><label for="gr-c">Calado en el puerto fluvial (m)</label><input type="range" id="gr-c" min="4" max="7.5" step="0.05" value="6.2"></div><div><label for="gr-g">Densidad del río (t/m³)</label><input type="range" id="gr-g" min="1" max="1.025" step="0.001" value="1.003"></div><div><label for="gr-k">Consumo c (t)</label><input type="range" id="gr-k" min="0" max="300" step="5" value="90"></div></div><svg id="gr-2d" class="full" role="img" aria-label="El mismo buque en el río y en la mar"></svg><output id="gr-o"></output><figcaption>Gráfico añadido, no figura en el libro: Bajada del río: calado en el puerto fluvial y al llegar a la mar</figcaption></figure>
+<h3 class="sub cur">b) Paso de mar a puerto fluvial</h3>
+<p class="upc-p">De forma análoga se hallaría a partir del <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>M</mi><mi>A</mi><mi>R</mi></mrow></msub></mrow></semantics></math> el <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>P</mi><mi>F</mi></mrow></msub></mrow></semantics></math>, siendo éste igual a:</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>P</mi><mi>F</mi></mrow></msub><mo>=</mo><mi>C</mi><msub><mi>m</mi><mrow><mi>M</mi><mi>A</mi><mi>R</mi></mrow></msub><mo>−</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>γ</mi></mrow></semantics></math></span><span>(6.28)</span></div>
+<h3 class="sub cur">c) Salida de puerto fluvial con los calados máximos permitidos</h3>
+<p class="upc-p">Cuando se quiera salir de un puerto fluvial con los máximos calados permitidos, deberá tenerse en cuenta el francobordo que por zons y fecha es en la mar, es decir, el calado m.áximo permitido al llegar a la mar. En este caso se permite sohrecalar el buque por densidad y consumo, planteándose la solución a partir del calado medio en la mar.</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mi>m</mi><mrow><mi>P</mi><mi>F</mi></mrow></msub><mo>=</mo><mi>C</mi><msub><mi>m</mi><mrow><mi>M</mi><mi>A</mi><mi>R</mi></mrow></msub><mo>+</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>γ</mi></mrow></semantics></math></span><span>(6.29)</span></div>
+<p class="upc-p">En resumen, el calado medio en la mar se aumenta con las correcciones por consumo y densidad, lo que equivale a sobrecalar el barco por estos conceptos. Existe la práctica de no cargar el buque más allá del calado dulce tropical, a menos que se disponga de información adecuada que indique el calado máximo hasta el que se pueda sobrecalar el barco.</p>
+<h2 class="upc-sec">6.12 Calados máximos permitidos en la mar</h2>
+<p class="upc-p">Si en el transcurso de un viaje hay que pasar por zonas de diferente francobordo, habrá que considerar la limitación impuesta por el francobordo mayor, es decir, el calado correspondiente a la línea de carga más baja. Para aprovechar al máximo la capacidad de carga se tendrán en cuenta los consumos realizados entre zonas, cuidando no sobrepasar el calado máximo permitido en cada zona.</p>
+<h3 class="sub cur">a) Paso de mayor a menor calado máximo permitido</h3>
+<p class="upc-p">Suponiendo que estos calados son el de verano y el de invierno, se calculará la corrección por consumo y se sumará al calado de invierno, comprobando que el valor del calado obtenido no sea superior al de verano.</p>
+<p class="upc-p">El tratamiento será</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>m</mi><mo>=</mo><msub><mi>C</mi><mi>I</mi></msub><mo>+</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>c</mi></mrow></semantics></math></span></div>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>m</mi><mo>≤</mo><msub><mi>C</mi><mi>V</mi></msub></mrow></semantics></math></span></div>
+<p class="upc-p">En el caso de que,</p>
+<div class="eq"><span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>m</mi><mo>&gt;</mo><msub><mi>C</mi><mi>V</mi></msub></mrow></semantics></math></span></div>
+<p class="upc-p">quedará como límite la línea de carga de verano.</p>
+<h3 class="sub cur">b) Paso de menor a mayor calado máximo permitido</h3>
+<p class="upc-p">Ocurre en el caso contrario, es decir, que el primer calado sea el de invierno y el segundo el de verano. Puesto que el <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>I</mi></msub></mrow></semantics></math> es el límite inicial, no es posible aplicar ninguna corrección por consumo.</p>
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/handle/2099.3/36216" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+
+const GENTE={"capitan": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#0F172A\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#0F172A\"/><path d=\"M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#FDBA74\"/><ellipse cx=\"0\" cy=\"-23.6\" rx=\"5\" ry=\"2\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".6\"/><rect x=\"-3.8\" y=\"-22.6\" width=\"7.6\" height=\"1.4\" fill=\"#0F172A\"/><circle cx=\"0\" cy=\"-23.4\" r=\".9\" fill=\"#FBBF24\"/><rect x=\"2\" y=\"-21.6\" width=\"5\" height=\"2.4\" rx=\"1\" fill=\"#1E293B\"/><path d=\"M-2,-14H-1M-2,-11H-1\" stroke=\"#FBBF24\" stroke-width=\"1.2\"/>", "marinero": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#1D4ED8\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#fff\"/><path d=\"M4,-15L8,-21M-4,-15L-6,-10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#C68642\"/><path d=\"M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".7\"/><path d=\"M-4,-14.5H4M-4,-11.5H4\" stroke=\"#1D4ED8\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\".6\"/>", "estibador": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#334155\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#EA580C\"/><path d=\"M4,-15L8,-13M-4,-15L-7,-19\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#8D5524\"/><path d=\"M-4,-21A4,4 0 0 1 4,-21Z\" fill=\"#FACC15\" stroke=\"#0F172A\" stroke-width=\".6\"/><path d=\"M-4,-12H4\" stroke=\"#FEF08A\" stroke-width=\"1.6\"/>"};
+/* hidrostáticas del casco de ejemplo */
+const hid=c=>{const n=160,dx=115/n,m=26;let V=0,Mx=0,Mz=0,S=0,Fx=0,Vp=0;for(let i=0;i<=n;i++){const x=-7+i*dx;let a=0,az=0;for(let j=0;j<=m;j++){const t=j/m,z=c*t*t,w=(j?z-c*((j-1)/m)**2:0)/2+(j<m?c*((j+1)/m)**2-z:0)/2,y=2*semi(x,z);a+=y*w;az+=y*z*w}const y=2*semi(x,c-1e-6);V+=a*dx;Mx+=a*x*dx;Mz+=az*dx;S+=y*dx;Fx+=y*x*dx;if(x<50)Vp+=a*dx;else if(x-dx<50)Vp+=a*(dx/2-(x-50))}
+  let Sm=0;for(let j=0;j<200;j++)Sm+=2*semi(50,c*(j+.5)/200)*c/200;return{V,S,xF:Fx/S,xC:Mx/V,KC:Mz/V,Sm,Vp,Vr:V-Vp}};
+const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}), sg2=n=>(n<0?'−':'+')+F2(Math.abs(n)), F3=n=>n.toFixed(3).replace('.',',');
+const M16=2*B;
+const fle=(x1,y1,x2,y2,c,w=1.6)=>{const l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,p=(x,y,s)=>`M${x+s*(u*8-v*3.6)},${y+s*(v*8+u*3.6)}L${x},${y}L${x+s*(u*8+v*3.6)},${y+s*(v*8-u*3.6)}`;return ruta(`M${x1},${y1}L${x2},${y2}${p(x1,y1,1)}${p(x2,y2,-1)}`,c,w)};
+const yo=(t,x,y,s=.8,v=1)=>`<g transform="translate(${x},${y}) scale(${s*v},${s})">${GENTE[t]}</g>`;
+const obs=(id,f)=>{const el=$(id);const o=new ResizeObserver(()=>el.clientWidth&&f(el));o.observe(el);return()=>el.clientWidth&&f(el)};
+
+/* ===== Escena 3D ===== */
+function escena(id,yaw0,pit0,dib){
+  const cv=$(id+'-3d');let yaw=yaw0,pit=pit0,W=0,H=0,cola=0;
+  function pinta(){if(!W)return;const g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit),ext=Math.abs(cA)*63+Math.abs(sA)*12,k=Math.min((W-28)/2/ext,H/2/(10+(Math.abs(sA)*57+Math.abs(cA)*10)*Math.abs(sP)));
+    const P=([x,y,z])=>{x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]},V=[-sA*cP,-cA*cP,sP],L=[-.25,-.55,.8];
+    const A={g,W,H,P,V,
+      poli(p,o={}){g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});if(o.c!==0)g.closePath();if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.setLineDash(o.d||[]);g.strokeStyle=o.s;g.lineWidth=o.w||1;g.stroke();g.setLineDash([])}},
+      casco(e=2,v=99,sg=-1,alfa=1){const r=[];for(const m of malla){const q=recorta(m.q,e,v,sg);if(q.length<3)continue;const a=q[0],b=q[1],c=q[2],f=q[q.length-1],u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[f[0]-b[0],f[1]-b[1],f[2]-b[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+          if(alfa<1){const my=q.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;if(ok===null)continue;if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<=0)continue}
+          else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+          const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
+        r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
+      punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
+    dib(A)}
+  const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;cv.addEventListener('pointerdown',e=>{ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!ag)return;yaw+=(e.clientX-ag[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-ag[1])*.006,-.5,1.45);ag=[e.clientX,e.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  $(id+'-r').addEventListener('click',()=>{yaw=yaw0;pit=pit0;pide()});
+  const s=$(id+'-s');if(s)s.addEventListener('input',pide);return pide}
+const flot=z=>{const c=cAgua(z);return[...c.map(q=>[q[0],q[1],z]),...c.reverse().map(q=>[q[0],-q[1],z])]};
+const secc=(x,z)=>{const c=cCuad(50).filter(q=>q[1]<z);c.push([semi(50,z),z]);return[...c.map(q=>[x,q[0],q[1]]),...c.reverse().map(q=>[x,-q[0],q[1]])]};
+const perf=[...popaPerfil.filter(q=>q[1]<=cub(q[0])+SUP).reverse(),...proaPerfil.filter(q=>q[1]<=cub(q[0])+SUP)].map(q=>[q[0],0,q[1]]);
+
+
+/* gráfico cartesiano: devuelve X,Y y el dibujo de los ejes */
+const ejes=(s,h,x,y,o={})=>{const w=marco(s,h),l=o.l??46,r=o.r??26,t=o.t??26,b=o.b??44,X=v=>l+(v-x[0])/(x[1]-x[0])*(w-l-r),Y=v=>h-b-(v-y[0])/(y[1]-y[0])*(h-t-b);
+  let d=lin(X(x[0]),Y(o.y0??Math.max(0,y[0])),w-r+12,Y(o.y0??Math.max(0,y[0])),C.t,1.4)+lin(X(o.x0??x[0]),h-b,X(o.x0??x[0]),t-12,C.t,1.4);
+  const oy=Y(o.y0??Math.max(0,y[0])),ox=X(o.x0??x[0]);d+=ruta(`M${w-r+6},${oy-4}L${w-r+13},${oy}L${w-r+6},${oy+4}M${ox-4},${t-6}L${ox},${t-13}L${ox+4},${t-6}`,C.t,1.4);
+  if(o.nx)d+=txt(w-r+8,oy+20,o.nx,C.t,'end');if(o.ny)d+=txt(ox+8,t-6,o.ny,C.t,'start');
+  for(const v of o.tx||[])d+=lin(X(v),oy-3,X(v),oy+3,C.t)+txt(X(v),oy+17,(o.fx||String)(v),C.s);
+  for(const v of o.ty||[])d+=lin(X(x[0]),Y(v),w-r,Y(v),'#E2E8F0')+txt(ox-7,Y(v)+4,(o.fy||String)(v),C.s,'end');
+  return{w,h,X,Y,d}};
+const cur=(f,a,b,X,Y,n=80)=>pl(rango(a,b,n).map(v=>[v,f(v)]),q=>X(q[0]),q=>Y(q[1]));
+const area=(f,a,b,X,Y,col,op=.3,z=0,n=60)=>`<path d="${cur(f,a,b,X,Y,n)}L${X(b)},${Y(z)}L${X(a)},${Y(z)}Z" fill="${col}" fill-opacity="${op}"/>`;
+const sub=(a,b)=>`${a}<tspan dy="4" font-size="10">${b}</tspan>`;
+const pun=(x,y,n,c=C.t,dx=9,dy=-7,an='start')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`+(n?`<text x="${x+dx}" y="${y+dy}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text>`:'');
+const eti=(x,y,t,c=C.t,an='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const val=i=>+$(i).value;
+/* une mandos y dibujo */
+const fig=(id,ms,f)=>{const p=obs(id+'-2d',f);for(const m of ms)$(m).addEventListener('input',p);return p};
+const botones=(id,ns,ini,f)=>{const b=$(id+'-b');b.innerHTML=ns.map((n,i)=>`<button type="button" aria-pressed="${i===ini}">${n}</button>`).join('');[...b.children].forEach((x,i)=>x.onclick=()=>{[...b.children].forEach((o,j)=>o.setAttribute('aria-pressed',i===j));f(i)})};
+/* perfil de buque: devuelve escalas y piezas */
+const nave=(s,h,o={})=>{const w=marco(s,h),l=o.l??16,r=o.r??16,k=(w-l-r)/118,kv=Math.max(k*(o.v||1.3),o.m||7),zb=o.zb??h-30,X=x=>l+(x+8.5)*k,Z=z=>zb-z*kv,g=w<560?.62:.85;
+ const cb=e=>{const c=cCub(e);return ruta(pl(c,q=>X(q[0]),q=>Z(q[2])),C.t,1.3)};
+ const casa=(x=2,y=TOLD)=>{const b=cub(8)+SUP,u=(a,c,z0,z1,f='#F8FAFC')=>`<rect x="${X(a)}" y="${Z(z1)}" width="${(c-a)*k}" height="${(z1-z0)*kv}" rx="2" fill="${f}" stroke="${C.t}" stroke-width="1.4"/>`;
+  let t=`<path d="M${X(2)},${Z(b)}V${Z(b+5.6)}Q${X(2)},${Z(b+6.8)} ${X(3.2)},${Z(b+6.8)}H${X(4.6)}Q${X(5.6)},${Z(b+6.8)} ${X(5.6)},${Z(b+5.6)}V${Z(b)}Z" fill="${C.c}" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(2)}" y="${Z(b+5.2)}" width="${3.6*k}" height="${.9*kv}" fill="#fff"/>`+u(4.6,12.8,b,b+2.4)+u(5.4,13,b+2.4,b+4.6)+u(5.6,14.6,b+4.6,b+4.95,'#CBD5E1')+u(6.4,13.4,b+4.95,b+6.9);
+  t+=`<rect x="${X(8.6)}" y="${Z(b+6.5)}" width="${4.8*k}" height="${.95*kv}" fill="${C.a}" fill-opacity=".55"/>`;for(let i=0;i<4;i++)t+=`<circle cx="${X(6+i*1.8)}" cy="${Z(b+1.3)}" r="${Math.min(3,k*.42)}" fill="${C.a}" fill-opacity=".6" stroke="${C.t}" stroke-width=".8"/>`;
+  return t+lin(X(9.6),Z(b+6.9),X(9.6),Z(b+10),C.t,1.6)+`<circle cx="${X(7)}" cy="${Z(b+3.5)}" r="${Math.min(4,k*.55)}" fill="none" stroke="#EA580C" stroke-width="2"/>`};
+ return{w,h,X,Z,k,kv,g,cb,casa,casco:(f='#fff')=>`<path d="${perfilD(X,Z)}" fill="${f}" stroke="${C.t}" stroke-width="2.2"/>`,quilla:Z(0),
+  timon:`<path d="M${X(-2)},${Z(4.6)}L${X(1.3)},${Z(4.6)}L${X(1.3)},${Z(.5)}L${X(-1.6)},${Z(.5)}Z" fill="${C.casco}"/>`+lin(X(0),Z(9.4),X(0),Z(.2),C.casco,2),
+  gente:(t,x,z,v=1)=>yo(t,X(x),Z(z),g,v),mar:(z,c=C.a)=>lin(X(-8.5),Z(z),X(109.5),Z(z),c,1.6)}};
+const cadena=(...p)=>p.map(q=>`${q[0]},${q[1]}`).join(' ');
+const pg=(p,f='none',c=C.t,w=1.6,x='')=>`<polygon points="${cadena(...p)}" fill="${f}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const vert=(x,y,t,c=C.t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const RAYAS=(i,c=C.a)=>`<defs><pattern id="${i}a" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${c}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${c}" stroke-width="1.6"/></pattern><pattern id="${i}b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="${C.l}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.l}" stroke-width="1.6"/></pattern></defs>`;
+const frac=(x,y,a,b,c=C.t)=>`<g fill="${c}" text-anchor="middle"><text x="${x}" y="${y-3}">${a}</text><line x1="${x-7}" x2="${x+7}" y1="${y}" y2="${y}" stroke="${c}"/><text x="${x}" y="${y+13}">${b}</text></g>`;
+/* tabla hidrostática del buque de ejemplo e interpolación */
+const TH=(()=>{let t;return()=>t||(t=rango(.5,8.75,33).map(c=>{const h=hid(c);return{c,...h,D:h.V*1.025,Tc:h.S*.01025}}))})();
+const itp=(k,v)=>{const t=TH();let i=1;while(i<t.length-1&&t[i][k]<v)i++;const a=t[i-1],b=t[i],q=(v-a[k])/(b[k]-a[k]),o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*q;return o};
+const porC=c=>itp('c',c),porD=D=>itp('D',D);
+const guia=(x1,y1,x2,y2,c=C.s)=>lin(x1,y1,x2,y2,c,1,'stroke-dasharray="4 3"');
+const eje2=(x,a,b,t,c=C.s)=>lin(x,a,x,b,c,1.1,'stroke-dasharray="7 3 1 3"')+(t?eti(x,a-5,t,c):'');
+/* grúa de cubierta con pluma en celosía; (x,y) base, (xp,yp) gancho */
+const grua=(x,y,xp,yp,k=1,yt=0)=>{const px=x,py=y-34*k,tx=xp,ty=yt||Math.min(y-74*k,yp-26*k),l=Math.hypot(tx-px,ty-py),u=(tx-px)/l,v=(ty-py)/l,n=Math.max(4,Math.round(l/(11*k))),w=5*k,P=(t,s)=>[px+u*l*t-v*s*w*(1-.7*t),py+v*l*t+u*s*w*(1-.7*t)];let z='';for(let i=0;i<=n;i++){const p=P(i/n,i%2?1:-1);z+=(i?'L':'M')+p.map(q=>q.toFixed(1)).join()}
+ return`<rect x="${x-5*k}" y="${y-28*k}" width="${10*k}" height="${28*k}" fill="#EAB308" stroke="${C.t}" stroke-width="1.2"/><path d="M${P(0,1)}L${P(1,1)}M${P(0,-1)}L${P(1,-1)}${z}" fill="none" stroke="#A16207" stroke-width="1.6"/>`+lin(x-8*k*Math.sign(u||1),y-52*k,tx,ty,C.t,1)+lin(x-8*k*Math.sign(u||1),y-52*k,x,y-40*k,C.t,1.6)
+ +`<rect x="${x-10*k}" y="${y-43*k}" width="${20*k}" height="${16*k}" rx="2" fill="#FACC15" stroke="${C.t}" stroke-width="1.2"/><rect x="${x+(u<0?-8:1)*k}" y="${y-40*k}" width="${7*k}" height="${7*k}" fill="${C.a}" fill-opacity=".6"/>`+lin(tx,ty,xp,yp-6*k,C.t,1.3)+ruta(`M${xp},${yp-7*k}q${4*k},${2*k} ${2*k},${5*k}q${-3*k},${3*k} ${-5*k},${-1*k}`,C.t,1.8)};
+const peso=(x,y,a,b,t='')=>`<rect x="${x-a/2}" y="${y-b/2}" width="${a}" height="${b}" rx="2" fill="${C.l}" stroke="${C.t}" stroke-width="1.5"/>`+rango(1,4,3).map(i=>lin(x-a/2+a*i/5,y-b/2+3,x-a/2+a*i/5,y+b/2-3,'#fff',1,'stroke-opacity=".55"')).join('')+`<circle cx="${x}" cy="${y}" r="3.4" fill="${C.t}" stroke="#fff"/>`+(t?eti(x+a/2+6,y+5,t,C.l,'start'):'');
+
+/* perfil con flotaciones: Cm en F, asiento A, brazo f = ⊗F (+ a popa) */
+const E=100,prf=(s,h,o={})=>{const ap=s.clientWidth<560,n=nave(s,h,{v:1.5,m:8,l:ap?30:64,r:ap?30:74,...o});n.ap=ap;n.fl=(cm,A,f,c,w=2,a=-9,b=111)=>{const y=x=>n.Z(cm+A*((50-f)-x)/E);return lin(n.X(a),y(a),n.X(b),y(b),c,w)};n.yf=(cm,A,f,x)=>n.Z(cm+A*((50-f)-x)/E);
+ n.pps=(y0,y1)=>eje2(n.X(0),y0,y1,'Ppp')+eje2(n.X(50),y0,y1,'Pm')+eje2(n.X(100),y0,y1,'Ppr');return n};
+const cot=(x,a,b,t,c,l=1)=>Math.abs(a-b)<3?'':fle(x,a,x,b,c)+eti(x+l*7,(a+b)/2+4,t,c,l>0?'start':'end');
+const mm2=v=>(v<0?'−':'')+F2(Math.abs(v)),CM=6;
+const g2=fig('g2',[],s=>{const A=val('g1-a'),f=val('g1-f'),w=s.clientWidth,h=230;marco(s,h);const CA=A/E*f,iz=f>=0,u=Math.min(w-150,460),x0=(w-u)/2,xF=iz?x0:x0+u,xP=iz?x0+u:x0,y=CA>0?70:160,d=26+Math.abs(CA)/.45*96,yb=y+(CA>0?0:0),yP=CA>0?yb+0:yb,yq=CA>0?yb+d:yb-d,y0=CA>0?60:178,y1=y0+(CA>0?d:-d);
+ s.innerHTML=Math.abs(CA)<.005?eti(w/2,h/2,'Con A = 0 o ⊗F = 0 no hay corrección',C.s):lin(xP,18,xP,h-14,C.s,1.1,'stroke-dasharray="7 3 1 3"')+eti(xP,14,'Pm')+pg([[xF,y0],[xP,y0],[xP,y1]],C.a+'22',C.a,2.2)+pun(xF,y0,'F',C.l,iz?-10:10,5,iz?'end':'start')+eti((xF+xP)/2,y0+(CA>0?-8:20),'⊗F')+fle(xP+(iz?16:-16),y0,xP+(iz?16:-16),y1,C.c)+eti(xP+(iz?26:-26),(y0+y1)/2+4,sub('C','A'),C.c,iz?'start':'end')+eti(xF+(iz?1:-1)*u*.3,y0+(CA>0?1:-1)*d*.15+4,'Ψ',C.c);
+ $('g2-o').innerHTML=`C<sub>A</sub> = A/E · ⊗F = (${mm2(A)} / 100) · (${mm2(f)}) = ${mm2(CA)} m`});
+fig('g1',['g1-a','g1-f'],s=>{const A=val('g1-a'),f=val('g1-f'),n=prf(s,s.clientWidth<560?250:300),{X,Z}=n,xF=50-f,cp=CM-A/E*f,yq=Z(-1.6);
+ s.innerHTML=n.casco('#F8FAFC')+n.pps(20,yq+4)+n.fl(CM,0,f,C.a,2)+n.fl(CM,A,f,C.c,2.2)+eti(X(-9),Z(CM)+(A>0?15:-7),'F',C.a)+eti(X(111),Z(CM)+(A>0?-7:15),'L',C.a)+eti(X(-9),n.yf(CM,A,f,-9)+(A>0?-7:16),"F'",C.c)+eti(X(111),n.yf(CM,A,f,111)+(A>0?16:-7),"L'",C.c)
+ +cot(X(xF),Z(CM),Z(0),'Cm',C.a,f>=0?-1:1)+cot(X(50),Z(cp),Z(0),'Cpm',C.c,f>=0?1:-1)+pun(X(xF),Z(CM),'F',C.l)+(Math.abs(A)>.3?cot(X(100)+(n.ap?0:0),n.yf(CM,A,f,100),n.yf(CM,A,f,100)-A*n.kv,'A',C.t,-1)+eti(X(A*f>0||1?82:20),(Z(CM)+n.yf(CM,A,f,82))/2+4,'Ψ',C.c)+guia(X(0),n.yf(CM,A,f,0),X(100),n.yf(CM,A,f,0)):'')+fle(X(0),yq,X(100),yq,C.t)+eti(X(26),yq-6,'Epp')+n.gente('capitan',9,cub(9)+SUP)+n.gente('marinero',45,cub(45))+n.gente('estibador',70,cub(70),-1);
+ $('g1-o').innerHTML=`Cpp ${F2(CM+A*xF/E)} · Cpr ${F2(CM+A*(xF-100)/E)} · Cpm = ${F2(cp)} m · C<sub>A</sub> = ${mm2(A*f/E)} m · Cm = ${F2(CM)} m`;g2()});
+fig('g3',['g3-a','g3-f'],s=>{const A=val('g3-a'),f=val('g3-f'),n=prf(s,s.clientWidth<560?285:340,{zb:s.clientWidth<560?205:255}),{X,Z}=n,xF=50-f,ypp=n.yf(CM,A,f,0),ypr=n.yf(CM,A,f,100),y1=Z(-1.4),y2=Z(-1.4)+26,xr=X(100)+(n.ap?14:56),xl=X(0)-(n.ap?14:44);
+ s.innerHTML=n.casco('#F8FAFC')+n.pps(20,y2+4)+n.fl(CM,0,f,C.a)+n.fl(CM,A,f,C.c,2.2)+(Math.abs(A)>.2?cot(X(0),Z(CM),ypp,'App',C.c,1)+cot(X(100),Z(CM),ypr,'Apr',C.c,-1)+eti(X(80),(Z(CM)+n.yf(CM,A,f,80))/2+4,'Ψ',C.c)+eti(X(18),(Z(CM)+n.yf(CM,A,f,18))/2+4,'Ψ',C.c):'')
+ +guia(xl,ypp,X(0),ypp)+guia(xr,ypr,X(100),ypr)+guia(xl,Z(0),X(6),Z(0))+guia(X(92),Z(0),xr,Z(0))+(n.ap?'':cot(xl,ypp,Z(0),'Cpp',C.t,1)+cot(xr,ypr,Z(0),'Cpr',C.t,-1))+cot(X(xF),Z(CM),Z(0),'Cm',C.a,1)+pun(X(xF),Z(CM),'F',C.l)+(Math.abs(f)>2?fle(X(xF),Z(10.2),X(50),Z(10.2),C.v)+eti((X(xF)+X(50))/2,Z(10.2)-6,'⊗F',C.v):'')
+ +guia(X(xF),Z(0),X(xF),y1)+fle(X(0),y1,X(xF),y1,C.t)+fle(X(xF),y1,X(100),y1,C.t)+eti(X(xF/2),y1-5,'dpp')+eti(X((100+xF)/2),y1-5,'dpr')+fle(X(0),y2,X(100),y2,C.t)+eti(X(50),y2-5,'Epp')+n.gente('marinero',24,cub(24))+n.gente('estibador',76,cub(76),-1);
+ const p=A*xF/E,r=-A*(100-xF)/E;$('g3-o').textContent=`dpp = ${mm2(xF)} · dpr = ${mm2(xF-100)} m · App = ${mm2(p)} · Apr = ${mm2(r)} m · Cpp = ${F2(CM+p)} · Cpr = ${F2(CM+r)} m`});
+fig('g4',['g4-i','g4-f'],s=>{const Ai=val('g4-i'),Af=val('g4-f'),a=Af-Ai,f=6,xF=44,n=prf(s,s.clientWidth<560?285:340,{zb:s.clientWidth<560?205:255}),{X,Z}=n,y1=Z(-1.4),y2=y1+26,Y=(A,x)=>n.yf(CM,A,f,x),xl=X(0)-(n.ap?0:26),xr=X(100)+(n.ap?0:30);
+ s.innerHTML=n.casco('#F8FAFC')+n.pps(20,y2+4)+n.fl(CM,Ai,f,C.a)+n.fl(CM,Af,f,C.c,2.2)+guia(xl-6,Y(Ai,0),X(0),Y(Ai,0))+guia(xl-6,Y(Af,0),X(0),Y(Af,0))+guia(xr+6,Y(Ai,100),X(100),Y(Ai,100))+guia(xr+6,Y(Af,100),X(100),Y(Af,100))+(Math.abs(a)>.2?cot(xl,Y(Ai,0),Y(Af,0),'app',C.l,n.ap?1:-1)+cot(xr,Y(Ai,100),Y(Af,100),'apr',C.l,n.ap?-1:1):'')
+ +eti(X(16),Y(Ai,16)+(a>0?16:-7),'F',C.a)+eti(X(16),Y(Af,16)+(a>0?-7:16),"F'",C.c)+eti(X(84),Y(Ai,84)+(a>0?-7:16),'L',C.a)+eti(X(84),Y(Af,84)+(a>0?16:-7),"L'",C.c)+pun(X(xF),Z(CM),'F',C.l,0,-10,'middle')+fle(X(xF),Z(10.2),X(50),Z(10.2),C.v)+eti(X(47),Z(10.2)-6,'⊗F',C.v)
+ +guia(X(xF),Z(CM),X(xF),y1)+fle(X(0),y1,X(xF),y1,C.t)+fle(X(xF),y1,X(100),y1,C.t)+eti(X(xF/2),y1-5,'dpp')+eti(X((100+xF)/2),y1-5,'dpr')+fle(X(0),y2,X(100),y2,C.t)+eti(X(50),y2-5,'Epp')+n.gente('capitan',9,cub(9)+SUP)+n.gente('estibador',62,cub(62));
+ $('g4-o').innerHTML=`a = Af − Ai = ${mm2(a)} m (${a>0?'apopante':a<0?'aproante':'sin alteración'}) · a<sub>pp</sub> = ${mm2(a*.44)} · a<sub>pr</sub> = ${mm2(-a*.56)} m`});
+fig('g5',['g5-s'],s=>{const c=val('g5-s'),q=porC(c),n=prf(s,s.clientWidth<560?220:270),{X,Z}=n,d=1.1,id='r'+s.id,xf=q.xF;
+ s.innerHTML=`<defs><clipPath id="${id}"><path d="${perfilD(X,Z)}"/></clipPath></defs>`+n.casa()+n.casco('#F8FAFC')+`<rect x="0" y="${Z(c+d)}" width="${n.w}" height="${d*n.kv}" fill="${C.a}" fill-opacity=".5" clip-path="url(#${id})"/>`+n.mar(c)+n.mar(c+d)+eti(X(-8.5)+4,Z(c)+15,'F',C.a)+eti(X(-8.5)+4,Z(c+d)-6,"F'",C.a)+eti(X(109),Z(c)+15,'L',C.a)+eti(X(109),Z(c+d)-6,"L'",C.a)+eje2(X(50),22,Z(-1),'⊗')+pun(X(xf),Z(c),'F',C.l,8,16)
+ +(()=>{const x=X(109.5)-(n.ap?16:20);return lin(x,Z(c+d)-26,x,Z(c+d)-3,C.t,1.5)+lin(x,Z(c)+3,x,Z(c)+26,C.t,1.5)})()+eti(X(104),Z(c+d)-30,'1 cm',C.t)+grua(X(62),Z(cub(62)),X(xf),Z(cub(50))-n.kv*2.6,n.ap?.5:.8,Z(cub(50))-(n.ap?52:78))+peso(X(xf),Z(cub(50))-n.kv*1.6,n.ap?20:30,n.kv*1.6)+n.gente('estibador',33,cub(33));
+ $('g5-o').innerHTML=`S<sub>F</sub> = ${mil(q.S)} m² · Tc = S<sub>F</sub> · 0,01 · 1,025 = ${F2(q.Tc)} t/cm · un peso de ${F2(q.Tc)} t sobre F aumenta el calado 1 cm`});
+fig('gi',['gi-c','gi-p'],s=>{const c=val('gi-c'),p0=val('gi-p'),a=porC(c),DF=Math.max(TH()[0].D,Math.min(a.D+p0,TH().at(-1).D)),p=DF-a.D,b=porD(DF),ct=c+p/a.Tc/100,ap=s.clientWidth<560,e=ejes(s,ap?330:380,[0,9],[0,11500],{nx:'Calado (m)',ny:'D (t)',l:ap?56:62,tx:ap?[2,4,6]:[2,4,6,8],ty:[2500,5000,7500,10000],fy:mil}),{X,Y}=e,Dq=x=>x<.5?0:porC(x).D;
+ s.innerHTML=e.d+ruta(cur(Dq,.5,8.75,X,Y),C.a,3)+lin(X(cl(c-1.6,0,9)),Y(a.D+(cl(c-1.6,0,9)-c)*a.Tc*100),X(cl(ct+(p>0?.8:1.4),0,9)),Y(a.D+(cl(ct+(p>0?.8:1.4),0,9)-c)*a.Tc*100),C.l,1.8,'stroke-dasharray="6 4"')+guia(X(0),Y(a.D),X(c),Y(a.D))+guia(X(c),Y(a.D),X(c),Y(0))+guia(X(0),Y(b.D),X(Math.max(b.c,ct)),Y(b.D))+guia(X(b.c),Y(b.D),X(b.c),Y(0))+pun(X(c),Y(a.D),'',C.t)+pun(X(ct),Y(DF),'',C.l)+pun(X(b.c),Y(DF),'',C.a)
+ +(Math.abs(p)>300?fle(X(.5),Y(a.D),X(.5),Y(DF),C.c)+eti(X(.5)+7,(Y(a.D)+Y(DF))/2+4,'p',C.c,'start'):'')+eti(X(c),Y(0)-6,sub('Cm','i'))+eti(X(b.c)+(Math.abs(b.c-c)<.6?(p<0?-22:22):0),Y(0)-6,sub('Cm','f'),C.a)+eti(X(8.3),Y(porC(8.3).D)-10,'CH',C.a,'end');
+ $('gi-o').innerHTML=`D<sub>F</sub> = ${mil(a.D)} ${p<0?'−':'+'} ${mil(Math.abs(p))} = ${mil(DF)} t · con las curvas: I = ${F1((b.c-c)*100).replace('-','−')} cm · con p/Tc: ${F1((ct-c)*100).replace('-','−')} cm`});
+fig('gr',['gr-c','gr-g','gr-k'],s=>{const c=val('gr-c'),g=val('gr-g'),k=val('gr-k'),V=porC(6),p=V.D/40/V.Tc,q=porC(c),cc=k/q.Tc,cg=p*(1.025-g)/.025,cm=c-(cc+cg)/100,w=s.clientWidth,ap=w<560,H=ap?390:250,h=ap?195:250;
+ const par=(cal,dx,dy,W,col,t,kk)=>{const n=nave(s,h,{l:dx+10,r:w-dx-W+10,zb:dy+h-30,v:1.6,m:7}),{X,Z}=n,x=X(100)+2;return`<rect x="${dx}" y="${dy}" width="${W}" height="${h}" fill="#E0F2FE" fill-opacity=".5"/>`+n.casa()+n.casco('#fff')+`<rect x="${dx}" y="${Z(cal)}" width="${W}" height="${dy+h-Z(cal)}" fill="${col}" fill-opacity=".42"/>`+lin(dx,Z(cal),dx+W,Z(cal),col,2)+fle(X(30),Z(cal),X(30),Z(0),C.t)+eti(X(32),Z(cal/2)+4,`${F2(cal)} m`,C.t,'start')+eti(dx+W/2,dy+h-10,t,C.t)+n.gente('capitan',10,cub(10)+SUP)+n.gente('marinero',55,cub(55))};
+ const W=ap?w:w/2-6,A=par(c,0,0,W,'#A3A06B',`Puerto fluvial · γ = ${F3(g)}`),B=par(cm,ap?0:w/2+6,ap?195:0,W,C.a,'Mar · γ = 1,025');marco(s,H);s.innerHTML=A+B;
+ $('gr-o').innerHTML=`c/c = ${k}/${F2(q.Tc)} = ${F1(cc)} cm · c/γ = ${F1(p)} · (1,025 − ${F3(g)})/0,025 = ${F1(cg)} cm · Cm<sub>MAR</sub> = ${F2(cm)} m`});
+
+}</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>
