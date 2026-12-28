@@ -89,3 +89,7 @@ const MAG={ // clave: [símbolo, nombre, unidad, decimales, color, escala en la 
  SF:['Sf','Superficie de flotación','m²',0,COL.agua,{echo:100,sirius:15}],
  Sm:['Sm','Superficie sumergida de la maestra','m²',1,COL.agua,{echo:5,sirius:2.5}]};
 const colT=t=>t[0].startsWith('Entrepuente')?'#F2B84B':GRUPOS[t[1]][1]; // los entrepuentes, aparte de las bodegas
+/* Un color propio por curva. Kb, Ks, Km y Kp solo están en la lámina del Echo */
+const CURVA={'D': '#0F766E', 'V': '#65A30D', 'Tc': '#0369A1', 'SF': '#0891B2', 'Mu': '#6D28D9', 'KC': '#B45309', 'KM': '#DB2777', 'KML': '#9F1239', 'XC': '#DC2626', 'XF': '#2563EB', 'Sm': '#713F12', 'Kb': '#475569', 'Kp': '#C026D3', 'Ks': '#059669', 'Km': '#EA580C', 'Corr': '#92400E'};
+const COEF={Kb:['Coeficiente de bloque','bloque'],Kp:['Coeficiente prismático','pris'],Ks:['Coeficiente de la flotación','flot'],Km:['Coeficiente de la maestra','maestra']};
+const ALIAS={D:'toneladas peso delta',V:'volumen nabla',Tc:'toneladas por centimetro inmersion',SF:'area superficie flotacion af',Mu:'momento unitario asiento',KC:'centro de carena vertical altura kb',KM:'metacentro transversal kmt altura',KML:'metacentro longitudinal cml radio',XC:'centro de carena longitudinal xc lcb',XF:'centro de flotacion longitudinal xf lcf',Sm:'seccion maestra area cuaderna',Kb:'bloque cb delta afinamiento',Kp:'prismatico cp fi afinamiento',Ks:'superficial flotacion cwp alfa afinamiento',Km:'maestra cm beta afinamiento',Corr:'correccion asiento sumar restar'};

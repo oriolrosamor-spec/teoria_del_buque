@@ -2,6 +2,7 @@ import base64, json, os
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
+from core.marco import AJUSTE
 
 def _img_b64(rel_path):
     p = os.path.join(os.path.dirname(os.path.dirname(__file__)), rel_path)
@@ -13,6 +14,9 @@ def render_curvas_echo_a3():
     b64 = _img_b64("assets/echo_curvas_a3.png")
     df = pd.read_csv(os.path.join(base_dir, "data/echo_ch.csv"))
     rows_json = json.dumps(df.to_dict(orient="records"))
+
+    with open(os.path.join(base_dir, "core/simulador/notas.js"), encoding="utf-8") as f:
+        notas = f.read()
 
     html = """<div style="font-family:'STIX Two Text',Georgia,serif;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:12px;padding:14px;color:#1E293B;">
 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #334155;padding-bottom:6px;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
@@ -32,22 +36,38 @@ def render_curvas_echo_a3():
     <label style="font-size:11.5px;font-weight:800;color:#0369A1;">Ruler Calado (Cm):</label>
     <input id="cr-slider" type="range" min="2.20" max="7.00" step="0.02" value="5.80" style="width:210px;accent-color:#0284C7;cursor:pointer;">
     <span id="cr-val" style="font-size:12.5px;font-weight:800;color:#0284C7;min-width:54px;">5,80 m</span>
-    <span style="font-size:11px;color:#64748B;">(Pasa el ratón por las curvas para ver su escala en cm)</span>
+    <span style="font-size:11px;color:#64748B;">(Pincha una curva o búscala: se enciende con su color)</span>
   </div>
   <div id="cr-readout" style="font-size:11.2px;color:#1E293B;line-height:1.45;"></div>
 </div>
+<div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <input id="cb-q" type="search" autocomplete="off" placeholder="Buscar parámetro: KC, asiento…" aria-label="Buscar parámetro" style="width:290px;max-width:100%;font-size:16px;padding:5px 9px;border:1px solid #94A3B8;border-radius:6px;">
+    <span id="cb-k" style="display:contents;"></span>
+  </div>
+  <div id="cb-r" aria-live="polite" style="display:flex;flex-wrap:wrap;gap:2px 18px;font-size:13px;margin-top:6px;"></div>
+</div>
 
 <style>
-  .ch-c { stroke: rgba(255,255,255,0.01); stroke-width: 26px; fill: none; cursor: pointer; transition: stroke 0.14s; }
-  .ch-c:hover { stroke: rgba(2,132,199,0.34); }
+  .ch-c { stroke: transparent; stroke-width: 9px; fill: none; stroke-linecap: round; pointer-events: none; }
+  .ch-c.cerca { stroke: var(--c); stroke-opacity: 0.45; }
+  .ch-c.on { stroke: var(--c); stroke-opacity: 1; }
+  .cb { min-height: 32px; padding: 0 11px; font: 700 13px 'Plus Jakarta Sans',sans-serif; border: 1.5px solid var(--c); border-radius: 6px; background: #FFF; color: var(--c); cursor: pointer; }
+  .cb[aria-pressed=true] { background: var(--c); color: #FFF; }
   #ch-tip { position:fixed; display:none; pointer-events:none; z-index:9999; background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); color:#0F172A; padding:7px 11px; border-radius:7px; max-width:270px; box-shadow:0 4px 14px rgba(15,23,42,0.16); border:1px solid #CBD5E1; border-left:3.5px solid #0284C7; font-family:'Plus Jakarta Sans',sans-serif; font-size:11.5px; line-height:1.35; }
+  .etiqueta{position:relative;background:#fff;border:2px solid #334155;border-radius:8px;padding:12px 14px;font:14px/1.4 system-ui,sans-serif;color:#0F172A}.etiqueta[hidden]{display:none}
+.etiqueta p{margin:5px 0 0}.etiqueta b{display:block;padding-right:34px}.etiqueta .et-t{font-size:1.2rem}.etiqueta .et-f{font-weight:600;color:#475569}
+.et-x{position:absolute;pointer-events:auto;top:2px;right:2px;width:44px;min-height:44px;padding:0;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#475569}
+.et-s{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.et-s span{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 10px 3px 8px;font-weight:600}.et-s i{font:700 1.15rem/1 system-ui,sans-serif}.et-s .mas{background:#DCFCE7;color:#14532D}.et-s .menos{background:#FEE2E2;color:#7F1D1D}.et-s .no-toca{background:#F1F5F9;color:#64748B}
+  .marco-cu { position: relative; } .etiqueta { margin-top: 8px; }
+  @media (min-width: 701px) { .marco-cu .etiqueta { position: absolute; pointer-events:none; width: 300px; margin: 0; z-index: 2; box-shadow: 0 6px 20px #0F172A33; } }
 </style>
-<svg id="ch-svg" viewBox="120 110 2680 1400" width="100%" height="585" xmlns="http://w3.org" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;cursor:grab;touch-action:none;">
+<div class="marco-cu">
+<svg id="ch-svg" viewBox="120 110 2680 1400" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;aspect-ratio:2680/1400;box-sizing:border-box;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;cursor:grab;touch-action:none;">
   <g id="ch-vp">
     <image href="data:image/png;base64,__B64__" x="0" y="0" width="2924" height="1611" preserveAspectRatio="xMidYMid meet"/>
     <!-- Zonas interactivas sobre las 13 curvas reales con sus factores de escala originales -->
-    <polyline class="ch-c" data-t="Corrección Desplazamiento por 1 cm de Asiento" data-d="Escala: 1 cm = 0,05 Tm (rama superior: asiento apopante +; rama inferior: aproante −)." points="210,700 440,320"/>
-    <polyline class="ch-c" data-t="Corrección Desplazamiento por Asiento (Rama Proa)" data-d="Escala: 1 cm = 0,05 Tm de corrección por centímetro de asiento aproante." points="210,700 430,1360"/>
+    <polyline class="ch-c" data-t="Corr — Corrección del desplazamiento por asiento" data-d="Escala: 1 cm = 0,05 Tm por cada cm de asiento. Rama de arriba: a popa se suma y a proa se resta. Rama de abajo: al revés." points="461,1417 451,1369 442,1320 432,1272 421,1224 410,1175 397,1127 382,1079 365,1030 347,982 326,934 303,885 278,837 252,788 224,740 199,700 205,691 236,643 268,594 300,546 333,497 364,449 394,400 421,352 446,303 466,255"/>
     <polyline class="ch-c" data-t="KC — Altura Centro de Carena sobre Quilla" data-d="Escala: 1 cm = 0,25 m sobre la línea base." points="421,1417 440,1369 459,1320 478,1272 498,1224 518,1175 538,1127 558,1079 578,1030 599,982 619,934 639,885 659,837 679,788 699,740 719,691 739,643 759,594 778,546 798,497 819,449 839,400 860,352 881,303 902,255"/>
     <polyline class="ch-c" data-t="Sm — Área Sumergida Sección Maestra" data-d="Escala: 1 cm = 5 m² de área transversal sumergida en ⊗." points="531,1417 564,1369 597,1321 630,1273 664,1224 697,1176 731,1128 764,1079 798,1031 832,983 865,934 898,886 932,838 965,789 998,741 1031,692 1064,644 1097,595 1130,547 1163,499 1195,450 1228,402 1261,353 1294,304 1327,256"/>
     <polyline class="ch-c" data-t="SF — Área de Flotación" data-d="Escala: 1 cm = 100 m² de superficie del plano de flotación." points="862,1419 865,1370 869,1322 874,1274 878,1225 882,1177 886,1128 891,1080 895,1031 900,983 904,934 908,886 912,837 917,789 921,740 925,692 929,643 934,595 938,546 943,498 948,449 953,401 959,352 964,303 971,255"/>
@@ -66,9 +86,12 @@ def render_curvas_echo_a3():
 
     <!-- Ruler horizontal de Calado Medio ajustado a la cuadrícula del escaneo, que está algo girada -->
     <line id="cr-line" x1="160" y1="501" x2="2765" y2="501" stroke="#0284C7" stroke-width="4" stroke-dasharray="18,8"/>
+    <g id="cb-p"></g>
     <circle id="cr-knob" cx="160" cy="501" r="14" fill="#0284C7" stroke="#FFFFFF" stroke-width="3.5" style="cursor:ns-resize;"/>
   </g>
 </svg>
+<div id="cb-et" class="etiqueta" role="status" hidden></div>
+</div>
 <div id="ch-tip"></div>
 <script>
   const CH_DATA = __DATA__;
@@ -95,30 +118,99 @@ def render_curvas_echo_a3():
     vCR.textContent = c.toFixed(2).replace(".", ",") + " m";
     const r = interpRow(c), f = (v, d=2) => v.toFixed(d).replace(".", ",");
     rOut.innerHTML = `<b>Δ</b>: ${f(r.Despl,1)} Tm &nbsp;|&nbsp; <b>∇</b>: ${f(r.Vol,1)} m³ &nbsp;|&nbsp; <b>Tc</b>: ${f(r.Tc,2)} Tm/cm &nbsp;|&nbsp; <b>Mu</b>: ${f(r.Mu,1)} Tm·m/cm &nbsp;|&nbsp; <b>KC</b>: ${f(r.KC,2)} m &nbsp;|&nbsp; <b>KMT</b>: ${f(r.KMT,2)} m &nbsp;|&nbsp; <b>KML</b>: ${f(r.KML,1)} m &nbsp;|&nbsp; <b>⊗C</b>: ${f(r.XC,2)} m &nbsp;|&nbsp; <b>⊗F</b>: ${f(r.XF,2)} m`;
+    pintaCurvas();
   }
+  __NOTAS__
+  // Buscador de curvas: cada una con su color fijo, el mismo que en el simulador
+  const COLOR = {"D": "#0F766E", "V": "#65A30D", "Tc": "#0369A1", "SF": "#0891B2", "Mu": "#6D28D9", "KC": "#B45309", "KM": "#DB2777", "CML": "#9F1239", "⊗C": "#DC2626", "⊗F": "#2563EB", "Sm": "#713F12", "Kb": "#475569", "Kp": "#C026D3", "Ks": "#059669", "Km": "#EA580C", "Corr": "#92400E"};
+  const BUSCA = {D:"toneladas peso", V:"nabla", Tc:"inmersion", SF:"superficie", Mu:"", KC:"kb vertical", KM:"kmt", CML:"kml", "⊗C":"xc lcb longitudinal", "⊗F":"xf lcf longitudinal", Sm:"cuaderna", Kb:"cb afinamiento", Kp:"cp afinamiento", Ks:"cwp superficial afinamiento", Km:"cm afinamiento", Corr:"asiento"};
+  const curvas = [...document.querySelectorAll(".ch-c")].map(el => {
+    const t = el.dataset.t, k = t.split(" ")[0];
+    el.style.setProperty("--c", COLOR[k]);
+    return { el, k, nombre: t.split(" — ")[1], p: el.getAttribute("points").split(" ").map(q => q.split(",").map(Number)) };
+  });
+  const encendidas = new Set(["D"]), claves = Object.keys(COLOR), nom = k => curvas.find(c => c.k === k).nombre;
+  const llano = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), qB = document.getElementById("cb-q");
+  function valorCurva(k) {
+    const c = parseFloat(sCR.value), r = interpRow(c), f = (v, d) => v.toFixed(d).replace(".", ","), s = v => (v < 0 ? "−" : "+") + f(Math.abs(v), 2) + " m";
+    const km = r.Sm / (17.3 * c);
+    return { D: () => f(r.Despl, 1) + " Tm", V: () => f(r.Vol, 1) + " m³", Tc: () => f(r.Tc, 2) + " Tm/cm", SF: () => f(r.SF, 1) + " m²", Mu: () => f(r.Mu, 1) + " Tm·m/cm", KC: () => f(r.KC, 2) + " m", KM: () => f(r.KMT, 2) + " m", CML: () => f(r.KML - r.KC, 1) + " m", "⊗C": () => s(r.XC), "⊗F": () => s(r.XF), Sm: () => f(r.Sm, 1) + " m²", Kb: () => f(r.Cb, 3), Kp: () => f(r.Cb / km, 3), Ks: () => f(r.SF / (110 * 17.3), 3), Km: () => f(km, 3), Corr: () => f(Math.abs(r.Tc * r.XF / 110), 3) + " Tm por cm" }[k]();
+  }
+  function halladas() {
+    const q = llano(qB.value).trim();
+    if (!q) return claves;
+    const p = k => llano(k) === q ? 0 : llano(k).startsWith(q) ? 1 : llano(nom(k) + " " + BUSCA[k]).includes(q) ? 2 : 9;
+    return claves.filter(k => p(k) < 9).sort((a, b) => p(a) - p(b));
+  }
+  // La etiqueta explica la última curva encendida, junto a su punto o debajo de la lámina en el móvil
+  let ultima = "D";
+  function etiqueta() {
+    const e = document.getElementById("cb-et"), n = [...encendidas].indexOf(ultima);
+    e.hidden = n < 0;
+    if (n < 0) return;
+    const r = interpRow(parseFloat(sCR.value)), k = { "⊗C": "XC", "⊗F": "XF" }[ultima] || ultima;
+    e.innerHTML = etiquetaCurva(k, ultima, valorCurva(ultima), COLOR[ultima], r.XC, r.XF);
+    e.style.borderColor = COLOR[ultima];
+    e.style.left = e.style.top = "";
+    const p = document.querySelector(`#cb-p [data-k="${ultima}"]`), m = e.parentElement.getBoundingClientRect();
+    if (innerWidth <= 700 || !p) return;
+    const q = p.getBoundingClientRect(), x = q.x + q.width / 2 - m.x, y = q.y + q.height / 2 - m.y, w = e.offsetWidth;
+    e.style.left = Math.max(8, Math.min(m.width - w - 8, x > m.width / 2 ? x - w - 40 : x + 40)) + "px";
+    e.style.top = Math.max(8, Math.min(m.height - e.offsetHeight - 8, y + 26)) + "px";
+  }
+  function pintaCurvas() {
+    curvas.forEach(c => c.el.classList.toggle("on", encendidas.has(c.k)));
+    const L = halladas();
+    document.getElementById("cb-k").innerHTML = (L.length ? L.map(k => `<button class="cb" data-k="${k}" aria-pressed="${encendidas.has(k)}" title="${nom(k)}" style="--c:${COLOR[k]}">${k}</button>`).join("") : "<span>Ninguna curva se llama así.</span>") + (encendidas.size > 1 ? '<button class="cb" data-k="" style="--c:#334155">Apagar todas</button>' : "");
+    document.getElementById("cb-r").innerHTML = [...encendidas].map(k => `<span style="color:${COLOR[k]}"><b>${k} ${valorCurva(k)}</b> · ${nom(k)}</span>`).join("");
+    const y0 = parseFloat(rLine.getAttribute("y1")), y1 = parseFloat(rLine.getAttribute("y2"));
+    document.getElementById("cb-p").innerHTML = curvas.filter(c => encendidas.has(c.k)).map(c => {
+      for (let i = 1; i < c.p.length; i++) {
+        const h = q => q[1] - (y0 + (y1 - y0) * (q[0] - 160) / 2605), a = h(c.p[i - 1]), b = h(c.p[i]);
+        if (a * b <= 0 && a !== b) { const t = a / (a - b), m = j => c.p[i - 1][j] + t * (c.p[i][j] - c.p[i - 1][j]); return `<circle data-k="${c.k}" cx="${m(0).toFixed(1)}" cy="${m(1).toFixed(1)}" r="13" fill="${COLOR[c.k]}" stroke="#FFF" stroke-width="4"/>`; }
+      }
+      return "";
+    }).join("");
+    etiqueta();
+    if (window.ajustaMarco) window.ajustaMarco();
+  }
+  document.getElementById("cb-et").addEventListener("click", e => { if (e.target.closest(".et-x")) { ultima = null; pintaCurvas(); } });
+  addEventListener("resize", () => etiqueta());
+  function enciende(k) {
+    if (encendidas.has(k)) { encendidas.delete(k); if (ultima === k) ultima = null; } else { encendidas.add(k); ultima = k; }
+    pintaCurvas();
+  }
+  document.getElementById("cb-k").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; if (b.dataset.k) enciende(b.dataset.k); else { encendidas.clear(); ultima = null; pintaCurvas(); } });
+  qB.addEventListener("input", pintaCurvas);
+  qB.addEventListener("keydown", e => { const k = halladas()[0]; if (e.key === "Enter" && qB.value.trim() && k && !encendidas.has(k)) enciende(k); });
+
   setRuler(5.80);
   sCR.addEventListener("input", () => setRuler(parseFloat(sCR.value)));
 
   // Tooltip de cristal junto al puntero
   const tip = document.getElementById("ch-tip");
-  document.querySelectorAll(".ch-c").forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      tip.innerHTML = `<div style="font-weight:800;color:#0369A1;margin-bottom:2px;">${el.getAttribute("data-t")}</div><div style="color:#334155;">${el.getAttribute("data-d")}</div>`;
-      tip.style.display = "block";
-    });
-    el.addEventListener("mousemove", e => {
-      tip.style.left = Math.min(window.innerWidth - 285, Math.max(10, e.clientX + 16)) + "px";
-      tip.style.top = Math.max(10, e.clientY - 64) + "px";
-    });
-    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-  });
-
+  // La curva más cercana al puntero, a menos de 14 px de pantalla
+  function cerca(e) {
+    const m = document.getElementById("ch-vp").getScreenCTM();
+    let min = 14, g = null;
+    for (const c of curvas) {
+      const p = c.p.map(q => [q[0] * m.a + m.e, q[1] * m.d + m.f]);
+      for (let i = 1; i < p.length; i++) {
+        const dx = p[i][0] - p[i - 1][0], dy = p[i][1] - p[i - 1][1];
+        const t = Math.max(0, Math.min(1, ((e.clientX - p[i - 1][0]) * dx + (e.clientY - p[i - 1][1]) * dy) / (dx * dx + dy * dy || 1)));
+        const d = Math.hypot(e.clientX - p[i - 1][0] - t * dx, e.clientY - p[i - 1][1] - t * dy);
+        if (d < min) { min = d; g = c; }
+      }
+    }
+    return g;
+  }
   // Zoom con rueda del ratón + arrastre panorámico + arrastre del ruler
   const svg = document.getElementById("ch-svg"), vp = document.getElementById("ch-vp"), zLbl = document.getElementById("cz-lbl");
   let sc = 1, tx = 0, ty = 0, dragPan = false, dragRuler = false, sx = 0, sy = 0;
   function updVP() {
     vp.setAttribute("transform", `translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${sc.toFixed(3)})`);
     zLbl.textContent = Math.round(sc * 100) + "%";
+    etiqueta();
   }
   function zoomAt(factor, cx, cy) {
     const nSc = Math.max(1, Math.min(5, sc * factor));
@@ -134,6 +226,24 @@ def render_curvas_echo_a3():
     zoomAt(e.deltaY < 0 ? 1.22 : 1 / 1.22, pSvg.x, pSvg.y);
   }, { passive: false });
   rKnob.addEventListener("mousedown", e => { e.stopPropagation(); dragRuler = true; });
+  let pulsado = [0, 0];
+  svg.addEventListener("pointerdown", e => { pulsado = [e.clientX, e.clientY]; });
+  svg.addEventListener("click", e => {
+    if (e.target === rKnob || Math.hypot(e.clientX - pulsado[0], e.clientY - pulsado[1]) > 5) return;
+    const c = cerca(e);
+    if (c) enciende(c.k);
+  });
+  svg.addEventListener("pointermove", e => {
+    const c = e.pointerType === "touch" || dragPan || dragRuler ? null : cerca(e);
+    curvas.forEach(q => q.el.classList.toggle("cerca", !!c && q.k === c.k));
+    if (!dragPan) svg.style.cursor = c ? "pointer" : "grab";
+    tip.style.display = c ? "block" : "none";
+    if (!c) return;
+    tip.innerHTML = `<div style="font-weight:800;color:${COLOR[c.k]};margin-bottom:2px;">${c.el.dataset.t}</div><div style="color:#334155;">${c.el.dataset.d}</div>`;
+    tip.style.left = Math.min(window.innerWidth - 285, Math.max(10, e.clientX + 16)) + "px";
+    tip.style.top = Math.max(10, e.clientY - 64) + "px";
+  });
+  svg.addEventListener("pointerleave", () => { tip.style.display = "none"; curvas.forEach(q => q.el.classList.remove("cerca")); });
   svg.addEventListener("mousedown", e => { dragPan = true; sx = e.clientX; sy = e.clientY; svg.style.cursor = "grabbing"; });
   window.addEventListener("mouseup", () => { dragPan = false; dragRuler = false; svg.style.cursor = "grab"; });
   window.addEventListener("mousemove", e => {
@@ -152,7 +262,7 @@ def render_curvas_echo_a3():
   document.getElementById("cz-rst").onclick = () => { sc = 1; tx = 0; ty = 0; updVP(); };
 </script>
 </div>"""
-    components.html(html.replace("__B64__", b64).replace("__DATA__", rows_json), height=715)
+    components.html(html.replace("__B64__", b64).replace("__DATA__", rows_json).replace("__NOTAS__", notas) + AJUSTE, height=780)
     render_buscador_curvas(df)
 
 import numpy as np

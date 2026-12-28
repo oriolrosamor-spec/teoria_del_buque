@@ -28,11 +28,14 @@
 
 <section class="p" id="p-tablas"><h2>Tablas hidrostáticas</h2><label class="rango">Calado medio <output id="o-tc"></output><input type="range" id="tc" step="0.01"></label>
 <div class="chips"><button id="tc-ir">Volver al calado de la condición</button></div>
-<div id="r-tab" class="fichas"></div>
+<h3>Buscador de curvas</h3><p class="nota">Busca un parámetro o pincha su curva en la lámina: se enciende con su color y se lee al calado elegido. La etiqueta explica qué es y cuándo se suma o se resta. Pínchala otra vez para apagarla.</p>
+<div class="ent busca"><label>Parámetro<input id="cq" type="search" autocomplete="off" placeholder="KC, asiento, metacentro…"></label></div>
+<div class="chips" id="cu-k"></div><div id="r-cu" class="fichas" aria-live="polite"></div>
+<div class="zoom" data-z="cu"></div><div class="marco-cu"><div class="scroll lamina" id="l-cu"></div><div id="cu-et" class="etiqueta" role="status" hidden></div></div>
+<h3>Todos los valores a ese calado</h3><div id="r-tab" class="fichas"></div>
 <div class="dos"><div><h3>Ábaco</h3><p class="nota">Cada curva llena el ancho con su propia escala. Toca un nombre para quitarla o ponerla.</p><div class="chips" id="ab-k"></div><figure><svg id="v-ab" role="img" aria-label="Curvas hidrostáticas"></svg></figure></div>
 <div><h3>Buscador: del valor al calado</h3><div class="ent" id="busca"></div><div id="r-busca"></div>
-<h3>Tabla</h3><div class="chips" id="paso"></div><div class="scroll alto" id="r-larga"></div><button class="copia" data-c="larga">Copiar la tabla entera</button></div></div>
-<h3>La lámina del libro</h3><p class="nota">La línea es el calado elegido y los puntos, donde se ha leído cada curva.</p><div class="zoom" data-z="cu"></div><div class="scroll lamina" id="l-cu"></div></section>
+<h3>Tabla</h3><div class="chips" id="paso"></div><div class="scroll alto" id="r-larga"></div><button class="copia" data-c="larga">Copiar la tabla entera</button></div></div></section>
 
 <section class="p" id="p-planos"><h2>Capacidades y centros de gravedad</h2><div class="chips" id="cap-k"></div><div class="scroll" id="r-cap"></div>
 <div id="formas"><h2>Plano de formas del Echo</h2><div class="dos"><label class="rango">Cuaderna <output id="o-cu"></output><input type="range" id="cu" min="0" max="20" step="1"></label><label class="rango">Línea de agua <output id="o-la"></output><input type="range" id="la" min="0" max="9" step="1"></label></div><div class="zoom" data-z="fo"></div><div class="scroll lamina" id="l-fo"></div></div>
@@ -52,5 +55,5 @@
 <h2>De dónde salen los datos y qué falta escanear</h2><div id="r-fue" class="inv"></div></section>
 </main>
 <footer>Según Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC. Láminas del apéndice del libro, con licencia CC BY-NC-ND 3.0 España. Herramienta para estudiar: no sirve para decidir a bordo.</footer>
-<script src="datos.js"></script><script src="buques.js"></script><script src="calc.js"></script><script src="formulas.js"></script><script src="inventario.js"></script><script src="app.js"></script>
+<script src="datos.js"></script><script src="buques.js"></script><script src="notas.js"></script><script src="calc.js"></script><script src="formulas.js"></script><script src="inventario.js"></script><script src="app.js"></script>
 </body></html>

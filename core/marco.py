@@ -8,6 +8,7 @@ AJUSTE = """<script>
     f.style.height = document.body.firstElementChild.offsetHeight + 18 + "px";
     if (c) { c.style.height = "auto"; c.style.flex = "0 0 auto"; }
   };
+  window.ajustaMarco = ajusta;
   addEventListener("load", ajusta); addEventListener("resize", ajusta);
 })();
 </script>"""
