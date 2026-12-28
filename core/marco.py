@@ -1,4 +1,5 @@
 """El marco de cada dibujo toma la altura de su contenido, sin cortes ni huecos en blanco."""
+from pathlib import Path
 
 AJUSTE = """<script>
 (() => {
@@ -12,3 +13,7 @@ AJUSTE = """<script>
   addEventListener("load", ajusta); addEventListener("resize", ajusta);
 })();
 </script>"""
+
+# El símbolo de la cuaderna maestra (⊗) se dibuja como en el libro, con una fuente propia de un solo carácter
+MAESTRA = "<style>" + (Path(__file__).parent / "maestra.css").read_text(encoding="utf-8") + "</style>"
+AJUSTE += MAESTRA

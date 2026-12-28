@@ -1,5 +1,6 @@
 import base64, os
 import streamlit as st
+from core.marco import MAESTRA
 import streamlit.components.v1 as components
 
 def _img_b64(rel_path):
@@ -56,13 +57,13 @@ def render_plano_formas_completo(buque="Buque Echo"):
     <rect class="pf-z" data-t="Cuadro de Características Principales — Buque Tipo «E»" data-d="Epp: 110,00 m • Manga trazado: 17,30 m • Puntal cub. sup.: 8,90 m • Desplazamiento verano: 8.200 Tm • PM: 5.150 Tm • Cv: 5,80 m." x="1840" y="1200" width="560" height="285" rx="8"/>
     """
 
-    html = """<div style="font-family:'STIX Two Text',Georgia,serif;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:12px;padding:14px;color:#1E293B;">
+    html = """<div style="font-family:Maestra,'STIX Two Text',Georgia,serif;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:12px;padding:14px;color:#1E293B;">
 <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #334155;padding-bottom:6px;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
   <div>
     <span style="font-size:1.15rem;font-weight:700;color:#0F172A;">PLANO DE FORMAS — BUQUE TIPO «E»</span>
     <span style="font-size:0.84rem;font-style:italic;color:#475569;margin-left:10px;">Rueda del ratón para Zoom • Arrastra para mover</span>
   </div>
-  <div style="display:flex;align-items:center;gap:6px;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex;align-items:center;gap:6px;font-family:Maestra,'Plus Jakarta Sans',sans-serif;">
     <button id="z-out" style="background:#FFF;border:1px solid #CBD5E1;border-radius:6px;padding:3px 10px;font-weight:800;cursor:pointer;">−</button>
     <span id="z-lbl" style="font-size:11.5px;font-weight:700;color:#0369A1;min-width:44px;text-align:center;">100%</span>
     <button id="z-in" style="background:#FFF;border:1px solid #CBD5E1;border-radius:6px;padding:3px 10px;font-weight:800;cursor:pointer;">+</button>
@@ -76,7 +77,7 @@ def render_plano_formas_completo(buque="Buque Echo"):
   .pf-w:hover { stroke: rgba(2,132,199,0.42); }
   .pf-z { fill: rgba(255,255,255,0.01); stroke: rgba(255,255,255,0.01); cursor: pointer; transition: all 0.15s; }
   .pf-z:hover { fill: rgba(13,148,136,0.18); stroke: #0F766E; stroke-width: 3.5px; }
-  #pf-tip { position:fixed; display:none; pointer-events:none; z-index:9999; background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); color:#0F172A; padding:7px 11px; border-radius:7px; max-width:270px; box-shadow:0 4px 14px rgba(15,23,42,0.16); border:1px solid #CBD5E1; border-left:3.5px solid #0284C7; font-family:'Plus Jakarta Sans',sans-serif; font-size:11.5px; line-height:1.35; }
+  #pf-tip { position:fixed; display:none; pointer-events:none; z-index:9999; background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); color:#0F172A; padding:7px 11px; border-radius:7px; max-width:270px; box-shadow:0 4px 14px rgba(15,23,42,0.16); border:1px solid #CBD5E1; border-left:3.5px solid #0284C7; font-family:Maestra,'Plus Jakarta Sans',sans-serif; font-size:11.5px; line-height:1.35; }
 </style>
 <svg id="pf-svg" viewBox="140 225 2320 1160" width="100%" height="560" xmlns="http://w3.org" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;cursor:grab;touch-action:none;">
   <g id="pf-vp">
@@ -138,4 +139,4 @@ def render_plano_formas_completo(buque="Buque Echo"):
 </script>
 </div>"""
     html = html.replace("__B64__", b64).replace("__ZONAS__", zonas_svg).replace("__WL__", "\n  ".join(wl_lines)).replace("__ST__", "\n  ".join(st_lines))
-    components.html(html, height=655)
+    components.html(html + MAESTRA, height=655)

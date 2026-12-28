@@ -10,7 +10,7 @@ def _img_b64(rel_path):
 def render_plano_echo():
     b64 = _img_b64("assets/echo_perfil_orig.png")
     b64_p = _img_b64("assets/echo_plantas_orig.png")
-    html = """<div style="font-family:'Plus Jakarta Sans',sans-serif;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px;">
+    html = """<div style="font-family:Maestra,'Plus Jakarta Sans',sans-serif;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px;">
 
 <style>
   .hz { fill: rgba(255,255,255,0.01); stroke: rgba(255,255,255,0.01); cursor: pointer; transition: all 0.14s ease; }
@@ -150,10 +150,10 @@ DATOS_ECHO = [
 def render_tabla_echo():
     st.markdown("""<style>
 @import url('https://googleapis.com');
-.upc-card { font-family:'STIX Two Text',Georgia,serif !important; margin-top:16px; margin-bottom:12px; padding:16px 20px; background:#FAFAFA; border:1px solid #CBD5E1; border-radius:10px; color:#1E293B; }
-.upc-card * { font-family:'STIX Two Text',Georgia,serif !important; }
+.upc-card { font-family:Maestra,'STIX Two Text',Georgia,serif !important; margin-top:16px; margin-bottom:12px; padding:16px 20px; background:#FAFAFA; border:1px solid #CBD5E1; border-radius:10px; color:#1E293B; }
+.upc-card * { font-family:Maestra,'STIX Two Text',Georgia,serif !important; }
 .upc-tbl-wrap { width:100%; overflow-x:visible; margin-top:8px; border:1px solid #CBD5E1; border-radius:8px; background:#FFFFFF; }
-.upc-tbl { width:100%; border-collapse:collapse; font-family:'STIX Two Text',Georgia,serif !important; font-size:0.88rem; line-height:1.4; }
+.upc-tbl { width:100%; border-collapse:collapse; font-family:Maestra,'STIX Two Text',Georgia,serif !important; font-size:0.88rem; line-height:1.4; }
 .upc-tbl th { background:#F1F5F9; color:#0F172A; font-weight:700; padding:8px 6px; text-align:center; border:1px solid #CBD5E1; font-size:0.82rem; }
 .upc-tbl td { padding:5px 7px; border:1px solid #E2E8F0; text-align:right; color:#1E293B; white-space:nowrap; }
 .upc-tbl td.txt-l { text-align:left; font-weight:600; }

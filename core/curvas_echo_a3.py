@@ -89,7 +89,7 @@ CURVAS_CATALOGO = {
 }
 
 def render_buscador_curvas(df):
-    st.markdown("""<div style="margin-top:14px;padding:14px 18px;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:10px;font-family:'STIX Two Text',Georgia,serif;">
+    st.markdown("""<div style="margin-top:14px;padding:14px 18px;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:10px;font-family:Maestra,'STIX Two Text',Georgia,serif;">
       <div style="font-size:1.12rem;font-weight:700;color:#0F172A;border-bottom:1.5px solid #334155;padding-bottom:5px;margin-bottom:8px;">Buscador y Calculadora de Curvas Hidrostáticas — Buque Tipo «E»</div>
       <div style="font-size:0.92rem;color:#475569;">Busca cualquier curva por símbolo o nombre, introduce los datos de entrada y obtén el valor exacto, la lectura en cm de la regleta A3 y sus reglas de signos.</div>
     </div>""", unsafe_allow_html=True)

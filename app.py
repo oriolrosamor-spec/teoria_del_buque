@@ -1,3 +1,4 @@
+from core.marco import MAESTRA
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
 from core.simulador_web import renderizar_lamina_curvas, renderizar_simulador
@@ -22,7 +23,7 @@ st.markdown("""
 @import url('https://googleapis.com');
 
 html, body, [class*="css"], .stApp, button, input, select, textarea, label, p, h1, h2, h3, h4, span, div {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: Maestra,'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 [data-testid="stMetricValue"], code, pre {
     font-family: 'JetBrains Mono', monospace !important;
@@ -30,6 +31,7 @@ html, body, [class*="css"], .stApp, button, input, select, textarea, label, p, h
 [data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
 </style>
 """, unsafe_allow_html=True)
+st.markdown(MAESTRA, unsafe_allow_html=True)
 
 st.set_page_config(page_title="Teoría del Buque - Joan Olivella Puig", layout="wide")
 

@@ -16,7 +16,7 @@ Kb:['Coeficiente de bloque','Parte de la caja eslora × manga × calado que llen
 Kp:['Coeficiente prismático','Parte que llena la carena de un prisma con la sección de la maestra y toda la eslora.','Kp = V / (Sm · E)'],
 Ks:['Coeficiente de la flotación','Parte del rectángulo eslora × manga que llena la flotación.','Ks = SF / (E · M)'],
 Km:['Coeficiente de la maestra','Parte del rectángulo manga × calado que llena la maestra.','Km = Sm / (M · C)'],
-Corr:['Corrección del desplazamiento por asiento','Toneladas que se corrigen por cada centímetro de asiento, porque el buque gira sobre F y no sobre la maestra.','Corrección = asiento en cm · Tc · ⊗F / E']};
+Corr:['Corrección del desplazamiento por asiento','La curva se lee en centímetros de lámina, desde el borde izquierdo. Cada centímetro vale 0,05 t por cada centímetro de asiento.','Corrección = asiento en cm · Tc · ⊗F / E']};
 /* [signo, cuándo, si es el caso a ese calado]. xc y xf en metros, + a popa */
 function signosCurva(k,xc,xf){
   if(k=='Tc')return[['+','al cargar'],['−','al descargar']];
@@ -28,7 +28,7 @@ function signosCurva(k,xc,xf){
   return[]}
 function avisoCurva(k,xc,xf){
   if(k=='XF')return'Si F y el asiento van hacia el mismo lado, la corrección del calado se suma. Si van a lados contrarios, se resta.';
-  if(k=='Corr')return Math.abs(xf)<.02?'A este calado F cae en la maestra: no hay nada que corregir.':'A este calado F está a '+(xf>0?'popa':'proa')+' de la maestra. Al otro lado del pico de la curva, los signos se invierten.';
+  if(k=='Corr')return Math.abs(xf)<.02?'A este calado F cae en la maestra: no hay nada que corregir.':'El signo sale de F, que a este calado está a '+(xf>0?'popa':'proa')+' de la maestra. En la otra rama de la curva los signos se invierten.';
   return''}
 function etiquetaCurva(k,simbolo,valor,color,xc,xf){const[n,q,f]=NOTAS[k],s=signosCurva(k,xc,xf),a=avisoCurva(k,xc,xf);
   return`<button type="button" class="et-x" aria-label="Cerrar la explicación">×</button><b class="et-t" style="color:${color}">${simbolo} ${valor}</b><b>${n}</b><p>${q}</p>${s.length?`<div class="et-s">${s.map(([g,t,on])=>`<span class="${g=='+'?'mas':'menos'}${on===false?' no-toca':''}"><i>${g}</i>${t}</span>`).join('')}</div>`:''}${a?`<p>${a}</p>`:''}<p class="et-f">${f}</p>`}

@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Efectos de la carga, descarga y el traslado de pesos en la escora, estabilidad y los calados del buque, capítulo 13</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
-<style>
+<style>@font-face{font-family:Maestra;font-weight:100 500;font-style:normal;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR7ATYCJAMICwYABCAFYAcuGx4EII7DdHssA9VkXhwdjatZ3D2sDgPVjVHKUHqC2V0twrZI85cXs3yey+mNf3P6kZ/KbIxNa3OB9ALJE48CDS2yA0x1w000GERDGV9gCb8ASI6jZmCgqBgjjWYA8l04IrL/2kA8gWMUZYHHeGIjCASSRdq4pig0Sev/xOI6FpDTuESzgJqYJJzIi7W2tU0TJakKRSiT6hCHBKkBFSiRahBT2cVZZVaRFWXFWCVWhZGQk1VcDQ0JVtxWV1euKuwgi6roUTIAjw/1BC05RbqqqqKsmK2mppRSz810fXNmtl4YgibOiXm9XRNjy8tjE129eYnOJoKMl62ZHF9dDo5u6VSbqWQRkT62enbHLaWha+Xp7hoc7OruaaWrIcV9d7Y6lh5hocS0v7K+eGt5ZXasv4Os3PvTwWZltLcqG5uqd3Tl5sHTu5ysg39sdmV5q9b51dHu/mBJqLmm6N/pXH2AAReXQUD93OmfqKZ5aMng/u7R1Xk8HtZasQgsoeIrgZri2yAe/S9WQt4AAF7/kJX87H/f+BKfAgCBByb3IPc68Iq6gBzQjk8vosBIEWjTHRxTmlMYCEtU5QEHiSBXxQYIN24n8VzSISTi27HJw2PvwEGICGnSmRHC1YuSIf6FVBhvMUDJkhAS8Y9ZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:100 500;font-style:italic;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR7ATYCJAMICwYABCAFYAcuGx4EII7DdHssA9VkXhwdjatZ3D2sDgPVjVHKUHqC2V0twrZI85cXs3yey+mNf3P6kZ/KbIxNa3OB9ALJE48CDS2yA0x1w000GERDGV9gCb8ASI6jZmCgqBgjjWYA8l04IrL/2kA8gWMUZYHHeGIjCASSRdq4pig0Sev/xOI6FpDTuESzgJqYJJzIi7W2tU0TJakKRSiT6hCHBKkBFSiRahBT2cVZZVaRFWXFWCVWhZGQk1VcDQ0JVtxWV1euKuwgi6roUTIAjw/1BC05RbqqqqKsmK2mppRSz810fXNmtl4YgibOiXm9XRNjy8tjE129eYnOJoKMl62ZHF9dDo5u6VSbqWQRkT62enbHLaWha+Xp7hoc7OruaaWrIcV9d7Y6lh5hocS0v7K+eGt5ZXasv4Os3PvTwWZltLcqG5uqd3Tl5sHTu5ysg39sdmV5q9b51dHu/mBJqLmm6N/pXH2AAReXQUD93OmfqKZ5aMng/u7R1Xk8HtZasQgsoeIrgZri2yAe/S9WQt4AAF7/kJX87H/f+BKfAgCBByb3IPc68Iq6gBzQjk8vosBIEWjTHRxTmlMYCEtU5QEHiSBXxQYIN24n8VzSISTi27HJw2PvwEGICGnSmRHC1YuSIf6FVBhvMUDJkhAS8Y9ZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:600 900;font-style:normal;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR9ATYCJAMICwYABCAFYAcuGyAEIJ4Htq1ivWFQQJiGrS45+C+C7+v2dv822VEY3DRJIGlhJJmnGEnTD/uzNzJ91AE6gtVJFVRbKFs6OJ6znAAD/9XdbsDl9Mf9WoBP/CpjNsagtblA4u0B5lGghRRZgGme5CSNxdCo8w9W8Q0or+thIFA5kUcfWAaxUv+3QdyAFyh24A1fTCcoJFNpnISgScovhiqBYLTTyYJWYgvcgdy6wiMjmxCSMoggIRXAgJNKSCEm5UBVJsZKWBGLsCgrZqUMrtRLVSXOYopCkkvbQYQccpQQ4FkrQlRSRFRlCIsqcvGPehvkzOoZ9rxR18D8urHhpf3dra3d/aXhsbr8QBH1zTPck+Vksbp9EEkRm4qbZqcPDjgczGENDUqMj08MCrU6MJftfuz0bFOxSUyJ/2WjsKG7tTwzy0creLrZmx8oC5fS6dLwsoH5vZsngdYnK7O8tbuBHHF9euF1b3Y0JVuRr6u1/hpfLte3pn/t6guxJjd1bLq9F6fXlTiaHLFmCphW8dZnrKTl8Vyv9CI9Avzpk2HydfaJ9z4GCg8MbkJ8d+C11ZCBil4sRXC0RZCmA7AT9ikMMXpVHjuJqJ0wQDSakR7MMQUlH48Nnh57BjEKlGjSLBgFEs0yLarvaESE+waZVlNQ8pNZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:600 900;font-style:italic;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR9ATYCJAMICwYABCAFYAcuGyAEIJ4Htq1ivWFQQJiGrS45+C+C7+v2dv822VEY3DRJIGlhJJmnGEnTD/uzNzJ91AE6gtVJFVRbKFs6OJ6znAAD/9XdbsDl9Mf9WoBP/CpjNsagtblA4u0B5lGghRRZgGme5CSNxdCo8w9W8Q0or+thIFA5kUcfWAaxUv+3QdyAFyh24A1fTCcoJFNpnISgScovhiqBYLTTyYJWYgvcgdy6wiMjmxCSMoggIRXAgJNKSCEm5UBVJsZKWBGLsCgrZqUMrtRLVSXOYopCkkvbQYQccpQQ4FkrQlRSRFRlCIsqcvGPehvkzOoZ9rxR18D8urHhpf3dra3d/aXhsbr8QBH1zTPck+Vksbp9EEkRm4qbZqcPDjgczGENDUqMj08MCrU6MJftfuz0bFOxSUyJ/2WjsKG7tTwzy0creLrZmx8oC5fS6dLwsoH5vZsngdYnK7O8tbuBHHF9euF1b3Y0JVuRr6u1/hpfLte3pn/t6guxJjd1bLq9F6fXlTiaHLFmCphW8dZnrKTl8Vyv9CI9Avzpk2HydfaJ9z4GCg8MbkJ8d+C11ZCBil4sRXC0RZCmA7AT9ikMMXpVHjuJqJ0wQDSakR7MMQUlH48Nnh57BjEKlGjSLBgFEs0yLarvaESE+waZVlNQ8pNZAAAA) format('woff2')}
+
 :root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 Maestra,'STIX Two Text',Georgia,serif;overflow-x:clip}
 main{max-width:1000px;margin:auto;padding:28px 20px 72px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
 h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
@@ -17,17 +21,17 @@ table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;fon
 .viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
 button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
 .fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
-figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 Maestra,system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
 canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
-svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+svg{display:block;font:600 13px Maestra,system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
 .scroll{overflow-x:auto}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
 input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
-button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px Maestra,system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
 :focus-visible{outline:3px solid #0284C7;outline-offset:2px}
 output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
 .ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
-figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+figcaption{text-align:center;font:italic 1rem Maestra,'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
 th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
 #f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -36,7 +40,7 @@ math{font-family:'STIX Two Math','Cambria Math',math;font-size:1.06em}.eq{overfl
 .eq+.eq{margin-top:8px}h3.sub{max-width:720px;margin:26px auto 4px;font-size:1.08rem;font-weight:700;color:#0F172A}h3.cur{font-weight:400;font-style:italic}
 .def{max-width:720px;margin:6px auto;display:grid;grid-template-columns:minmax(64px,max-content) 1fr;gap:2px 18px}.def dt{font-style:italic}.def dd{margin:0}
 ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{margin:4px 0}
-.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem 'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
+.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem Maestra,'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
 .pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
 <header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 243–263</span></header>
 <h1>13 &nbsp;Efectos de la carga, descarga y el traslado de pesos en la escora, estabilidad y los calados del buque</h1>
@@ -387,7 +391,7 @@ function escena(id,yaw0,pit0,dib){
           else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
           const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
         r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
-      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px Maestra,system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
       cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
       punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
     dib(A)}

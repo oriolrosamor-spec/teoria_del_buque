@@ -91,6 +91,7 @@ def renderizar_abaco_hidrostatico(buque, df_ch, c_verano):
             showspikes=True, spikemode="across", spikesnap="cursor",
             spikecolor="#0086C3", spikethickness=1.5
         ),
+        font=dict(family="Maestra, Open Sans, verdana, arial, sans-serif"),
         legend=dict(orientation="v", yanchor="top", y=0.99, xanchor="left", x=1.01, font=dict(size=11))
     )
 

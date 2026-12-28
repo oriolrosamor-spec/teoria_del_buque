@@ -25,7 +25,7 @@ def renderizar_buque_svg(buque, cpp, cpr, epp, xf, xc, kc):
     ruta = os.path.join(os.path.dirname(__file__), "..", "assets", f"{nombre}_perfil.png")
     b64 = base64.b64encode(open(ruta, "rb").read()).decode()
 
-    html = f"""<div style="font-family:sans-serif;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:8px;padding:10px;">
+    html = f"""<div style="font-family:Maestra,sans-serif;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:8px;padding:10px;">
     <svg viewBox="0 {y_sup - 8} 1400 {fondo + 52 - y_sup:.0f}" style="display:block;width:100%;max-height:330px;" xmlns="http://www.w3.org/2000/svg">
       <defs><clipPath id="sin-cotas"><rect x="0" y="{y_sup}" width="1400" height="{y_q + 4 - y_sup:.0f}"/></clipPath></defs>
       <rect y="{y_sup - 8}" width="1400" height="{fondo + 52 - y_sup:.0f}" fill="#FFF" rx="8"/>
