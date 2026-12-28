@@ -4,7 +4,7 @@ from core.libro.cap2 import render_capitulo_2
 
 CAPITULOS_LIBRO = [
     ("Capítulo 1", "Definiciones, Dimensiones, Calados y Coeficientes de Formas", "Págs. 17–36 | Fórm. (1.1)–(1.20)"),
-    ("Capítulo 2", "Plano de Formas: Líneas de Agua, Secciones Transversales y Longitudinales", "Págs. 37–52"),
+    ("Capítulo 2", "Plano de Formas: Líneas de Agua, Secciones Transversales y Longitudinales", "Págs. 37–42"),
     ("Capítulo 3", "Métodos Aproximados de Integración: Regla de Trapecios y Simpson", "Fórmulas (3.1) – (3.8)"),
     ("Capítulo 4", "Arqueo de Buques (Convenio Internacional IMO 1969: GT y NT)", "Fórmulas (4.1) – (4.4)"),
     ("Capítulo 5", "Francobordo y Líneas de Máxima Carga (Disco Plimsoll y PAD)", "Fórmulas (5.1) – (5.4)"),

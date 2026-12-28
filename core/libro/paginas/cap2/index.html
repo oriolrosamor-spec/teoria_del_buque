@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Plano de formas, capítulo 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 37–42</span></header>
+<h1>2 &nbsp;Plano de formas</h1>
+<p class="dedi" lang="ca">Joan Olivella, benvingut al segle XXI</p>
+
+<div class="upc-doc">
+
+
+<div class="upc-sec">2.1 &nbsp; Formas de un buque</div>
+<p class="upc-p">Las formas de un buque representan la superficie interior o exterior del casco, el cual tiene curvatura en dos direcciones. Las curvas que se utilizan para su trazado no pueden obtenerse, generalmente, a través de expresiones matemáticas, lo que hace necesario representar esta superficie por medio de intersecciones del casco con planos paralelos a los planos de referencia, longitudinal, horizontal y transversal. Estas intersecciones dan tres series de curvas que se proyectan sobre los tres planos de referencia indicados. La superficie del casco que se suele representar es la superficie interior; en este caso se dice que es fuera de miembros, (Apéndice I).</p>
+<div id="fig-2-1" class="anc"></div><figure><canvas id="f1-3d" tabindex="0" role="img" aria-label="Casco en 3D cortado por el plano elegido. Se gira arrastrando o con las flechas."></canvas>
+<div class="ctl"><label for="f1-s">Mover el plano</label><input type="range" id="f1-s" min="0" max="4" value="2"><button id="f1-r" type="button">Vista inicial</button></div>
+<output id="f1-o"></output><p class="ay">Arrastra el casco para girarlo. Debajo, la misma curva proyectada sobre el plano diametral.</p><svg id="f1-2d" class="full" role="img" aria-label="Proyección en verdadera forma"></svg><figcaption>Fig. 2.1 Curvas longitudinales</figcaption></figure>
+
+<div class="upc-sec">2.2 &nbsp; Series de curvas del plano de formas</div>
+<p class="upc-p">Las tres series de curvas, que se representan en el plano de formas, son las siguientes:</p>
+<p class="upc-p"><i>Curvas longitudinales,</i> (<a href="#fig-2-1" class="fig-link">Fig. 2.1</a>), obtenidas por la intersección de planos longitudinales, paralelos al plano diametral, con la superficie del casco.</p>
+<p class="upc-p"><i>Curvas horizontales o líneas de agua,</i> (<a href="#fig-2-2" class="fig-link">Fig. 2.2</a>), que corresponden a distintas líneas de flotación del buque, paralelas al plano horizontal o plano base.</p>
+<div id="fig-2-2" class="anc"></div><figure><canvas id="f2-3d" tabindex="0" role="img" aria-label="Casco en 3D cortado por el plano elegido. Se gira arrastrando o con las flechas."></canvas>
+<div class="ctl"><label for="f2-s">Subir o bajar el plano</label><input type="range" id="f2-s" min="0" max="10" value="6"><button id="f2-r" type="button">Vista inicial</button></div>
+<output id="f2-o"></output><p class="ay">Debajo, las líneas de agua proyectadas sobre el plano horizontal.</p><svg id="f2-2d" class="full" role="img" aria-label="Proyección en verdadera forma"></svg><figcaption>Fig. 2.2 Curvas horizontales o líneas de agua</figcaption></figure>
+<p class="upc-p"><i>Curvas transversales o cuadernas de trazado,</i> (<a href="#fig-2-3" class="fig-link">Fig. 2.3</a>), dadas por la intersección del casco con planos verticales transversales paralelos a la sección transversal o cuaderna maestra.</p>
+<p class="upc-p">Debido a la simetría del buque con respecto al plano diametral se representa solamente una banda del buque, sobre la cual se toman de 3 a 5 planos longitudinales, usualmente equidistantes, estando el más alejado (el 3 o el 5) a 3/4 de la semimanga máxima. En cuanto al número de líneas de agua existe cierta disparidad de criterios. Un ejemplo más o menos representativo puede ser la división de 11 flotaciones equidistantes, numeradas de 0 a 10, coincidiendo esta última con el calado de máxima carga, y con subdivisiones si es preciso entre las primeras flotaciones. Se pueden utilizar también flotaciones adicionales por encima de la línea de máxima carga. Finalmente las cuadernas de trazado suelen ser 11 o 21, según la eslora del buque y complejidad de las formas, numeradas de 0 a 10 o de 0 a 20, coincidiendo la cuaderna número cero con la perpendicular de popa. En los finos de popa y de proa se suelen utilizar subdivisiones. En el caso de usar secciones a popa de la perpendicular de popa, se les asignarán números negativos o letras siguiendo el abecedario.</p>
+<div id="fig-2-3" class="anc"></div><figure><canvas id="f3-3d" tabindex="0" role="img" aria-label="Casco en 3D cortado por el plano elegido. Se gira arrastrando o con las flechas."></canvas>
+<div class="ctl"><label for="f3-s">De popa a proa</label><input type="range" id="f3-s" min="0" max="20" value="14"><button id="f3-r" type="button">Vista inicial</button></div>
+<output id="f3-o"></output><p class="ay">Debajo, las cuadernas proyectadas sobre el plano transversal.</p><svg id="f3-2d" class="full" role="img" aria-label="Proyección en verdadera forma"></svg><figcaption>Fig. 2.3 Curvas transversales o cuadernas de trazado</figcaption></figure>
+
+<div class="upc-sec">2.3 &nbsp; Proyecciones sobre el plano de formas</div>
+<p class="upc-p">Sobre cada uno de los tres planos se representan una serie de curvas en su forma real y las otras dos por líneas rectas, (<a href="#fig-2-4" class="fig-link">Fig. 2.4</a>).</p>
+<p class="upc-p">Sobre el plano longitudinal o diametral se proyectan las curvas longitudinales dando su verdadera forma, mientras que las líneas de agua y cuadernas vendrán representadas por líneas rectas horizontales y verticales, respectivamente.</p>
+<p class="upc-p">Las flotaciones quedarán según su forma en el plano horizontal o de flotación, indicándose los longitudinales con líneas rectas longitudinales, y las cuadernas con líneas rectas verticales.</p>
+<p class="upc-p">Y sobre el plano transversal o cuaderna maestra, también llamada caja de cuadernas, los longitudinales figuran como líneas rectas verticales y las flotaciones como líneas rectas horizontales. En su verdadera forma se proyectan las cuadernas de trazado, representándose, normalmente, a estribor las de popa y a babor las de proa.</p>
+<div id="fig-2-4" class="anc"></div><figure class="ancha"><div class="ctl"><label for="f4-x">Cuaderna</label><input type="range" id="f4-x" min="-8" max="206" value="162"><label for="f4-z">Altura</label><input type="range" id="f4-z" min="1" max="90" value="36"></div>
+<output id="f4-o"></output><p class="ay">Un mismo punto del casco en las tres vistas. Toca el plano o usa los mandos para moverlo.</p>
+<div class="scroll"><svg id="f4-2d" class="plano" role="img" aria-label="Plano de formas: longitudinal, caja de cuadernas y horizontal"></svg></div>
+<p class="cla"><b style="color:#B45309">Longitudinales I–V</b> <b style="color:#0284C7">Líneas de agua 0–10</b> <b style="color:#8B1E24">Cuadernas 0–20</b></p><figcaption>Fig. 2.4 Plano de formas</figcaption></figure>
+</div><div class="upc-doc">
+<div class="upc-sec">2.4 &nbsp; Líneas auxiliares</div>
+<p class="upc-p">Para concretar ciertas zonas críticas del casco debido a sus formas, se utilizan líneas auxiliares, entre las cuales se citan las siguientes:</p>
+<p class="upc-p">Los contornos de la roda y el codaste representados sobre el plano diametral.</p>
+<p class="upc-p"><i>Vagras de doble curvatura.</i> Se denominan así las intersecciones de los cantos o contornos de las cubiertas y regalas, entre otros, con la superficie del casco. Se representan en los planos diametral y horizontal. Las secciones transversales de las distintas cubiertas y entrepuentes figuran en la cuaderna maestra.</p>
+<p class="upc-p">En el plano de formas se puede encontrar también información del arrufo de las cubiertas en el diametral, y de la brusca de las mismas, así como de la astilla muerta, en el plano transversal.</p>
+<p class="upc-p"><i>Vagras planas.</i> Es en los pantoques, principalmente, donde se utilizan las vagras planas. Vienen determinadas por las intersecciones de la superficie del casco con unas secciones oblicuas, perpendiculares a la cuaderna maestra y a la propia superficie del casco. Se representan por sus trazas sobre la sección transversal y por sus abatimientos sobre el plano horizontal. El número de vagras planas será función del tamaño y de las formas del buque.</p>
+<figure><svg id="fx-2d" class="full" role="img" aria-label="Arrufo, brusca, astilla muerta y vagra plana"></svg>
+<div class="ctl"><label for="fx-a">Inclinación de la vagra</label><input type="range" id="fx-a" min="25" max="60" value="42"></div><output id="fx-o"></output>
+<figcaption>Gráfico añadido, no figura en el libro: arrufo, brusca, astilla muerta y vagra plana (alturas exageradas)</figcaption></figure><div id="fig-2-5" class="anc"></div><figure class="ancha"><output id="f5-o"></output><p class="ay">Toca una casilla para ver de dónde sale su semimanga. Valores en metros, calculados con el buque de ejemplo. Aquí las cuadernas van de 0 a 10: la 5 es la 10 de la figura 2.4.</p>
+<div class="scroll"><table id="f5-t" tabindex="0"></table></div><svg id="f5-2d" class="full" role="img" aria-label="Cuaderna y línea de agua de la casilla elegida"></svg><figcaption>Fig. 2.5 Cartilla de trazado</figcaption></figure>
+
+<div class="upc-sec">2.5 &nbsp; Presentación del plano de formas</div>
+<p class="upc-p">La manera usual de presentar el plano de formas es situando el plano longitudinal sobre el horizontal, ambos con la proa a la derecha, y ubicando el plano transversal en el centro del longitudinal, aunque también puede estar a su derecha o a su izquierda. Los planos estarán relativamente situados entre sí de tal manera que las líneas de agua entre el longitudinal y el transversal coincidan, y también las cuadernas de trazado entre el longitudinal y el horizontal.</p>
+
+<div class="upc-sec">2.6 &nbsp; Cartilla de trazado</div>
+<p class="upc-p">Como información adicional al plano de formas está la cartilla de trazado, en la que, además de otros datos de interés, están los valores de las semimangas por líneas de agua y por cuadernas de trazado. En las columnas, (<a href="#fig-2-5" class="fig-link">Fig. 2.5</a>), están las semimangas de las cuadernas correspondientes a las líneas de agua y en las filas se hallan las semimangas de cada cuaderna por línea de agua.</p>
+</div>
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/handle/2099.3/36216" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+function casco3d(id,op){
+  const cv=$(id+'-3d'), sl=$(id+'-s'), out=$(id+'-o'), svg=$(id+'-2d');
+  let yaw=op.yaw, pit=op.pit, W=0, H=0;
+  function pinta(){
+    if(!W)return; const i=+sl.value, it=op.fam[i], g=cv.getContext('2d'), d=Math.min(2,devicePixelRatio||1);
+    g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit);
+    const ext=Math.abs(cA)*63+Math.abs(sA)*9, k=Math.min((W-28)/2/ext,H/2/(9+ (Math.abs(sA)*57+Math.abs(cA)*9)*Math.abs(sP)));
+    const P=([x,y,z])=>{x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]};
+    const V=[-sA*cP,-cA*cP,sP], L=[-.25,-.55,.8];
+    const e=op.eje, v=it[op.k], sg=V[e]>0?-1:1;
+    const camino=(p,cerr)=>{g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});cerr&&g.closePath()};
+    const caras=[], fant=[];
+    for(const m of malla){const o=recorta(m.q,e,v,-sg);
+      if(o.length>2){const A=o[0],D=o[2],E=o[1],F=o[o.length-1],u=[D[0]-A[0],D[1]-A[1],D[2]-A[2]],w=[F[0]-E[0],F[1]-E[1],F[2]-E[2]];
+        let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const my=o.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;
+        if(ok!==null){if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]>0)fant.push({q:o,c:`rgba(${COL[m.c]},.13)`})}}
+      const q=recorta(m.q,e,v,sg);if(q.length<3)continue;
+      const a=q[0],b=q[1],c=q[2],dd=q[q.length-1];
+      const u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[dd[0]-b[0],dd[1]-b[1],dd[2]-b[2]];
+      let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+      if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+      const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+      caras.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:`rgb(${COL[m.c].map(t=>Math.min(255,t*s|0))})`})}
+    caras.sort((a,b)=>b.z-a.z);
+    for(const f of caras){camino(f.q,1);g.fillStyle=g.strokeStyle=f.c;g.lineWidth=.7;g.fill();g.stroke()}
+    /* resto de la familia, solo lo visible */
+    const vis=(x,y,z)=>{const h=.05,s=y<0?-1:1,Y=Math.abs(y);if(Y<.02)return true;const n=[-(semi(x+h,z)-semi(x-h,z))/2/h,s,-(semi(x,z+h)-semi(x,Math.max(0,z-h)))/2/h];return n[0]*V[0]+n[1]*V[1]+n[2]*V[2]>0};
+    g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.55)';
+    op.fam.forEach((o,j)=>{if(j===i||(o[op.k]-v)*sg<0)return;for(const c of op.en3d(o,1)){g.beginPath();let on=false;for(const q of c){if((q[e]-v)*sg>=0&&vis(...q)){const s=P(q);on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true}else on=false}g.stroke()}});
+    /* parte retirada: solo su contorno */
+    g.strokeStyle='#94A3B8';g.setLineDash([4,3]);
+    for(const c of[borde,esp(borde),[...popaPerfil.filter(([x,z])=>z<=cub(x)).reverse(),...proaPerfil.filter(([x,z])=>z<=cub(x))].map(([x,z])=>[x,0,z])]){g.beginPath();let on=false;for(const q of c){if((q[e]-v)*sg<0){const s=P(q);on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=true}else on=false}g.stroke()}
+    g.setLineDash([]);
+    /* plano de corte y sección */
+    const pl3=op.plano(v);camino(pl3,1);g.fillStyle=op.col+'1F';g.fill();g.strokeStyle=op.col;g.lineWidth=1;g.stroke();
+    const sec=op.seccion(it);if(sec.length>2){camino(sec,1);g.fillStyle=op.col+'D9';g.fill();g.strokeStyle='#fff';g.lineWidth=2.2;g.stroke();g.strokeStyle=op.col;g.lineWidth=1;g.stroke()}
+    for(const f of fant){camino(f.q,1);g.fillStyle=f.c;g.fill()}
+    g.font='600 13px system-ui,sans-serif';g.fillStyle=C.s;g.textAlign='center';
+    const pr=P([112,0,8]),pp=P([-12,0,8]);if(Math.abs(pr[0]-pp[0])>140){g.fillText('Proa',cl(pr[0],20,W-20),pr[1]);g.fillText('Popa',cl(pp[0],20,W-20),pp[1])}
+    out.textContent=op.txt(it); op.dib(svg,i);
+  }
+  let cola=0;const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;
+  cv.addEventListener('pointerdown',ev=>{ag=[ev.clientX,ev.clientY];cv.setPointerCapture(ev.pointerId)});
+  cv.addEventListener('pointermove',ev=>{if(!ag)return;yaw+=(ev.clientX-ag[0])*.008;if(ev.pointerType==='mouse')pit=cl(pit+(ev.clientY-ag[1])*.006,-.5,1.45);ag=[ev.clientX,ev.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',ev=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[ev.key];if(m){ev.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  sl.addEventListener('input',pide); $(id+'-r').addEventListener('click',()=>{yaw=op.yaw;pit=op.pit;pide()});
+}
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+casco3d('f1',{eje:1,k:'y',fam:longs,col:C.l,yaw:.42,pit:.42,
+  en3d:o=>[1,-1].map(s=>cLong(o.y).filter((_,i)=>i%4==0).map(q=>[q[0],s*o.y,q[1]])),
+  plano:v=>[[-11,v,-1.5],[111,v,-1.5],[111,v,14],[-11,v,14]],
+  seccion:o=>{const c=cLong(o.y);return[...c.map(q=>[q[0],o.y,q[1]]),...c.reverse().map(q=>[q[0],o.y,q[2]])]},
+  txt:o=>`Longitudinal ${o.n}, a ${F2(o.y)} m del plano diametral`,
+  dib(svg,i){const w=svg.clientWidth,k=(w-24)/118,h=14*k+46;marco(svg,h);const X=x=>12+(x+8)*k,Z=z=>h-26-z*k;let s=`<path d="${perfilD(X,Z)}" fill="#F1F5F9" stroke="${C.t}" stroke-width="1.8"/>`;
+    longs.forEach((o,j)=>{if(j!==i)s+=ruta(pl(cLong(o.y),q=>X(q[0]),q=>Z(q[1])),C.l,1,'opacity=".45"')});
+    s+=ruta(pl(cLong(longs[i].y),q=>X(q[0]),q=>Z(q[1])),C.l,3);
+    s+=lin(X(50),Z(13.5),X(50),Z(-1.2),C.s,1,'stroke-dasharray="6 3 1 3"')+txt(X(50),h-6,'Pm',C.s);svg.innerHTML=s}});
+casco3d('f2',{eje:2,k:'z',fam:aguas,col:C.a,yaw:.42,pit:.5,
+  en3d:o=>[1,-1].map(s=>cAgua(o.z).map(q=>[q[0],s*q[1],o.z])),
+  plano:v=>[[-11,-13,v],[111,-13,v],[111,13,v],[-11,13,v]],
+  seccion:o=>{const c=cAgua(o.z);return[...c.map(q=>[q[0],q[1],o.z]),...c.reverse().map(q=>[q[0],-q[1],o.z])]},
+  txt:o=>`Línea de agua ${o.n}, a ${F2(o.z)} m sobre la línea base`+(o.n==='10'?' (máxima carga)':''),
+  dib(svg,i){const w=svg.clientWidth,k=(w-24)/118,h=17*k+20;marco(svg,h);const X=x=>12+(x+8)*k,Y=y=>h/2-y*k;const o=c=>pl([...c,...[...c].reverse().map(q=>[q[0],-q[1]])],q=>X(q[0]),q=>Y(q[1]))+'Z';
+    let s=`<path d="${o(cCub(0))}" fill="#F1F5F9" stroke="${C.t}" stroke-width="1.8"/>`;
+    aguas.forEach((a,j)=>{if(j!==i)s+=ruta(o(cAgua(a.z)),C.a,1,'opacity=".4"')});
+    s+=`<path d="${o(cAgua(aguas[i].z))}" fill="${C.a}" fill-opacity=".12" stroke="${C.a}" stroke-width="3"/>`+lin(4,h/2,w-4,h/2,C.s,1,'stroke-dasharray="6 3 1 3"');svg.innerHTML=s}});
+const cuerpo=(X,Z,i,f=cuads)=>{let s='';f.forEach((o,j)=>{if(j===i)return;const sg=o.x<50?-1:1;const c=cCuad(o.x);const d=a=>pl(c,q=>X(a*q[0]),q=>Z(q[1]));s+=ruta(o.x===50?d(1)+d(-1):d(sg),o.x===50?C.t:C.c,o.x===50?1.8:1,o.x===50?'':'opacity=".45"')});
+  if(i!=null){const o=f[i],c=cCuad(o.x),d=a=>pl(c,q=>X(a*q[0]),q=>Z(q[1]));s+=ruta(o.x===50?d(1)+d(-1):d(o.x<50?-1:1),C.c,3)}return s};
+casco3d('f3',{eje:0,k:'x',fam:cuads,col:C.c,yaw:.62,pit:.4,
+  en3d:o=>[1,-1].map(s=>cCuad(o.x).map(q=>[o.x,s*q[0],q[1]])),
+  plano:v=>[[v,-13,-1.5],[v,13,-1.5],[v,13,14],[v,-13,14]],
+  seccion:o=>{const c=cCuad(o.x);return[...c.map(q=>[o.x,q[0],q[1]]),...c.reverse().map(q=>[o.x,-q[0],q[1]])]},
+  txt:o=>`Cuaderna ${o.n}, a ${F1(o.x)} m de la perpendicular de popa`+(o.n==='10'?' (maestra)':''),
+  dib(svg,i){const w=svg.clientWidth,k=Math.min((w-24)/22,22),h=14*k+44;marco(svg,h);const X=y=>w/2+y*k,Z=z=>h-34-z*k;
+    svg.innerHTML=lin(X(-10),Z(0),X(10),Z(0),C.s)+lin(X(0),Z(13.8),X(0),Z(-.6),C.s,1,'stroke-dasharray="6 3 1 3"')+cuerpo(X,Z,i)+txt(X(-5),h-10,'Popa (estribor)',C.s)+txt(X(5),h-10,'Proa (babor)',C.s)}});
+
+/* ===== Fig. 2.4: plano de formas completo ===== */
+{
+  const svg=$('f4-2d'), sx=$('f4-x'), sz=$('f4-z'), out=$('f4-o'); let S=null;
+  const est=[0,1,2,4,6,8,10,12,14,16,18,19,20];
+  function dib(){
+    const w=svg.clientWidth;if(!w)return;const k=(w-64)/120,h=14*k+20*k+118;marco(svg,h);
+    const X=x=>38+(x+8)*k, z0=14*k+22, Z=z=>z0-z*k, yc=z0+64+9.5*k, Y=y=>yc-y*k;S={X,Z,Y,k,z0};
+    const x=+sx.value*.5, z=+sz.value*.1, p=semi(x,z), Q=y=>X(50)+y*k, sg=x<=50?-1:1;
+    let s='';
+    /* perfil */
+    s+=`<path d="${perfilD(X,Z)}" fill="#F8FAFC" stroke="${C.t}" stroke-width="1.8"/>`+ruta(pl(rango(xStern(9.7),xStem(10.5),80).map(v=>[v,cub(v)]),q=>X(q[0]),q=>Z(q[1])),C.t,1.2);
+    aguas.forEach(a=>s+=lin(X(-8),Z(a.z),X(110),Z(a.z),C.a,.7,'opacity=".5"'));
+    est.forEach(i=>s+=lin(X(i*5),Z(13.6),X(i*5),Z(-1),C.c,.7,'opacity=".5"')+txt(X(i*5),z0+22,i,C.c));
+    longs.forEach(o=>s+=ruta(pl(cLong(o.y),q=>X(q[0]),q=>Z(q[1])),C.l,1.2));
+    [0,5,10].forEach(i=>s+=txt(X(-8)-5,Z(aguas[i].z)+4,i,C.a,'end'));
+    /* caja de cuadernas, centrada sobre la maestra */
+    s+=`<rect x="${Q(-9.2)}" y="${Z(13.8)}" width="${18.4*k}" height="${14.6*k}" fill="#fff"/>`;
+    aguas.forEach(a=>s+=lin(Q(-8.6),Z(a.z),Q(8.6),Z(a.z),C.a,.7,'opacity=".5"'));
+    longs.forEach(o=>[1,-1].forEach(t=>s+=lin(Q(t*o.y),Z(0),Q(t*o.y),Z(cub(50)),C.l,.7,'opacity=".6"')));
+    s+=lin(Q(0),Z(13.4),Q(0),Z(-.4),C.s,1,'stroke-dasharray="6 3 1 3"')+cuerpo(Q,Z,null,est.map(i=>cuads[i]));
+    /* planta */
+    s+=lin(X(-8),Y(0),X(110),Y(0),C.t,1);
+    longs.forEach((o,i)=>s+=lin(X(-8),Y(o.y),X(110),Y(o.y),C.l,.7,'opacity=".6"')+(i%2?'':txt(X(-8)-5,Y(o.y)+4,o.n,C.l,'end')));
+    est.forEach(i=>s+=lin(X(i*5),Y(8.8),X(i*5),Y(-8.8),C.c,.7,'opacity=".5"'));
+    aguas.forEach(a=>s+=ruta(pl(cAgua(a.z),q=>X(q[0]),q=>Y(q[1])),C.a,1.2));
+    s+=ruta(pl(cCub(0),q=>X(q[0]),q=>Y(-q[1])),C.t,1.8);
+    const cs=cCub(SUP);for(const f of[q=>q[0]<=TOLD,q=>q[0]>=CAST])s+=ruta(pl(cs.filter(f),q=>X(q[0]),q=>Y(-q[1])),C.v,1.8);
+    s+=txt(X(50),Y(-8)+18,'Cubierta superior',C.t)+txt(X(1),Y(-8.8)+16,'Toldilla',C.v)+txt(X(98),Y(-8.8)+16,'Castillo',C.v);
+    s+=txt(X(0),Z(13.6)-5,'Ppp',C.s)+txt(X(100),Z(13.6)-5,'Ppr',C.s)+txt(Q(-4.5),Z(13.6)-5,'Popa',C.s)+txt(Q(4.5),Z(13.6)-5,'Proa',C.s);
+    /* punto enlazado */
+    const dentro=x>41&&x<59, pt=(a,b)=>`<circle cx="${a}" cy="${b}" r="5.5" fill="#fff" stroke="${C.t}" stroke-width="2.5"/>`, gd='stroke-dasharray="3 3"';
+    if(p>0){
+      s+=ruta(pl(cAgua(z),q=>X(q[0]),q=>Y(q[1])),C.a,3)+ruta(pl(cCuad(x),q=>Q(sg*q[0]),q=>Z(q[1])),C.c,3)+lin(X(x),Y(0),X(x),Y(p),C.c,3);
+      if(!dentro)s+=ruta(pl(cLong(p).filter(q=>q[0]<40.8||q[0]>59.2).filter(q=>x<50?q[0]<50:q[0]>50),q=>X(q[0]),q=>Z(q[1])),C.l,3);
+      s+=lin(dentro?Q(sg*p):X(x),Z(z),Q(sg*p),Z(z),C.t,1.3,gd)+(dentro?'':lin(X(x),Z(z),X(x),Y(p),C.t,1.3,gd)+pt(X(x),Z(z)))+pt(Q(sg*p),Z(z))+pt(X(x),Y(p));
+    }
+    svg.innerHTML=s;
+    out.textContent=p>0?`Cuaderna ${F1(x/5)} · altura ${F2(z)} m · semimanga ${F2(p)} m`:'Ese punto queda fuera del casco: mueve la cuaderna o la altura';
+  }
+  const ro4=new ResizeObserver(dib);ro4.observe(svg);sx.oninput=sz.oninput=dib;
+  svg.addEventListener('click',e=>{if(!S)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left-38)/S.k-8,z=(S.z0-(e.clientY-r.top))/S.k;sx.value=cl(Math.round(x*2),sx.min,sx.max);if(z>-.5)sz.value=cl(Math.round(z*10),1,90);dib()});
+}
+/* ===== Fig. 2.5: cartilla ===== */
+{
+  const cs=[['-½',-5],['0',0],['½',5],['1',10],['1½',15],['2',20],['3',30],['4',40],['5',50],['6',60],['7',70],['8',80],['9',90],['10',100]];
+  const fs=[['Cta. castillo',x=>x>=CAST?semi(x,cub(x)+SUP):null],['Cta. alta',x=>semi(x,cub(x))],...rango(1,10,9).reverse().map(i=>['Línea A. '+i,x=>semi(x,.6*i),.6*i]),['Línea A. ½',x=>semi(x,.3),.3],['Línea A. 0',x=>semi(x,0),0]];
+  const t=$('f5-t'), svg=$('f5-2d'), out=$('f5-o');let r=5,c=11;
+  t.innerHTML='<thead><tr><th class="name">L.A. \\ C<sup>nas</sup></th>'+cs.map(q=>`<th>${q[0]}</th>`).join('')+'</tr></thead><tbody>'+fs.map((f,i)=>`<tr><th class="name">${f[0]}</th>`+cs.map((q,j)=>{const v=f[1](q[1]);return`<td data-r="${i}" data-c="${j}">${v==null?'–':F2(v)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  function dib(){
+    const w=svg.clientWidth;if(!w)return;
+    t.querySelectorAll('td').forEach(d=>d.className=+d.dataset.r===r&&+d.dataset.c===c?'on':+d.dataset.r===r?'fil':+d.dataset.c===c?'col':'');
+    const f=fs[r],x=cs[c][1],v=f[1](x),sg=x<50?-1:1, ap=w<620, w1=ap?w:w*.36, k1=Math.min((w1-20)/19,15), h1=14*k1+34, k2=((ap?w:w-w1)-34)/118, h2=9*k2+44, h=ap?h1+h2+10:Math.max(h1,h2);
+    marco(svg,h);const z=f[2]??(r===0?cub(x)+SUP:cub(x));
+    const Q=y=>w1/2+y*k1,Z=q=>h1-26-q*k1,ox=ap?0:w1,oy=ap?h-24:h1-26,X=q=>ox+20+(q+8)*k2,Y=y=>oy-y*k2;
+    let s=cuerpo(Q,Z,null,[0,2,4,6,10,14,16,18,20].map(i=>cuads[i]))+ruta(pl(cCuad(x),q=>Q(sg*q[0]),q=>Z(q[1])),C.c,3);
+    if(v>0)s+=lin(Q(0),Z(z),Q(sg*v),Z(z),C.a,3)+`<circle cx="${Q(sg*v)}" cy="${Z(z)}" r="5" fill="#fff" stroke="${C.t}" stroke-width="2.5"/>`;
+    s+=txt(w1/2,h1-6,'Cuaderna '+cs[c][0],C.c);
+    const cur=f[2]!=null?cAgua(f[2]):r===1?cCub(0):cCub(SUP).filter(q=>q[0]>=CAST);
+    s+=ruta(pl(cCub(0),q=>X(q[0]),q=>Y(q[1])),C.g,1.5)+lin(X(-8),Y(0),X(110),Y(0),C.s)+ruta(pl(cur,q=>X(q[0]),q=>Y(q[1])),C.a,3);
+    if(v>0)s+=lin(X(x),Y(0),X(x),Y(v),C.c,3)+`<circle cx="${X(x)}" cy="${Y(v)}" r="5" fill="#fff" stroke="${C.t}" stroke-width="2.5"/>`;
+    s+=txt(X(50),oy+20,f[0].replace('Cta.','Cubierta').replace('Línea A.','Línea de agua'),C.a);
+    svg.innerHTML=s;out.textContent=v==null?`En la cuaderna ${cs[c][0]} no hay castillo`:`${f[0]}, cuaderna ${cs[c][0]}: semimanga ${F2(v)} m`;
+  }
+  t.addEventListener('click',e=>{const d=e.target.closest('td');if(d){r=+d.dataset.r;c=+d.dataset.c;dib()}});
+  t.addEventListener('keydown',e=>{const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(m){e.preventDefault();r=cl(r+m[0],0,fs.length-1);c=cl(c+m[1],0,cs.length-1);dib()}});
+  const ro5=new ResizeObserver(dib);ro5.observe(svg);
+}
+/* ===== Gráfico añadido: arrufo, brusca, astilla muerta y vagra plana ===== */
+{
+  const svg=$('fx-2d'), sa=$('fx-a'), out=$('fx-o');
+  function dib(){
+    const w=svg.clientWidth;if(!w)return;const ap=w<620, th=+sa.value*Math.PI/180, w1=ap?w:w*.4, k=Math.min((w1-70)/17,19), zc=6.5;
+    const kp=((ap?w:w)-30)/118, hp=11*kp*1.6+46, h1=10.6*k+58, hv=ap?170:h1, h=hp+h1+(ap?hv:0);marco(svg,h);
+    let s='';
+    /* arrufo (escala vertical x3 en la cubierta) */
+    const X=x=>15+(x+8)*kp, zb=hp-22, Z=z=>zb-z*kp*1.1, D=x=>9+(cub(x)-9)*3;
+    const xs=rango(-6.9,102,80), pc=xs.map(x=>[x,D(x)]);
+    s+=`<path d="${pl(pc,q=>X(q[0]),q=>Z(q[1]))}L${X(102)},${Z(9)}L${X(-6.9)},${Z(9)}Z" fill="${C.v}" fill-opacity=".18"/>`+ruta(pl(pc,q=>X(q[0]),q=>Z(q[1])),C.v,3)+lin(X(-6.9),Z(9),X(102),Z(9),C.s,1,'stroke-dasharray="5 4"')
+      +ruta(pl([...popaPerfil.filter(q=>q[1]<9).reverse(),...proaPerfil.filter(q=>q[1]<9)],q=>X(q[0]),q=>Z(q[1])),C.t,1.8)+ruta(`M${X(-6.9)},${Z(9)}L${X(-6.9)},${Z(D(-6.9))}M${X(xStem(9))},${Z(9)}L${X(102)},${Z(D(102))}`,C.t,1.8)
+      +txt(X(50),Z(9)-10,'Arrufo de la cubierta (×3)',C.v)+lin(X(-8),Z(0),X(110),Z(0),C.s);
+    /* sección maestra */
+    const x0=w1/2,y0=hp+h1-34,Q=y=>x0+y*k,V=z=>y0-z*k,R=1.9,a=.6,br=.8;
+    s+=`<path d="M${Q(0)},${V(0)}L${Q(8-R)},${V(a*.76)}Q${Q(8)},${V(a)} ${Q(8)},${V(a+R)}L${Q(8)},${V(9)}Q${Q(0)},${V(9+2*br)} ${Q(-8)},${V(9)}L${Q(-8)},${V(a+R)}Q${Q(-8)},${V(a)} ${Q(R-8)},${V(a*.76)}Z" fill="#F8FAFC" stroke="${C.t}" stroke-width="2"/>`
+      +lin(Q(-8),V(9),Q(8),V(9),C.s,1,'stroke-dasharray="5 4"')+lin(Q(-8.6),V(0),Q(8.6),V(0),C.s,1,'stroke-dasharray="5 4"')+lin(Q(0),V(10.2),Q(0),V(-.4),C.s,1,'stroke-dasharray="6 3 1 3"')
+      +lin(Q(-8),V(0),Q(-8),V(a),C.c,3)+lin(Q(0),V(9),Q(0),V(9+br),C.v,3)+txt(Q(.4),V(9)+16,'Brusca',C.v,'start')+txt(Q(-8),V(0)+19,'Astilla muerta',C.c,'start');
+    /* vagra */
+    const vag=x=>bis(r=>semi(x,zc-r*Math.sin(th))<r*Math.cos(th),0,Math.min(12,zc/Math.sin(th)));
+    const rm=vag(50);s+=lin(Q(0),V(zc),Q(rm*Math.cos(th)),V(zc-rm*Math.sin(th)),C.l,3)+txt(Q(-.5),V(zc)+4,'Traza de la vagra',C.l,'end');
+    const ox=ap?0:w1,wv=ap?w:w-w1,kv=(wv-30)/118,yv=ap?h-34:y0,Xv=x=>ox+15+(x+8)*kv,Yv=r=>yv-r*kv*1.25;
+    const cv=[];for(const x of rango(-7,104,220)){const r=vag(x);if(r>.02)cv.push([x,r])}
+    s+=`<path d="${pl(cv,q=>Xv(q[0]),q=>Yv(q[1]))}Z" fill="${C.l}" fill-opacity=".1"/>`+ruta(pl(cv,q=>Xv(q[0]),q=>Yv(q[1])),C.l,3)+lin(Xv(-8),Yv(0),Xv(110),Yv(0),C.s);
+    for(let i=0;i<=20;i+=2){const r=vag(i*5+(i===20?-1e-6:0));s+=lin(Xv(i*5),Yv(0),Xv(i*5),Yv(Math.max(r,.3)),C.c,.8,'opacity=".6"')+txt(Xv(i*5),yv+17,i,C.c)}
+    s+=txt(Xv(50),Yv(rm)-10,'Abatimiento de la vagra',C.l);
+    svg.innerHTML=s;out.textContent=`Vagra inclinada ${sa.value}°: corta la maestra a ${F2(rm)} m de crujía, medidos sobre su plano`;
+  }
+  const rox=new ResizeObserver(dib);rox.observe(svg);sa.oninput=dib;
+}
+}
+</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>
