@@ -10,6 +10,7 @@ Aplicación web interactiva desarrollada en **Python y Streamlit** basada en la 
 4. **Permiso de Río y Corrección por Densidad:** Cálculo bidireccional **Puerto de Río ↔ Mar**, diagrama reglamentario del **Disco Plimsoll** y peine de líneas de carga (`TD, D, T, V, I, ANI`).
 5. **Formulario Interactivo Completo:** Resolución paso a paso de todas las fórmulas numeradas del manual (Capítulos 1 al 13) con renderizado LaTeX y sección de **Despejes Inversos de Examen**.
 6. **Exportación de Memoria de Cálculo:** Descarga directa en **Excel (`.xlsx`)** y **Ficha Técnica imprimible en PDF**.
+7. **Simulador de Calados:** una sola pantalla con el buque a flote, carga, calados, estabilidad, tablas, planos, río y formulario, para los dos buques (`core/simulador`).
 
 ## Instalación y Ejecución Local
 

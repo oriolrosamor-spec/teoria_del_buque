@@ -1,5 +1,6 @@
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
+from core.simulador_web import renderizar_simulador
 from core.informes import renderizar_exportador_sidebar
 from core.formulario import renderizar_tab_formulario
 from core.densidad_rio import renderizar_tab_densidad_rio
@@ -25,6 +26,7 @@ html, body, [class*="css"], .stApp, button, input, select, textarea, label, p, h
 [data-testid="stMetricValue"], code, pre {
     font-family: 'JetBrains Mono', monospace !important;
 }
+[data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -66,12 +68,19 @@ st.sidebar.markdown("---")
 st.sidebar.subheader("Buque de Referencia (Apéndice I)")
 modo_vista = st.sidebar.radio(
     "Navegación:",
-    ["Suite de Cálculo y Formulario", "Libro Online (Manual Teórico)"],
+    ["Suite de Cálculo y Formulario", "Simulador de Calados", "Libro Online (Manual Teórico)"],
     label_visibility="collapsed",
     key="nav_libro_sidebar"
 )
 st.sidebar.markdown("---")
-buque = st.sidebar.selectbox("Selecciona embarcación:", ["Buque Sirius", "Buque Echo"])
+
+# El buque elegido se conserva al pasar por el simulador, que lleva su propio selector
+st.session_state["buque_sel"] = st.session_state.get("buque_sel", "Buque Sirius")
+if modo_vista == "Simulador de Calados":
+    renderizar_simulador()
+    st.stop()
+
+buque = st.sidebar.selectbox("Selecciona embarcación:", ["Buque Sirius", "Buque Echo"], key="buque_sel")
 
 if buque == "Buque Sirius":
     df_ch = cargar_hidrostaticas("data/sirius_ch.csv")
