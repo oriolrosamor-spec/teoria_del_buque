@@ -1,76 +1,93 @@
 import numpy as np
 import pandas as pd
-from scipy.interpolate import interp1d
+from scipy.interpolate import CubicSpline, interp1d
+
 
 def calcular_calados_desde_carga(despl: float, xg: float, df_ch: pd.DataFrame, epp: float) -> dict:
     f_cm = interp1d(df_ch["Despl"].values, df_ch["Cm"].values, kind="linear", fill_value="extrapolate")
     cm = float(f_cm(despl))
-    
+
     hidro = {}
-    for col in ("Tc", "Mu", "XF", "KC", "KMT"):
+    for col in ("Tc", "Mu", "XF", "XC", "KC", "KMT"):
         f_col = interp1d(df_ch["Cm"].values, df_ch[col].values, kind="linear", fill_value="extrapolate")
         hidro[col] = float(f_col(cm))
-    
-    xc = hidro.get("XC", hidro["XF"])
-    asiento = (despl * (xg - xc)) / (100.0 * hidro["Mu"])
-    
-    dist_f_pp = (epp / 2.0) - hidro["XF"]
-    dist_f_pr = (epp / 2.0) + hidro["XF"]
-    
-    cpp = cm + asiento * (dist_f_pp / epp)
-    cpr = cm - asiento * (dist_f_pr / epp)
-    
+
+    # A = D (⊗G − ⊗C) / Mu, con Mu en Tm·m por centímetro
+    asiento = despl * (xg - hidro["XC"]) / (100.0 * hidro["Mu"])
+    cpp = cm + asiento * (0.5 - hidro["XF"] / epp)
+    cpr = cm - asiento * (0.5 + hidro["XF"] / epp)
+
     return {
-        "Cm": cm, "Asiento": asiento, "Cpp": cpp, "Cpr": cpr,
-        "Mu": hidro["Mu"], "Tc": hidro["Tc"], "XF": hidro["XF"],
-        "KC": hidro["KC"], "KMT": hidro["KMT"]
+        "Cm": cm, "Asiento": asiento, "Cpp": cpp, "Cpr": cpr, **hidro,
+        "fuera_de_rango": not (df_ch["Cm"].min() <= cm <= df_ch["Cm"].max()),
     }
 
-def calcular_curva_gz(despl: float, kg_corregido: float, df_kn: pd.DataFrame) -> pd.DataFrame:
-    angulos = list((0, 10, 20, 30, 40, 50, 60, 75))
-    kn_valores = list((0.0,))
-    
-    despl_tabla = df_kn["Despl"].values
-    despl_clamped = np.clip(despl, despl_tabla.min(), despl_tabla.max())
-    
-    for ang in (10, 20, 30, 40, 50, 60, 75):
-        col = f"KN_{ang}"
-        f_kn = interp1d(despl_tabla, df_kn[col].values, kind="linear")
-        kn_valores.append(float(f_kn(despl_clamped)))
-        
-    radianes = np.radians(angulos)
-    gz_valores = list((kn - kg_corregido * np.sin(rad) for kn, rad in zip(kn_valores, radianes)))
-    
-    return pd.DataFrame({
-        "Escora_deg": angulos,
-        "Escora_rad": radianes,
-        "KN_m": kn_valores,
-        "GZ_m": gz_valores
-    })
 
-def evaluar_criterio_imo(df_gz: pd.DataFrame, gm_corregido: float) -> dict:
-    ang_fino = np.linspace(0, 75, 751)
-    rad_fino = np.radians(ang_fino)
-    f_gz = interp1d(df_gz["Escora_deg"].values, df_gz["GZ_m"].values, kind="cubic")
-    gz_fino = f_gz(ang_fino)
-    
-    idx_30 = np.where(ang_fino <= 30)
-    idx_40 = np.where(ang_fino <= 40)
-    idx_30_40 = np.where((ang_fino >= 30) & (ang_fino <= 40))
-    
-    trap = getattr(np, "trapezoid", getattr(np, "trapz", None))
-    area_0_30 = float(trap(np.maximum(0, gz_fino[idx_30]), rad_fino[idx_30]))
-    area_0_40 = float(trap(np.maximum(0, gz_fino[idx_40]), rad_fino[idx_40]))
-    area_30_40 = float(trap(np.maximum(0, gz_fino[idx_30_40]), rad_fino[idx_30_40]))
-    
-    gz_max = float(np.max(gz_fino))
-    ang_gz_max = float(ang_fino[np.argmax(gz_fino)])
-    
+class CurvaGZ:
+    """GZ = KN − KG·sen θ − ℄G·cos θ, con KN de las curvas del libro para un desplazamiento.
+
+    KN pasa por el origen con pendiente KM, que es la estabilidad inicial. ℄G se toma hacia la
+    banda a la que escora el buque.
+    """
+
+    def __init__(self, despl, kg_corregido, df_kn, km, yg=0.0):
+        columnas = sorted((c for c in df_kn.columns if c.startswith("KN_")), key=lambda c: int(c[3:]))
+        d = df_kn["Despl"].values
+        self.angulo_max = int(columnas[-1][3:])
+        self.fuera_de_rango = not (d.min() <= despl <= d.max())
+        d_ref = float(np.clip(despl, d.min(), d.max()))
+        ang = np.radians([0] + [int(c[3:]) for c in columnas])
+        kn = [0.0] + [float(np.interp(d_ref, d, df_kn[c].values)) for c in columnas]
+        self._kn = CubicSpline(ang, kn, bc_type=((1, km), (2, 0.0)))
+        self.kg, self.yg = kg_corregido, abs(yg) if abs(yg) > 5e-5 else 0.0
+        self.inundacion = float(np.interp(d_ref, d, df_kn["Angulo_Inundacion"].values))
+        self.equilibrio = self._equilibrio()
+
+    def kn(self, grados):
+        return self._kn(np.radians(grados))
+
+    def gz(self, grados):
+        r = np.radians(grados)
+        return self._kn(r) - self.kg * np.sin(r) - self.yg * np.cos(r)
+
+    def _equilibrio(self):
+        """Escora en la que GZ pasa de negativo a positivo; None si no la hay."""
+        t = np.linspace(0, self.angulo_max, self.angulo_max * 20 + 1)
+        v = self.gz(t)
+        if self.yg == 0 and v[1] >= 0:
+            return 0.0
+        i = np.where((v[:-1] < 0) & (v[1:] >= 0))[0]
+        if not len(i):
+            return None
+        i = i[0]
+        return float(t[i] - v[i] * (t[i + 1] - t[i]) / (v[i + 1] - v[i]))
+
+    def tabla(self, paso=5):
+        t = np.arange(0, self.angulo_max + 1, paso)
+        return pd.DataFrame({"Escora_deg": t, "KN_m": self.kn(t).round(3), "GZ_m": self.gz(t).round(3)})
+
+    def area(self, desde, hasta):
+        if hasta <= desde:
+            return 0.0
+        t = np.linspace(desde, hasta, 401)
+        trap = getattr(np, "trapezoid", getattr(np, "trapz", None))
+        return float(trap(np.maximum(0, self.gz(t)), np.radians(t)))
+
+
+def evaluar_criterio_imo(curva: CurvaGZ, gm_corregido: float) -> dict:
+    """Las áreas llegan a 40° o al ángulo de inundación, lo que venga antes."""
+    limite = min(40.0, curva.inundacion)
+    a_30, a_lim, a_30_lim = curva.area(0, 30), curva.area(0, limite), curva.area(30, limite)
+    t = np.linspace(0, curva.angulo_max, curva.angulo_max * 10 + 1)
+    v = curva.gz(t)
+    gz_max, ang_max = float(v.max()), float(t[v.argmax()])
+    gz_30 = float(v[t >= 30].max())
     return {
-        "Area_0_30": area_0_30, "Cumple_0_30": area_0_30 >= 0.055,
-        "Area_0_40": area_0_40, "Cumple_0_40": area_0_40 >= 0.090,
-        "Area_30_40": area_30_40, "Cumple_30_40": area_30_40 >= 0.030,
-        "GZ_max": gz_max, "Ang_GZ_max": ang_gz_max,
-        "Cumple_GZ_max": (gz_max >= 0.20) and (ang_gz_max >= 25.0),
-        "GM_corr": gm_corregido, "Cumple_GM": gm_corregido >= 0.15
+        "Limite": limite,
+        "Area_0_30": a_30, "Cumple_0_30": a_30 >= 0.055,
+        "Area_0_40": a_lim, "Cumple_0_40": a_lim >= 0.090,
+        "Area_30_40": a_30_lim, "Cumple_30_40": a_30_lim >= 0.030,
+        "GZ_max": gz_max, "Ang_GZ_max": ang_max, "GZ_30": gz_30,
+        "Cumple_GZ_30": gz_30 >= 0.20, "Cumple_Ang": ang_max >= 25.0,
+        "GM_corr": gm_corregido, "Cumple_GM": gm_corregido >= 0.15,
     }

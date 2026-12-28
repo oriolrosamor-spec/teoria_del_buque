@@ -30,6 +30,7 @@ def renderizar_abaco_hidrostatico(buque, df_ch, c_verano):
         ("KMT", "Metacentro Transv. KMT (m)", "#DC2626", "solid", ".2f"),
         ("KML", "Metacentro Long. KML (m)", "#4B5563", "dot", ".1f"),
         ("SF", "Sup. Flotación SF (m²)", "#2563EB", "dash", ",.1f"),
+        ("Sm", "Sup. Maestra Sm (m²)", "#9333EA", "dot", ",.1f"),
         ("Cb", "Coeficiente Bloque δ (Cb)", "#059669", "dashdot", ".3f"),
     ]
 
@@ -112,5 +113,5 @@ def renderizar_abaco_hidrostatico(buque, df_ch, c_verano):
     s3.metric("Metac. Long. (KML)", f"{dato_actual.get('KML', 0.0):.1f} m")
     s4.metric("Sup. Flotación (SF)", f"{dato_actual.get('SF', 0.0):,.1f} m²")
     s5.metric("Coef. Bloque (Cb)", f"{dato_actual.get('Cb', 0.0):.3f}")
-    pad_cm = dato_actual['Despl'] / (4.0 * dato_actual['Tc'])
+    pad_cm = dato_actual['Despl'] / (40.0 * dato_actual['Tc'])
     s6.metric("PAD (1.025→1.000)", f"{pad_cm:.1f} cm")

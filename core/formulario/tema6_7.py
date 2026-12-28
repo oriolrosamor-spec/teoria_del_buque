@@ -34,10 +34,10 @@ def render_tema_6_7():
         st.latex(r"\Delta C_{\text{cm}} = PAD \cdot \frac{\gamma_1 - \gamma_2}{0,025}")
         c1, c2, c3, c4 = st.columns(4)
         desp = c1.number_input("Desplazamiento Δ (Tm):", 10.0, 5e5, 8200.0, 10.0, key="t6_9_d")
-        tc_d = c2.number_input("Tc agua salada (Tm/cm):", 0.5, 200.0, 15.94, 0.01, key="t6_9_tc")
+        tc_d = c2.number_input("Tc agua salada (Tm/cm):", 0.5, 200.0, 15.79, 0.01, key="t6_9_tc")
         g1 = c3.number_input("Densidad γ1:", 1.000, 1.030, 1.025, 0.001, format="%.3f", key="t6_9_g1")
         g2 = c4.number_input("Densidad γ2:", 1.000, 1.030, 1.005, 0.001, format="%.3f", key="t6_9_g2")
-        pad = desp / (4.0 * tc_d)
+        pad = desp / (40.0 * tc_d)
         dc_cm = pad * ((g1 - g2) / 0.025)
         st.metric("(6.10) Variación Calado ΔC", f"{dc_cm:+.2f} cm", f"{dc_cm/100:+.4f} m")
 

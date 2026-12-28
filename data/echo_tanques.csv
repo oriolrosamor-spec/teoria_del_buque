@@ -1,32 +1,32 @@
 Compartimento,Tipo,Peso_Max_Tm,KG_m,XG_m,YG_m,FSM_max
-Buque en Rosca,Fijo,3050.00,6.45,0.55,0.00,0.0
-Tanque 11 Combustible,Combustible,60.00,0.50,20.70,-3.50,40.0
-Tanque 12 Combustible,Combustible,60.00,0.50,20.70,3.50,40.0
-Tanque 13 Combustible,Combustible,90.00,0.75,34.40,-3.00,20.0
-Tanque 14 Combustible,Combustible,90.00,0.75,34.40,3.00,20.0
-Tanque 15 Combustible,Combustible,37.00,7.70,22.20,-1.50,1.7
-Tanque 16 Combustible,Combustible,37.00,7.70,22.20,1.50,1.7
-Aceite Lubricante,Consumos,20.00,7.50,28.30,0.00,0.0
-Tanque 7 Agua Dulce,Consumos,50.00,7.80,7.80,-4.00,9.0
-Tanque 8 Agua Dulce,Consumos,50.00,7.80,7.80,4.00,9.0
-Tanque 9 Agua Dulce,Consumos,20.00,10.40,24.00,-5.10,1.4
-Tanque 10 Agua Dulce,Consumos,20.00,10.40,24.00,5.10,1.4
-Provisiones y Víveres,Consumos,15.00,7.70,32.40,0.00,0.0
-Tripulación y Efectos,Consumos,5.00,13.00,38.40,0.00,0.0
-Bodega N1,Carga,700.00,4.30,-32.00,0.00,0.0
-Bodega N2,Carga,770.00,3.22,-18.40,0.00,0.0
-Bodega N3,Carga,1026.00,3.41,12.00,0.00,0.0
-Entrepuente N1,Carga,460.00,7.40,-35.00,0.00,0.0
-Entrepuente N2,Carga,660.00,7.70,-13.00,0.00,0.0
-Entrepuente N3,Carga,530.00,7.70,12.80,0.00,0.0
-Deep Tank Central Br,Carga,175.00,3.65,-3.30,-3.20,55.0
-Deep Tank Central Er,Carga,175.00,3.65,-3.30,3.20,55.0
-Pique de Proa,Lastre,102.50,4.10,-50.00,0.00,2.5
-Deep Tank Proa,Lastre,369.30,3.97,-44.70,0.00,30.0
-Pique de Popa,Lastre,41.04,5.23,51.50,0.00,10.0
-Tanque 1 Lastre Br,Lastre,92.34,0.65,-32.10,-3.20,45.0
-Tanque 2 Lastre Er,Lastre,92.34,0.65,-32.10,3.20,45.0
-Tanque 3 Lastre Br,Lastre,133.38,0.60,-16.40,-3.90,110.0
-Tanque 4 Lastre Er,Lastre,133.38,0.60,-16.40,3.90,110.0
-Tanque 5 Lastre Br,Lastre,61.56,0.60,-3.30,-3.90,50.0
-Tanque 6 Lastre Er,Lastre,61.56,0.60,-3.30,3.90,50.0
+Buque en rosca,Fijo,3050.000,6.450,9.500,0.000,0.00
+"Tanque 11, babor",Combustible,60.000,0.600,20.700,-3.500,328.00
+"Tanque 12, estribor",Combustible,60.000,0.600,20.700,3.500,328.00
+"Tanque 13, babor",Combustible,90.000,0.750,34.400,-3.000,246.00
+"Tanque 14, estribor",Combustible,90.000,0.750,34.400,3.000,246.00
+"Tanque 15, babor",Combustible,37.000,7.700,22.200,-1.500,13.94
+"Tanque 16, estribor",Combustible,37.000,7.700,22.200,1.500,13.94
+"Lubricante",Lubricante,20.000,7.500,28.300,0.000,0.00
+"Tanque 7, babor",Agua dulce,100.000,0.600,7.800,-4.000,73.80
+"Tanque 8, estribor",Agua dulce,100.000,0.600,7.800,4.000,73.80
+"Tanque 9, babor",Agua dulce,20.000,10.400,24.000,-5.100,11.48
+"Tanque 10, estribor",Agua dulce,20.000,10.400,24.000,5.100,11.48
+"Provisiones y víveres",Consumos,15.000,7.700,32.400,0.000,0.00
+"Tripulación y efectos",Consumos,5.000,13.000,38.400,0.000,0.00
+"Bodega 1",Carga,700.000,4.300,-32.000,0.000,0.00
+"Bodega 2",Carga,770.000,3.220,-18.400,0.000,0.00
+"Bodega 3",Carga,1026.000,3.410,12.000,0.000,0.00
+"Entrepuente 1",Carga,460.000,7.400,-35.000,0.000,0.00
+"Entrepuente 2",Carga,660.000,7.700,-13.000,0.000,0.00
+"Entrepuente 3",Carga,530.000,7.700,12.800,0.000,0.00
+"Deep tank central, babor",Carga,175.000,3.650,-3.300,-3.200,410.00
+"Deep tank central, estribor",Carga,175.000,3.650,-3.300,3.200,410.00
+"Pique de proa",Lastre,102.500,4.100,-50.000,0.000,20.50
+"Deep tank de proa",Lastre,369.300,3.970,-44.700,0.000,246.00
+"Pique de popa",Lastre,41.040,5.230,51.500,0.000,82.00
+"Tanque 1, estribor",Lastre,92.340,0.650,-32.100,3.200,369.00
+"Tanque 2, babor",Lastre,92.340,0.650,-32.100,-3.200,369.00
+"Tanque 3, babor",Lastre,133.380,0.600,-16.400,-3.900,902.00
+"Tanque 4, estribor",Lastre,133.380,0.600,-16.400,3.900,902.00
+"Tanque 5, babor",Lastre,61.560,0.600,-3.300,-3.900,410.00
+"Tanque 6, estribor",Lastre,61.560,0.600,-3.300,3.900,410.00

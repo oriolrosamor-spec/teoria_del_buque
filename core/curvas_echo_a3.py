@@ -30,7 +30,7 @@ def render_curvas_echo_a3():
 <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif;">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;flex-wrap:wrap;">
     <label style="font-size:11.5px;font-weight:800;color:#0369A1;">Ruler Calado (Cm):</label>
-    <input id="cr-slider" type="range" min="2.00" max="7.00" step="0.02" value="5.80" style="width:210px;accent-color:#0284C7;cursor:pointer;">
+    <input id="cr-slider" type="range" min="2.20" max="7.00" step="0.02" value="5.80" style="width:210px;accent-color:#0284C7;cursor:pointer;">
     <span id="cr-val" style="font-size:12.5px;font-weight:800;color:#0284C7;min-width:54px;">5,80 m</span>
     <span style="font-size:11px;color:#64748B;">(Pasa el ratón por las curvas para ver su escala en cm)</span>
   </div>
@@ -48,19 +48,23 @@ def render_curvas_echo_a3():
     <!-- Zonas interactivas sobre las 13 curvas reales con sus factores de escala originales -->
     <polyline class="ch-c" data-t="Corrección Desplazamiento por 1 cm de Asiento" data-d="Escala: 1 cm = 0,05 Tm (rama superior: asiento apopante +; rama inferior: aproante −)." points="210,700 440,320"/>
     <polyline class="ch-c" data-t="Corrección Desplazamiento por Asiento (Rama Proa)" data-d="Escala: 1 cm = 0,05 Tm de corrección por centímetro de asiento aproante." points="210,700 430,1360"/>
-    <polyline class="ch-c" data-t="KC — Altura Centro de Carena sobre Quilla" data-d="Escala: 1 cm = 0,25 m sobre la línea base." points="435,1360 885,220"/>
-    <polyline class="ch-c" data-t="Sm — Área Sumergida Sección Maestra" data-d="Escala: 1 cm = 5 m² de área transversal sumergida en ⊗." points="480,1360 1240,220"/>
-    <polyline class="ch-c" data-t="SF — Área de Flotación" data-d="Escala: 1 cm = 100 m² de superficie del plano de flotación." points="885,1360 1075,220"/>
-    <polyline class="ch-c" data-t="Tc — Toneladas por cm de Inmersión" data-d="Escala: 1 cm = 1 Tm/cm (incremento de desplazamiento al calar 1 cm)." points="945,1360 1150,220"/>
-    <polyline class="ch-c" data-t="Mu — Momento de Asiento Unitario" data-d="Escala: 1 cm = 5 Tm·m/cm (momento necesario para variar el asiento 1 cm)." points="1030,1360 1335,220"/>
-    <polyline class="ch-c" data-t="V / D — Volumen Carena y Desplazamiento" data-d="Escala: 1 cm = 200 m³ (V) y 1 cm = 200 Tm en agua salada (D) o dulce." points="1015,1360 2260,220"/>
-    <polyline class="ch-c" data-t="CML — Radio Metacéntrico Longitudinal" data-d="Escala: 1 cm = 6 m (distancia vertical del centro de carena C al metacentro longitudinal ML)." points="1865,1360 1270,220"/>
-    <polyline class="ch-c" data-t="KM — Altura Metacentro Transversal sobre Quilla" data-d="Escala: 1 cm = 0,25 m sobre la quilla (KMT = KC + CMT)." points="2290,1360 1630,720 1565,220"/>
-    <polyline class="ch-c" data-t="⊗F — Distancia Centro de Flotación a ⊗" data-d="Origen ordenada 35 cm (⊗). Escala: 1 cm = 0,25 m (Popa + a la izq., Proa − a la der.)." points="1630,220 1835,720 2360,1360"/>
-    <polyline class="ch-c" data-t="⊗C — Distancia Centro de Carena a ⊗" data-d="Origen ordenada 35 cm (⊗). Escala: 1 cm = 0,25 m (Popa + a la izq., Proa − a la der.)." points="2140,220 2245,850 2450,1360"/>
-    <polyline class="ch-c" data-t="Kb, Kp, Ks, Km — Coeficientes de Afinamiento" data-d="Escala común: 1 cm = 0,02 (Block Kb, Prismático Kp, Flotación Ks y Maestra Km)." points="1895,1360 2020,220"/>
+    <polyline class="ch-c" data-t="KC — Altura Centro de Carena sobre Quilla" data-d="Escala: 1 cm = 0,25 m sobre la línea base." points="421,1417 440,1369 459,1320 478,1272 498,1224 518,1175 538,1127 558,1079 578,1030 599,982 619,934 639,885 659,837 679,788 699,740 719,691 739,643 759,594 778,546 798,497 819,449 839,400 860,352 881,303 902,255"/>
+    <polyline class="ch-c" data-t="Sm — Área Sumergida Sección Maestra" data-d="Escala: 1 cm = 5 m² de área transversal sumergida en ⊗." points="531,1417 564,1369 597,1321 630,1273 664,1224 697,1176 731,1128 764,1079 798,1031 832,983 865,934 898,886 932,838 965,789 998,741 1031,692 1064,644 1097,595 1130,547 1163,499 1195,450 1228,402 1261,353 1294,304 1327,256"/>
+    <polyline class="ch-c" data-t="SF — Área de Flotación" data-d="Escala: 1 cm = 100 m² de superficie del plano de flotación." points="862,1419 865,1370 869,1322 874,1274 878,1225 882,1177 886,1128 891,1080 895,1031 900,983 904,934 908,886 912,837 917,789 921,740 925,692 929,643 934,595 938,546 943,498 948,449 953,401 959,352 964,303 971,255"/>
+    <polyline class="ch-c" data-t="Tc — Toneladas por cm de Inmersión" data-d="Escala: 1 cm = 1 Tm/cm (incremento de desplazamiento al calar 1 cm)." points="882,1419 886,1370 890,1322 894,1274 898,1225 901,1177 905,1128 909,1080 913,1031 916,983 920,934 924,886 928,838 932,789 936,741 940,692 945,644 949,595 954,546 959,498 965,449 971,401 977,352 983,304 990,255"/>
+    <polyline class="ch-c" data-t="Mu — Momento de Asiento Unitario" data-d="Escala: 1 cm = 5 Tm·m/cm (momento necesario para variar el asiento 1 cm)." points="970,1419 977,1371 985,1322 993,1274 1003,1226 1013,1177 1023,1129 1035,1080 1047,1032 1060,983 1074,935 1089,887 1104,838 1120,790 1137,741 1154,693 1172,644 1190,596 1209,547 1228,499 1248,450 1267,402 1287,353 1306,305 1326,256"/>
+    <polyline class="ch-c" data-t="V — Volumen de Carena" data-d="Escala: 1 cm = 200 m³." points="844,1419 912,1370 980,1322 1048,1274 1116,1226 1184,1178 1252,1129 1320,1081 1389,1033 1459,985 1529,936 1599,888 1670,840 1742,791 1814,743 1887,695 1961,646 2035,598 2110,549 2186,501 2262,453 2338,404 2414,356 2490,307 2566,259"/>
+    <polyline class="ch-c" data-t="D — Desplazamiento en agua salada" data-d="Escala: 1 cm = 200 Tm." points="862,1419 933,1371 1003,1322 1072,1274 1142,1226 1211,1178 1281,1130 1350,1081 1420,1033 1491,985 1561,937 1633,888 1705,840 1778,792 1851,743 1926,695 2001,646 2076,598 2153,550 2230,501 2308,453 2386,404 2464,356 2543,307 2621,259"/>
+    <polyline class="ch-c" data-t="CML — Radio Metacéntrico Longitudinal" data-d="Escala: 1 cm = 6 m (distancia vertical del centro de carena C al metacentro longitudinal ML)." points="2722,1424 2543,1375 2377,1326 2227,1277 2096,1229 1982,1180 1885,1131 1802,1083 1730,1034 1668,985 1614,937 1565,888 1521,839 1482,791 1447,742 1414,694 1385,645 1359,596 1336,548 1314,499 1294,450 1275,402 1257,353 1239,304 1223,256"/>
+    <polyline class="ch-c" data-t="KM — Altura Metacentro Transversal sobre Quilla" data-d="Escala: 1 cm = 0,25 m sobre la quilla (KMT = KC + CMT)." points="2409,1423 2270,1374 2152,1326 2052,1277 1968,1228 1898,1180 1840,1131 1790,1083 1749,1034 1714,985 1685,937 1660,888 1639,840 1622,791 1608,743 1596,694 1588,645 1581,597 1577,548 1574,500 1573,451 1573,402 1575,354 1578,305 1583,257"/>
+    <polyline class="ch-c" data-t="⊗F — Distancia Centro de Flotación a ⊗" data-d="Escala: 1 cm = 0,25 m, con origen en la ordenada 35 (Popa + a la izq., Proa − a la der.)." points="2283,1423 2266,1374 2249,1326 2232,1277 2214,1229 2195,1180 2173,1132 2150,1083 2123,1035 2094,986 2063,938 2029,889 1992,841 1953,792 1911,743 1869,695 1825,646 1781,597 1736,549 1693,500 1651,451 1613,402 1577,354 1547,305 1523,256"/>
+    <polyline class="ch-c" data-t="⊗C — Distancia Centro de Carena a ⊗" data-d="Escala: 1 cm = 0,25 m, con origen en la ordenada 35 (Popa + a la izq., Proa − a la der.)." points="2338,1423 2335,1374 2331,1326 2324,1278 2317,1229 2309,1181 2300,1132 2290,1084 2279,1035 2268,987 2257,938 2245,890 2232,841 2220,793 2207,744 2193,695 2180,647 2166,598 2151,550 2136,501 2120,452 2104,404 2086,355 2068,306 2048,258"/>
+    <polyline class="ch-c" data-t="Kb — Coeficiente de Bloque" data-d="Escala: 1 cm = 0,02." points="1745,1421 1747,1373 1751,1325 1756,1276 1762,1228 1768,1179 1775,1131 1783,1083 1791,1034 1799,986 1807,937 1816,889 1825,840 1834,792 1843,743 1852,695 1862,646 1872,597 1883,549 1894,500 1906,452 1919,403 1933,355 1949,306 1967,257"/>
+    <polyline class="ch-c" data-t="Kp — Coeficiente Prismático" data-d="Escala: 1 cm = 0,02." points="1870,1422 1875,1373 1880,1325 1886,1277 1891,1228 1897,1180 1903,1131 1908,1083 1914,1034 1920,986 1926,937 1932,889 1938,840 1944,792 1949,743 1955,695 1961,646 1967,598 1973,549 1979,501 1984,452 1990,403 1996,355 2001,306 2007,258"/>
+    <polyline class="ch-c" data-t="Ks — Coeficiente de la Flotación" data-d="Escala: 1 cm = 0,02." points="1942,1422 1949,1374 1958,1325 1968,1277 1978,1228 1990,1180 2002,1132 2014,1083 2027,1035 2040,986 2052,938 2065,889 2078,841 2090,792 2102,744 2114,695 2126,647 2137,598 2149,550 2160,501 2172,452 2183,404 2196,355 2209,307 2222,258"/>
+    <polyline class="ch-c" data-t="Km — Coeficiente de la Maestra" data-d="Escala: 1 cm = 0,02." points="2414,1423 2430,1375 2444,1326 2456,1278 2467,1229 2476,1181 2484,1133 2491,1084 2496,1036 2501,987 2506,939 2510,890 2513,842 2516,793 2519,745 2522,696 2524,647 2527,599 2529,550 2531,502 2533,453 2535,405 2536,356 2538,307 2539,259"/>
 
-    <!-- Ruler horizontal de Calado Medio (2,00 m -> Y=1422 | 7,00 m -> Y=210) -->
+    <!-- Ruler horizontal de Calado Medio ajustado a la cuadrícula del escaneo, que está algo girada -->
     <line id="cr-line" x1="160" y1="501" x2="2765" y2="501" stroke="#0284C7" stroke-width="4" stroke-dasharray="18,8"/>
     <circle id="cr-knob" cx="160" cy="501" r="14" fill="#0284C7" stroke="#FFFFFF" stroke-width="3.5" style="cursor:ns-resize;"/>
   </g>
@@ -69,12 +73,12 @@ def render_curvas_echo_a3():
 <script>
   const CH_DATA = __DATA__;
   function interpRow(c) {
-    if (c <= CH_DATA[0].Calado) return CH_DATA[0];
-    if (c >= CH_DATA[CH_DATA.length-1].Calado) return CH_DATA[CH_DATA.length-1];
+    if (c <= CH_DATA[0].Cm) return CH_DATA[0];
+    if (c >= CH_DATA[CH_DATA.length-1].Cm) return CH_DATA[CH_DATA.length-1];
     for (let i = 0; i < CH_DATA.length - 1; i++) {
       const a = CH_DATA[i], b = CH_DATA[i+1];
-      if (c >= a.Calado && c <= b.Calado) {
-        const t = (c - a.Calado) / (b.Calado - a.Calado), out = {};
+      if (c >= a.Cm && c <= b.Cm) {
+        const t = (c - a.Cm) / (b.Cm - a.Cm), out = {};
         for (const k in a) out[k] = a[k] + t * (b[k] - a[k]);
         return out;
       }
@@ -83,15 +87,14 @@ def render_curvas_echo_a3():
   const sCR = document.getElementById("cr-slider"), vCR = document.getElementById("cr-val"), rOut = document.getElementById("cr-readout");
   const rLine = document.getElementById("cr-line"), rKnob = document.getElementById("cr-knob");
   function setRuler(c) {
-    c = Math.max(2.00, Math.min(7.00, Math.round(c * 50) / 50));
+    c = Math.max(2.20, Math.min(7.00, Math.round(c * 50) / 50));
     sCR.value = c.toFixed(2);
-    // 2.00 m -> Y = 1422; 7.00 m -> Y = 210 (242.4 px por metro)
-    const y = 1422 - (c - 2.00) * 242.4;
-    rLine.setAttribute("y1", y.toFixed(1)); rLine.setAttribute("y2", y.toFixed(1));
+    const y = 1465.4 - (c - 2.00) * 242.37, y2 = 1473.4 - (c - 2.00) * 242.72;
+    rLine.setAttribute("y1", y.toFixed(1)); rLine.setAttribute("y2", y2.toFixed(1));
     rKnob.setAttribute("cy", y.toFixed(1));
     vCR.textContent = c.toFixed(2).replace(".", ",") + " m";
     const r = interpRow(c), f = (v, d=2) => v.toFixed(d).replace(".", ",");
-    rOut.innerHTML = `<b>Δ</b>: ${f(r.Desplazamiento,1)} Tm &nbsp;|&nbsp; <b>∇</b>: ${f(r.Volumen,1)} m³ &nbsp;|&nbsp; <b>Tc</b>: ${f(r.Tc,2)} Tm/cm &nbsp;|&nbsp; <b>Mu</b>: ${f(r.Mu,1)} Tm·m/cm &nbsp;|&nbsp; <b>KC</b>: ${f(r.KC,2)} m &nbsp;|&nbsp; <b>KMT</b>: ${f(r.KMT,2)} m &nbsp;|&nbsp; <b>KML</b>: ${f(r.KML,1)} m &nbsp;|&nbsp; <b>⊗C</b>: ${f(r.LCB,2)} m &nbsp;|&nbsp; <b>⊗F</b>: ${f(r.LCF,2)} m`;
+    rOut.innerHTML = `<b>Δ</b>: ${f(r.Despl,1)} Tm &nbsp;|&nbsp; <b>∇</b>: ${f(r.Vol,1)} m³ &nbsp;|&nbsp; <b>Tc</b>: ${f(r.Tc,2)} Tm/cm &nbsp;|&nbsp; <b>Mu</b>: ${f(r.Mu,1)} Tm·m/cm &nbsp;|&nbsp; <b>KC</b>: ${f(r.KC,2)} m &nbsp;|&nbsp; <b>KMT</b>: ${f(r.KMT,2)} m &nbsp;|&nbsp; <b>KML</b>: ${f(r.KML,1)} m &nbsp;|&nbsp; <b>⊗C</b>: ${f(r.XC,2)} m &nbsp;|&nbsp; <b>⊗F</b>: ${f(r.XF,2)} m`;
   }
   setRuler(5.80);
   sCR.addEventListener("input", () => setRuler(parseFloat(sCR.value)));
@@ -137,7 +140,7 @@ def render_curvas_echo_a3():
     if (dragRuler) {
       const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       const pSvg = pt.matrixTransform(vp.getScreenCTM().inverse());
-      setRuler(2.00 + (1422 - pSvg.y) / 242.4);
+      setRuler(2.00 + (1465.4 - pSvg.y) / 242.37);
     } else if (dragPan && sc > 1) {
       const r = svg.getBoundingClientRect();
       tx += (e.clientX - sx) * (2680 / r.width); ty += (e.clientY - sy) * (1400 / r.height);
@@ -250,7 +253,7 @@ def render_buscador_curvas(df):
     st.info(f"**Escala en papel milimetrado:** `{meta['escala']}`  \n**Regla / Convenio:** {meta['regla']}")
 
     col1, col2 = st.columns(2)
-    cm_in = col1.number_input("Calado medio Cm (m):", min_value=1.00, max_value=7.00, value=5.80, step=0.05, format="%.2f", key="in_cm_curva")
+    cm_in = col1.number_input("Calado medio Cm (m):", min_value=2.20, max_value=7.00, value=5.80, step=0.05, format="%.2f", key="in_cm_curva")
 
     dens = 1.025
     asiento_m = 0.0
@@ -261,14 +264,15 @@ def render_buscador_curvas(df):
 
     # Interpolación lineal precisa sobre la tabla oficial echo_ch.csv
     def val(col_name):
-        return float(np.interp(cm_in, df["Calado"], df[col_name]))
+        return float(np.interp(cm_in, df["Cm"], df[col_name]))
 
     epp, manga = 110.00, 17.30
-    vol = val("Volumen")
+    vol = val("Vol")
     tc_1025 = val("Tc")
-    sf = (tc_1025 * 100.0) / 1.025
-    lcb = val("LCB")
-    lcf = val("LCF")
+    sf = val("SF")
+    sm = val("Sm")
+    lcb = val("XC")
+    lcf = val("XF")
     kc = val("KC")
     kmt = val("KMT")
     kml = val("KML")
@@ -313,9 +317,9 @@ def render_buscador_curvas(df):
         res = sf
         detalle = f"Área de flotación SF = {res:,.2f} m² | Regleta A3: {res/100.0:.2f} cm"
     elif curva.startswith("Sm —"):
-        km = min(0.992, 0.90 + 0.015 * cm_in)
-        res = km * manga * cm_in
-        detalle = f"Área sección maestra Sm ≈ {res:.2f} m² (con Km ≈ {km:.3f}) | Regleta A3: {res/5.0:.2f} cm"
+        res = sm
+        km = sm / (manga * cm_in)
+        detalle = f"Área sección maestra Sm = {res:.2f} m² (con Km = {km:.3f}) | Regleta A3: {res/5.0:.2f} cm"
     elif curva.startswith("KMT"):
         cmt = kmt - kc
         detalle = f"KMT = {kmt:.3f} m | Radio metacéntrico CMT = {cmt:.3f} m | KC = {kc:.3f} m | Regleta A3 (KMT): {kmt/0.25:.2f} cm"
@@ -325,7 +329,7 @@ def render_buscador_curvas(df):
     else:
         kb = vol / (epp * manga * cm_in)
         ks = sf / (epp * manga)
-        km = min(0.992, 0.90 + 0.015 * cm_in)
+        km = sm / (manga * cm_in)
         kp = kb / km
         detalle = f"Block Kb (δ) = {kb:.3f} ({kb/0.02:.1f} cm) | Flotación Ks (α) = {ks:.3f} ({ks/0.02:.1f} cm) | Maestra Km (β) = {km:.3f} ({km/0.02:.1f} cm) | Prismático Kp (φ) = {kp:.3f} ({kp/0.02:.1f} cm)"
 

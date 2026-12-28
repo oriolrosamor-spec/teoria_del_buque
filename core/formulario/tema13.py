@@ -22,8 +22,8 @@ def render_tema_13():
     with st.expander("Fórmulas (13.7.1) y (13.7.2) — Puntos Indiferentes y Toneladas en Cabeza"):
         st.latex(r"d_{\text{indif,pp}} = \frac{M_u \cdot E_{pp}}{T_c \cdot (\frac{E}{2} - \otimes F)} \qquad d_{\text{indif,pr}} = \frac{M_u \cdot E_{pp}}{T_c \cdot (\frac{E}{2} + \otimes F)}")
         c1, c2, c3, c4 = st.columns(4)
-        mu = c1.number_input("Momento Unitario Mu (Tm·m/cm):", 1.0, 2000.0, 110.2, 0.1, key="t13_7_mu")
-        tc = c2.number_input("Tc (Tm/cm):", 0.5, 200.0, 15.94, 0.01, key="t13_7_tc")
+        mu = c1.number_input("Momento Unitario Mu (Tm·m/cm):", 1.0, 2000.0, 105.5, 0.1, key="t13_7_mu")
+        tc = c2.number_input("Tc (Tm/cm):", 0.5, 200.0, 15.79, 0.01, key="t13_7_tc")
         epp = c3.number_input("Epp (m):", 1.0, 500.0, 110.0, 0.1, key="t13_7_epp")
         xf = c4.number_input("⊗F (+Popa / -Proa) [m]:", -50.0, 50.0, 1.22, 0.01, key="t13_7_xf")
 

@@ -14,10 +14,9 @@ def render_plano_formas_completo(buque="Buque Echo"):
 
     b64 = _img_b64("assets/echo_formas_a3.png")
     # Calibración exacta sobre 2779 x 1773 px:
-    # Ppp (C.0) = 375, C.10 (⊗) = 1240 -> paso real entre cuadernas (0..20) = 89.1 px; Ppr (C.20) = 2157
-    x_ppp, x_pr = 375.0, 2157.0
+    # Ppp (C.0) = 373,5 y Ppr (C.20) = 2245,5: paso entre cuadernas de 93,6 px
+    x_ppp, x_pr = 373.5, 2245.5
     dx = (x_pr - x_ppp) / 20.0
-    x_mid = 1240.0
 
     # Generar las 21 cuadernas interactivas (0 a 20) + Cuaderna A
     st_lines = [
@@ -37,21 +36,24 @@ def render_plano_formas_completo(buque="Buque Echo"):
             tit, desc = f"Cuaderna de trazado nº {k}", f"Estación a {dist_m:.2f} m de Ppp • {banda}."
         st_lines.append(f'<line class="pf-l" data-t="{tit}" data-d="{desc}" x1="{xk:.1f}" y1="300" x2="{xk:.1f}" y2="960"/>')
 
-    # Líneas de agua (0 a 8) en Perfil Longitudinal y Caja de Cuadernas (y_base=530 -> y_8=362)
+    # Líneas de agua 0 a 9. La 7 es la flotación de verano (5,80 m), y entre el plano base y la 1
+    # hay media separación. La lámina está girada: la base baja de y=556,5 (x=190) a y=584 (x=2300)
+    def y_linea(z, x):
+        return 556.5 + 0.013 * (x - 190) - z * 100.0 / 5.80
+
     wl_lines = []
-    for w in range(9):
-        yw = 530.0 - w * 21.0
-        cal = w * 0.80
-        wl_lines.append(f'<line class="pf-w" data-t="Línea de Agua nº {w} (z = {cal:.2f} m)" data-d="Corte horizontal paralelo al plano base a {cal:.2f} m de altura." x1="210" y1="{yw:.1f}" x2="2250" y2="{yw:.1f}"/>')
-    wl_lines.append('<line class="pf-w" data-t="Flotación de Verano (Cv = 5,80 m)" data-d="Línea de máxima carga de verano (Calado = 5,80 m) marcada en el plano." x1="210" y1="378" x2="2320" y2="378"/>')
+    for w in range(10):
+        cal = max(0.0, (w - 0.5) * 5.80 / 6.5)
+        tit = f"Línea de Agua nº {w}" + (", flotación de verano" if w == 7 else ", plano base" if w == 0 else "")
+        wl_lines.append(f'<line class="pf-w" data-t="{tit} (z = {cal:.2f} m)" data-d="Corte horizontal paralelo al plano base a {cal:.2f} m de altura." x1="190" y1="{y_linea(cal, 190):.1f}" x2="2330" y2="{y_linea(cal, 2330):.1f}"/>')
 
     # Zonas principales del Plano de Formas (Caja de Cuadernas, Plano Horizontal, Diagonales y Características)
     zonas_svg = f"""
-    <rect class="pf-z" data-t="Caja de Cuadernas (Proyección Transversal)" data-d="A la derecha de ℄: cuadernas de proa (10 a 20). A la izquierda de ℄: cuadernas de popa (0 a 10)." x="1080" y="255" width="320" height="295" rx="6"/>
-    <path class="pf-z" data-t="Plano Horizontal — Líneas de Agua (0 a 8)" data-d="Proyección en planta de las intersecciones horizontales del casco (mitad de estribor con proa a la derecha)." d="M 240,765 Q 650,655 1240,655 Q 1850,655 2195,765 L 240,765 Z"/>
-    <path class="pf-z" data-t="Longitudinales (I, II, III, IV, V)" data-d="Intersecciones de planos verticales paralelos al diametral: curvas reales en el longitudinal y rectas en planta." d="M 190,695 L 365,695 L 365,775 L 190,775 Z"/>
-    <path class="pf-z" data-t="Vagras Planas o Diagonales (DI, DII)" data-d="Cortes oblicuos perpendiculares al pantoque abatidos debajo de la línea de crujía para comprobar el alisado de formas." d="M 375,775 Q 780,895 1240,895 Q 1750,895 2157,775 L 1750,865 Q 1240,875 780,865 Z"/>
-    <rect class="pf-z" data-t="Cuadro de Características Principales — Buque Tipo «E»" data-d="Epp: 110,00 m • Manga trazado: 17,30 m • Puntal cub. sup.: 8,90 m • Desplazamiento verano: 8.200 Tm • PM: 5.150 Tm • Cv: 5,80 m." x="1755" y="1060" width="540" height="270" rx="8"/>
+    <rect class="pf-z" data-t="Caja de Cuadernas (Proyección Transversal)" data-d="A la derecha de ℄: cuadernas de proa (10 a 20). A la izquierda de ℄: cuadernas de popa (0 a 10)." x="1160" y="318" width="310" height="268" rx="6"/>
+    <path class="pf-z" data-t="Plano Horizontal — Líneas de Agua (0 a 9)" data-d="Proyección en planta de las intersecciones horizontales del casco (mitad de estribor con proa a la derecha)." d="M 265,826 Q 330,740 560,697 Q 660,684 1140,690 Q 1500,694 1700,697 Q 1900,712 2040,745 Q 2230,800 2300,852 Z"/>
+    <path class="pf-z" data-t="Longitudinales (I, II, III, IV, V)" data-d="Intersecciones de planos verticales paralelos al diametral: curvas reales en el longitudinal y rectas en planta." d="M 2325,733 L 2465,738 L 2465,856 L 2325,848 Z"/>
+    <path class="pf-z" data-t="Vagras Planas o Diagonales (DI, DII)" data-d="Cortes oblicuos perpendiculares al pantoque abatidos debajo de la línea de crujía para comprobar el alisado de formas." d="M 270,828 L 380,828 Q 600,930 830,975 Q 1000,1000 1120,1002 L 1720,1009 Q 1950,995 2250,850 L 2268,853 Q 1960,1015 1720,1025 L 1120,1018 Q 760,995 560,935 Q 300,890 270,828 Z"/>
+    <rect class="pf-z" data-t="Cuadro de Características Principales — Buque Tipo «E»" data-d="Epp: 110,00 m • Manga trazado: 17,30 m • Puntal cub. sup.: 8,90 m • Desplazamiento verano: 8.200 Tm • PM: 5.150 Tm • Cv: 5,80 m." x="1840" y="1200" width="560" height="285" rx="8"/>
     """
 
     html = """<div style="font-family:'STIX Two Text',Georgia,serif;background:#FAFAFA;border:1px solid #CBD5E1;border-radius:12px;padding:14px;color:#1E293B;">

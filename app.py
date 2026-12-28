@@ -12,7 +12,7 @@ import os
 import pandas as pd
 import streamlit as st
 from core.calados import cargar_hidrostaticas, interpolar_ch, calcular_asiento_y_cm
-from core.estabilidad import calcular_calados_desde_carga, calcular_curva_gz, evaluar_criterio_imo
+from core.estabilidad import calcular_calados_desde_carga, CurvaGZ, evaluar_criterio_imo
 from core.graficos import dibujar_buque_flotando, dibujar_curvas_hidrostaticas, dibujar_curvas_kn_apendice, dibujar_curva_gz
 
 st.markdown("""
@@ -138,19 +138,23 @@ else:
         with c_in2:
             cpr = st.number_input("Calado Proa (Cpr) [m]:", min_value=1.0, max_value=puntal, value=round(c_verano - 0.25, 2), step=0.05)
 
-        cpm_aprox = (cpp + cpr) / 2.0
-        interp_asiento = interpolar_ch(df_ch, cpm_aprox)
-        res_calados = calcular_asiento_y_cm(cpp, cpr, epp, interp_asiento["XF"])
+        xf_medio = interpolar_ch(df_ch, (cpp + cpr) / 2.0)["XF"]
+        res_calados = calcular_asiento_y_cm(cpp, cpr, epp, xf_medio)
+        # Con el calado medio ya corregido por asiento se entra en las tablas
+        interp_asiento = interpolar_ch(df_ch, res_calados["Cm"])
 
         m1.metric("Asiento (A)", f"{res_calados['Asiento']:+.3f} m")
         m2.metric("Corrección CA", f"{res_calados['CA']:+.3f} m")
         m3.metric("Calado Cm", f"{res_calados['Cm']:.3f} m")
         m4.metric("Desplazamiento", f"{interp_asiento['Despl']:,.1f} Tm")
 
+        if interp_asiento["fuera_de_rango"]:
+            st.warning(f"El calado medio se sale de las tablas, que van de {df_ch['Cm'].min():.2f} a {df_ch['Cm'].max():.2f} m. El desplazamiento es el del límite de la tabla.")
+
         st.write("")
         renderizar_buque_svg(
-            buque, cpp, cpr, epp, puntal,
-            interp_asiento["XF"], interp_asiento["KC"]
+            buque, cpp, cpr, epp,
+            interp_asiento["XF"], interp_asiento["XC"], interp_asiento["KC"]
         )
 
     with tab3:
@@ -185,6 +189,13 @@ else:
         # 2. Calados finales con Mu y Asiento
         res_final = calcular_calados_desde_carga(despl_total, xg_final, df_ch, epp)
         gm_corr = res_final["KMT"] - kg_corr
+        yg_final = (df_editado["Peso_Actual_Tm"] * df_editado["YG_m"]).sum() / despl_total if despl_total > 0 else 0.0
+        curva_gz = CurvaGZ(despl_total, kg_corr, df_kn, res_final["KMT"], yg_final)
+
+        if res_final["Cm"] > c_verano + 0.005:
+            st.warning(f"El buque pasa del calado de verano: {res_final['Cm']:.2f} m sobre {c_verano:.2f} m.")
+        if res_final["fuera_de_rango"] or curva_gz.fuera_de_rango:
+            st.warning("Esta carga se sale de las tablas del libro: los resultados están extrapolados y no son fiables.")
 
         st.markdown("#### 1. Resultados de Flotabilidad y Calados Finales (vía Mu)")
         k1, k2, k3, k4, k5 = st.columns(5)
@@ -201,29 +212,34 @@ else:
         g3.metric("KG Corregido", f"{kg_corr:.3f} m")
         g4.metric("GM Corregido", f"{gm_corr:.3f} m")
 
-        # Cálculo de Escora Transversal por asimetría de tanques (Cap. 10)
-        mom_transv = (df_editado["Peso_Actual_Tm"] * df_editado["YG_m"]).sum()
-        yg_final = mom_transv / despl_total if despl_total > 0 else 0.0
-        escora_deg = math.degrees(math.atan(yg_final / gm_corr)) if gm_corr > 0 else 0.0
-        banda = "Estribor (Er)" if escora_deg > 0.01 else ("Babor (Br)" if escora_deg < -0.01 else "Adrizado")
+        # Escora de equilibrio: donde GZ se anula, también con GM negativo
+        lado = -1.0 if yg_final < 0 else 1.0
+        escora_deg = lado * curva_gz.equilibrio if curva_gz.equilibrio is not None else None
+        if escora_deg is None:
+            texto_escora = "sin ángulo de equilibrio: el buque zozobra"
+        elif abs(escora_deg) < 0.01:
+            texto_escora = "0.00°, adrizado"
+        elif abs(yg_final) < 5e-5:
+            texto_escora = f"{abs(escora_deg):.2f}° a una u otra banda, por GM negativo"
+        else:
+            texto_escora = f"{abs(escora_deg):.2f}° a **{'Estribor (Er)' if escora_deg > 0 else 'Babor (Br)'}**"
         col_eq1, col_eq2 = st.columns((1.1, 1.35))
         with col_eq1:
-            st.info(f"**Equilibrio Transversal (Vista desde Proa):**\n\n* **Posición ℄G:** {yg_final:+.3f} m\n* **GM Corregido:** {gm_corr:.3f} m\n* **Escora resultante:** {abs(escora_deg):.2f}° a **{banda}**")
+            st.info(f"**Equilibrio Transversal (Vista desde Proa):**\n\n* **Posición ℄G:** {yg_final:+.3f} m\n* **GM Corregido:** {gm_corr:.3f} m\n* **Escora resultante:** {texto_escora}")
         with col_eq2:
-            renderizar_vista_frontal_svg(buque, escora_deg, gm_corr, yg_final)
+            renderizar_vista_frontal_svg(buque, escora_deg if escora_deg is not None else lado * 75.0, gm_corr, yg_final)
 
-        renderizar_tanques_svg(
-            buque, df_editado, res_final["Cpp"], res_final["Cpr"], epp, manga, puntal, kg_corr
-        )
+        renderizar_tanques_svg(buque, df_editado)
 
         # 3. Curva de Estabilidad Estática GZ y Criterio IMO
         st.markdown("#### 2. Curva de Estabilidad Estática (GZ) y Criterio IMO (Cap. 12)")
-        df_gz = calcular_curva_gz(despl_total, kg_corr, df_kn)
-        criterio = evaluar_criterio_imo(df_gz, gm_corr)
+        df_gz = curva_gz.tabla()
+        criterio = evaluar_criterio_imo(curva_gz, gm_corr)
+        limite = f"{criterio['Limite']:.1f}".rstrip("0").rstrip(".").replace(".", ",")
 
         col_gz_graf, col_gz_imo = st.columns([1.4, 1])
         with col_gz_graf:
-            fig_gz = dibujar_curva_gz(df_gz, buque, gm_corr)
+            fig_gz = dibujar_curva_gz(curva_gz.tabla(1), buque, gm_corr, curva_gz.inundacion)
             st.plotly_chart(fig_gz, use_container_width=True, config={'displayModeBar': True})
 
         with col_gz_imo:
@@ -231,23 +247,26 @@ else:
             tabla_imo = pd.DataFrame({
                 "Criterio IMO": [
                     "Área bajo GZ (0° - 30°) ≥ 0,055 m·rad",
-                    "Área bajo GZ (0° - 40°) ≥ 0,090 m·rad",
-                    "Área bajo GZ (30° - 40°) ≥ 0,030 m·rad",
-                    "Brazo GZ máximo ≥ 0,20 m (en θ ≥ 25°)",
+                    f"Área bajo GZ (0° - {limite}°) ≥ 0,090 m·rad",
+                    f"Área bajo GZ (30° - {limite}°) ≥ 0,030 m·rad",
+                    "Brazo GZ ≥ 0,20 m (en θ ≥ 30°)",
+                    "Ángulo del GZ máximo ≥ 25°",
                     "Altura Metacéntrica GM₀ ≥ 0,15 m"
                 ],
                 "Valor Calculado": [
                     f"{criterio['Area_0_30']:.4f} m·rad",
                     f"{criterio['Area_0_40']:.4f} m·rad",
                     f"{criterio['Area_30_40']:.4f} m·rad",
-                    f"{criterio['GZ_max']:.3f} m (a {criterio['Ang_GZ_max']:.1f}°)",
+                    f"{criterio['GZ_30']:.3f} m",
+                    f"{criterio['Ang_GZ_max']:.1f}° ({criterio['GZ_max']:.3f} m)",
                     f"{criterio['GM_corr']:.3f} m"
                 ],
                 "Estado": [
                     "CUMPLE" if criterio["Cumple_0_30"] else "NO CUMPLE",
                     "CUMPLE" if criterio["Cumple_0_40"] else "NO CUMPLE",
                     "CUMPLE" if criterio["Cumple_30_40"] else "NO CUMPLE",
-                    "CUMPLE" if criterio["Cumple_GZ_max"] else "NO CUMPLE",
+                    "CUMPLE" if criterio["Cumple_GZ_30"] else "NO CUMPLE",
+                    "CUMPLE" if criterio["Cumple_Ang"] else "NO CUMPLE",
                     "CUMPLE" if criterio["Cumple_GM"] else "NO CUMPLE"
                 ]
             })
@@ -262,4 +281,10 @@ else:
     with tab5:
         renderizar_tab_formulario()
 
-    renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_tanques)
+    condicion = {
+        "Desplazamiento": f"{despl_total:,.1f} Tm", "Calado de popa": f"{res_final['Cpp']:.3f} m",
+        "Calado de proa": f"{res_final['Cpr']:.3f} m", "Asiento": f"{res_final['Asiento']:+.3f} m",
+        "KG corregido": f"{kg_corr:.3f} m", "GM corregido": f"{gm_corr:.3f} m",
+        "Escora": texto_escora.replace("*", ""),
+    }
+    renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_editado, condicion)

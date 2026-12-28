@@ -1,34 +1,49 @@
 import base64, os
 import streamlit.components.v1 as components
+from core.marco import AJUSTE
 
-def renderizar_buque_svg(buque, cpp, cpr, epp, puntal, xf, kc):
-    x_pp, x_pr, y_q = 120.0, 680.0, 215.0
-    l_px, x_mid = x_pr - x_pp, (x_pp + x_pr) / 2.0
-    es_echo = "Echo" in buque
-    u_pp, u_pr, v_cub, v_q = (0.068, 0.956, 0.505, 0.765) if es_echo else (0.085, 0.965, 0.525, 0.955)
+# Medidas sobre la lámina, en píxeles de 1.400 de ancho: alto, perpendiculares, quilla,
+# cubierta, metros de quilla a cubierta y borde superior del dibujo, sin el título
+LAMINA = {
+    "echo": (441.3, 90.0, 1336.0, 343.0, 237.0, 8.90, 47),
+    "sirius": (347.2, 103.0, 1350.0, 330.0, 207.0, 5.35, 12),
+}
 
-    w_img = l_px / (u_pr - u_pp)
-    h_img = w_img * (0.285 if es_echo else 0.255)
-    x_img, y_img = x_pp - u_pp * w_img, y_q - v_q * h_img
-    escala_y = ((v_q - v_cub) * h_img) / puntal
+def renderizar_buque_svg(buque, cpp, cpr, epp, xf, xc, kc):
+    nombre = "echo" if "Echo" in buque else "sirius"
+    alto, x_pp, x_pr, y_q, y_cub, puntal, y_sup = LAMINA[nombre]
+    px_m, x_mid = (y_q - y_cub) / puntal, (x_pp + x_pr) / 2.0
 
-    y_ap, y_ar, y_kc = y_q - cpp * escala_y, y_q - cpr * escala_y, y_q - kc * escala_y
-    x_xf = x_mid + (xf / epp) * l_px
+    def y_agua(x):
+        """La flotación pasa por Cpp en la perpendicular de popa y por Cpr en la de proa."""
+        return y_q - (cpp + (cpr - cpp) * (x - x_pp) / (x_pr - x_pp)) * px_m
 
-    ruta = os.path.join(os.path.dirname(__file__), "..", "assets", "echo_perfil.png" if es_echo else "sirius_perfil.png")
+    # En la lámina la popa queda a la izquierda, y ⊗F y ⊗C son positivos hacia popa
+    x_f, x_c = (x_mid - d / epp * (x_pr - x_pp) for d in (xf, xc))
+    y_izq, y_der, y_c, fondo = y_agua(0), y_agua(1400), y_q - kc * px_m, y_q + 26
+
+    ruta = os.path.join(os.path.dirname(__file__), "..", "assets", f"{nombre}_perfil.png")
     b64 = base64.b64encode(open(ruta, "rb").read()).decode()
 
     html = f"""<div style="font-family:sans-serif;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:8px;padding:10px;">
-    <svg viewBox="0 0 800 280" width="100%" height="270" xmlns="http://w3.org">
-      <rect width="800" height="280" fill="#FFF" rx="6"/>
-      <image href="data:image/png;base64,{b64}" x="{x_img:.1f}" y="{y_img:.1f}" width="{w_img:.1f}" height="{h_img:.1f}" preserveAspectRatio="none"/>
-      <polygon points="15,{y_ap:.1f} 785,{y_ar:.1f} 785,268 15,268" fill="#0086C3" fill-opacity="0.28"/>
-      <line x1="15" y1="{y_ap:.1f}" x2="785" y2="{y_ar:.1f}" stroke="#0086C3" stroke-width="2.5"/>
-      <circle cx="{x_mid:.1f}" cy="{y_kc:.1f}" r="4.5" fill="#FFD166" stroke="#1E2428"/>
-      <circle cx="{x_xf:.1f}" cy="{(y_ap+y_ar)/2:.1f}" r="4.5" fill="#0086C3" stroke="#FFF"/>
-      <rect x="18" y="{y_ap-11:.1f}" width="84" height="20" rx="4" fill="#0086C3"/>
-      <text x="60" y="{y_ap+3:.1f}" font-size="11" font-weight="bold" fill="#FFF" text-anchor="middle">Cpp: {cpp:.2f} m</text>
-      <rect x="698" y="{y_ar-11:.1f}" width="84" height="20" rx="4" fill="#0086C3"/>
-      <text x="740" y="{y_ar+3:.1f}" font-size="11" font-weight="bold" fill="#FFF" text-anchor="middle">Cpr: {cpr:.2f} m</text>
-    </svg></div>"""
-    components.html(html, height=300)
+    <svg viewBox="0 {y_sup - 8} 1400 {fondo + 52 - y_sup:.0f}" style="display:block;width:100%;max-height:330px;" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="sin-cotas"><rect x="0" y="{y_sup}" width="1400" height="{y_q + 4 - y_sup:.0f}"/></clipPath></defs>
+      <rect y="{y_sup - 8}" width="1400" height="{fondo + 52 - y_sup:.0f}" fill="#FFF" rx="8"/>
+      <image href="data:image/png;base64,{b64}" x="0" y="0" width="1400" height="{alto}" preserveAspectRatio="none" clip-path="url(#sin-cotas)"/>
+      <polygon points="0,{y_izq:.1f} 1400,{y_der:.1f} 1400,{fondo:.1f} 0,{fondo:.1f}" fill="#0086C3" fill-opacity="0.26"/>
+      <line x1="0" y1="{y_izq:.1f}" x2="1400" y2="{y_der:.1f}" stroke="#0086C3" stroke-width="3"/>
+      <line x1="{x_pp}" y1="{y_agua(x_pp):.1f}" x2="{x_pp}" y2="{y_q}" stroke="#0369A1" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="{x_pr}" y1="{y_agua(x_pr):.1f}" x2="{x_pr}" y2="{y_q}" stroke="#0369A1" stroke-width="2" stroke-dasharray="5,4"/>
+      <g font-size="17" font-weight="bold" stroke-width="2">
+        <circle cx="{x_c:.1f}" cy="{y_c:.1f}" r="7" fill="#0F766E" stroke="#FFF"/>
+        <text x="{x_c + 13:.1f}" y="{y_c + 6:.1f}" fill="#0F766E" stroke="#FFF" paint-order="stroke">C</text>
+        <circle cx="{x_f:.1f}" cy="{y_agua(x_f):.1f}" r="7" fill="#0369A1" stroke="#FFF"/>
+        <text x="{x_f - 13:.1f}" y="{y_agua(x_f) - 9:.1f}" fill="#0369A1" stroke="#FFF" paint-order="stroke" text-anchor="end">F</text>
+      </g>
+      <g font-size="20" font-weight="bold" fill="#0369A1">
+        <text x="16" y="{fondo + 29:.0f}">Cpp: {cpp:.2f} m</text>
+        <text x="700" y="{fondo + 29:.0f}" text-anchor="middle" font-size="16" font-weight="normal" fill="#475569">C, centro de carena · F, centro de flotación</text>
+        <text x="1384" y="{fondo + 29:.0f}" text-anchor="end">Cpr: {cpr:.2f} m</text>
+      </g>
+    </svg></div>{AJUSTE}"""
+    components.html(html, height=370)

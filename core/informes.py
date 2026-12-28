@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 from core.calados import interpolar_ch
 
-def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_tanques):
+def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_tanques, condicion):
     st.sidebar.markdown("---")
     st.sidebar.subheader("Exportar Memoria de Cálculo")
 
@@ -26,10 +26,11 @@ def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df
                 f"{manga:.2f} m", f"{puntal:.2f} m", f"{c_verano:.2f} m",
                 f"{float(hidro_v['Despl']):,.1f} Tm", f"{float(hidro_v['Tc']):.2f} Tm/cm",
                 f"{float(hidro_v['Mu']):.2f} Tm·m/cm",
-                f"{float(hidro_v['Despl'])/(4.0*float(hidro_v['Tc'])):.2f} cm"
+                f"{float(hidro_v['Despl'])/(40.0*float(hidro_v['Tc'])):.2f} cm"
             ]
         })
         df_resumen.to_excel(writer, sheet_name="Memoria_Tecnica", index=False)
+        pd.DataFrame({"Parámetro": list(condicion), "Valor": list(condicion.values())}).to_excel(writer, sheet_name="Condicion_Actual", index=False)
         df_ch.to_excel(writer, sheet_name="Curvas_Hidrostaticas", index=False)
         df_tanques.to_excel(writer, sheet_name="Capacidades_Tanques", index=False)
 
@@ -42,6 +43,8 @@ def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df
     )
 
     # 2. Generar Ficha Técnica HTML imprimible (Guardar como PDF con Cmd+P)
+    filas = list(condicion.items())
+    filas_condicion = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in filas)
     html_informe = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Informe {buque}</title>
 <style>
@@ -58,13 +61,15 @@ def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df
     <tr><td>Eslora entre Perpendiculares (Epp)</td><td>{epp:.2f} m</td><td>Desplazamiento Verano (Δ)</td><td>{float(hidro_v['Despl']):,.1f} Tm</td></tr>
     <tr><td>Manga (M)</td><td>{manga:.2f} m</td><td>Toneladas por cm (Tc)</td><td>{float(hidro_v['Tc']):.2f} Tm/cm</td></tr>
     <tr><td>Puntal (D)</td><td>{puntal:.2f} m</td><td>Momento Unitario (Mu)</td><td>{float(hidro_v['Mu']):.2f} Tm·m/cm</td></tr>
-    <tr><td>Calado de Verano (Cv)</td><td>{c_verano:.2f} m</td><td>Permiso Agua Dulce (PAD)</td><td>{float(hidro_v['Despl'])/(4.0*float(hidro_v['Tc'])):.2f} cm</td></tr>
+    <tr><td>Calado de Verano (Cv)</td><td>{c_verano:.2f} m</td><td>Permiso Agua Dulce (PAD)</td><td>{float(hidro_v['Despl'])/(40.0*float(hidro_v['Tc'])):.2f} cm</td></tr>
   </table>
-  <p style="margin-top:20px; font-size:0.85rem; color:#64748B;">Consejo: Pulsa Cmd + P (Mac) para guardar esta ficha directamente como documento PDF.</p>
+  <h2>Condición de carga actual</h2>
+  <table><tr><th>Dato</th><th>Valor</th></tr>{filas_condicion}</table>
+  <p style="margin-top:20px; font-size:0.85rem; color:#64748B;">Consejo: Ábrela en el navegador y pulsa Ctrl + P (Cmd + P en Mac) para guardar esta ficha directamente como documento PDF.</p>
 </body></html>"""
 
     st.sidebar.download_button(
-        label="Descargar Ficha PDF / Imprimible",
+        label="Descargar Ficha para imprimir (.html)",
         data=html_informe.encode("utf-8"),
         file_name=f"Ficha_Tecnica_{buque.replace(' ', '_')}.html",
         mime="text/html",

@@ -25,7 +25,7 @@ def render_despejes_inversos():
     with st.expander("2. Despejar Peso (p) o Distancia Longitudinal (dx) para una Alteración Objetivo (a)"):
         st.latex(r"p \cdot d_x = a_{\text{cm}} \cdot M_u \implies p = \frac{a_{\text{cm}} \cdot M_u}{d_x} \quad | \quad d_x = \frac{a_{\text{cm}} \cdot M_u}{p}")
         c1, c2 = st.columns(2)
-        mu = c1.number_input("Momento Unitario Mu (Tm·m/cm):", 1.0, 2000.0, 110.2, 0.1, key="inv_alt_mu")
+        mu = c1.number_input("Momento Unitario Mu (Tm·m/cm):", 1.0, 2000.0, 105.5, 0.1, key="inv_alt_mu")
         alt_cm = c2.number_input("Alteración deseada a (cm) [+Apopante / -Aproante]:", -500.0, 500.0, 25.0, 1.0, key="inv_alt_a")
 
         mom_l_req = alt_cm * mu

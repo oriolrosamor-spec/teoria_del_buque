@@ -153,10 +153,11 @@ def dibujar_curvas_kn_apendice(df_kn: pd.DataFrame, despl_actual: float, buque: 
     fig.update_layout(title=f"Curvas de Brazos KN — {buque} (Apéndice I)", xaxis_title="Desplazamiento [Tm]", yaxis_title="Brazos KN [m]", plot_bgcolor="#F2F0EC", height=340, margin=dict(l=45, r=20, t=55, b=40), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
     return fig
 
-def dibujar_curva_gz(df_gz: pd.DataFrame, buque: str, gm_corr: float):
+def dibujar_curva_gz(df_gz: pd.DataFrame, buque: str, gm_corr: float, inundacion: float):
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=df_gz["Escora_deg"], y=df_gz["GZ_m"], mode="lines+markers", fill="tozeroy", fillcolor="rgba(0, 134, 195, 0.20)", line=dict(color="#0086C3", width=3, shape="spline"), marker=dict(size=8, color="#414B50"), name="Brazo Adrizante GZ [m]"))
+    fig.add_trace(go.Scatter(x=df_gz["Escora_deg"], y=df_gz["GZ_m"], mode="lines", fill="tozeroy", fillcolor="rgba(0, 134, 195, 0.20)", line=dict(color="#0086C3", width=3), name="Brazo Adrizante GZ [m]"))
     fig.add_trace(go.Scatter(x=list((0, 57.3)), y=list((0, gm_corr)), mode="lines", line=dict(color="#D9534F", width=1.8, dash="dash"), name=f"Tangente inicial (GM = {gm_corr:.2f} m)"))
     fig.add_hline(y=0, line_color="#2C3539", line_width=1.5)
-    fig.update_layout(title=f"Curva de Estabilidad Estática GZ — {buque}", xaxis_title="Ángulo de Escora θ [grados]", yaxis_title="Brazo Adrizante GZ [m]", xaxis=dict(tickmode="linear", tick0=0, dtick=10, range=(0, 80)), plot_bgcolor="#F7F9FA", height=390, margin=dict(l=40, r=40, t=50, b=40), legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
+    fig.add_vline(x=inundacion, line_dash="dot", line_color="#0369A1", line_width=1.6, annotation_text=f"Inundación {inundacion:.1f}°", annotation_position="bottom right")
+    fig.update_layout(title=f"Curva de Estabilidad Estática GZ — {buque}", xaxis_title="Ángulo de Escora θ [grados]", yaxis_title="Brazo Adrizante GZ [m]", xaxis=dict(tickmode="linear", tick0=0, dtick=10, range=(0, 90)), yaxis=dict(range=(max(float(df_gz["GZ_m"].min()), -0.6) * 1.1, max(float(df_gz["GZ_m"].max()), 0.1) * 1.15)), plot_bgcolor="#F7F9FA", height=390, margin=dict(l=40, r=40, t=50, b=40), legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0))
     return fig

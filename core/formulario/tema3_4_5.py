@@ -49,12 +49,12 @@ def render_tema_3_4_5():
         r2.metric("Arqueo Neto (NT)", f"{int(nt):,}", f"K2 = {k2:.5f} | K3 = {k3:.4f}")
 
     with st.expander("Fórmulas (5.1) a (5.4) — Líneas de Máxima Carga (PAD, T, I, ANI)"):
-        st.latex(r"PAD = \frac{\Delta}{4 \cdot T_c} \ (\text{cm}) \qquad \Delta C_{T/I} = \frac{C_v}{48} \qquad C_{ANI} = C_I - 0,05\text{ m}")
+        st.latex(r"PAD = \frac{\Delta}{40 \cdot T_c} \ (\text{cm}) \qquad \Delta C_{T/I} = \frac{C_v}{48} \qquad C_{ANI} = C_I - 0,05\text{ m}")
         c1, c2, c3 = st.columns(3)
         cv = c1.number_input("Calado de Verano Cv (m):", 0.5, 30.0, 5.80, 0.01, key="t5_cv")
         desp = c2.number_input("Desplazamiento Verano Δ (Tm):", 10.0, 5e5, 8200.0, 10.0, key="t5_desp")
-        tc = c3.number_input("Tc Verano (Tm/cm):", 0.5, 200.0, 15.94, 0.01, key="t5_tc")
-        pad_m = (desp / (4.0 * tc)) / 100.0
+        tc = c3.number_input("Tc Verano (Tm/cm):", 0.5, 200.0, 15.79, 0.01, key="t5_tc")
+        pad_m = (desp / (40.0 * tc)) / 100.0
         d_ti = cv / 48.0
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Dulce (D)", f"{cv + pad_m:.3f} m", f"PAD: +{pad_m*100:.1f} cm")
