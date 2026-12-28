@@ -27,13 +27,13 @@ function mar(){
   const yb=x=>Y(c.Cpp+(c.Cpr-c.Cpp)*(x-P.pp)/(P.pr-P.pp)),L=[],R=[];
   const T={};B.t.forEach((t,i)=>{if(t[8])(T[t[8].join()]??=[]).push(i)});let n=0;
   for(const q in T){const ii=T[q],p=B.t[ii[0]][8],ys=p.length==4?[p[1],p[3]]:p.filter((_,i)=>i%2),a=Math.min(...ys),z=Math.max(...ys),M=ii.reduce((s,i)=>s+B.t[i][3],0),niv={};ii.forEach(i=>{const q=colT(B.t[i]);niv[q]=(niv[q]||0)+S.p[c.b][i]/M});
-    let y=z;L.push(`<clipPath id="k${n}"><polygon points="${ptos(p)}"/></clipPath>`);for(const q in niv){const h=(z-a)*niv[q];y-=h;if(h>0)L.push(`<rect x="0" y="${F1(y)}" width="1400" height="${F1(h)}" fill="${q}" opacity=".62" clip-path="url(#k${n})"/>`)}n++;
+    let y=z;L.push(`<clipPath id="k${n}"><polygon points="${ptos(p)}"/></clipPath><polygon points="${ptos(p)}" fill="#fff"/>`);for(const q in niv){const h=(z-a)*niv[q];y-=h;if(h>0)L.push(`<rect x="0" y="${F1(y)}" width="1400" height="${F1(h)}" fill="${q}" opacity=".62" clip-path="url(#k${n})"/>`)}n++;
     R.push(`<polygon class="t" data-k="${ii}" points="${ptos(p)}"${S.sel&&ii.includes(S.sel[0])?` style="stroke:#0F172A;stroke-width:${2*k}"`:''}><title>${esc(ii.map(i=>`${B.t[i][0]}: ${n1(S.p[c.b][i])} de ${n1(B.t[i][3])} t`).join('\n'))}</title></polygon>`)}
   const pt=(x,z,s,col,arr=0)=>{const X=xm-x*sc,y=Y(z);return`<circle cx="${F1(X)}" cy="${F1(y)}" r="${F1(4.5*k)}" fill="${col}" stroke="#fff" stroke-width="${F1(1.5*k)}"/><text x="${F1(X+(arr<0?-7:7)*k)}" y="${F1(y+5*k)}" fill="${col}" text-anchor="${arr<0?'end':'start'}" style="paint-order:stroke;stroke:#fff;stroke-width:${3*k}px;font-size:${F1(fs*1.1)}px">${s}</text>`};
   const by=y0+H-fs*.65,m=(x,a,t)=>`<text x="${x}" y="${F1(by)}" text-anchor="${a}" fill="#fff" font-size="${F1(fs*1.25)}">${t}</text>`,yv=Y(B.Cv);
   const v=$('v-mar');v.setAttribute('viewBox',`-20 ${y0} 1440 ${F1(H)}`);v.style.fontSize=F1(fs)+'px';
-  v.innerHTML=`<image href="${P.f}" x="0" y="0" width="1400" height="${P.h}" style="clip-path:inset(0 0 ${P.h-P.y1}px 0)"/>${L.join('')}
-  <polygon class="agua" points="-3000,${F1(yb(-3000))} 4400,${F1(yb(4400))} 4400,${y0+H+5} -3000,${y0+H+5}" fill="#7CC5EA" opacity=".5" style="mix-blend-mode:multiply"/>
+  v.innerHTML=`<polygon class="agua" points="-3000,${F1(yb(-3000))} 4400,${F1(yb(4400))} 4400,${y0+H+5} -3000,${y0+H+5}" fill="#7CC5EA" opacity=".5"/>${L.join('')}
+  <image href="${P.f}" x="0" y="0" width="1400" height="${P.h}" style="clip-path:inset(0 0 ${P.h-P.y1}px 0);mix-blend-mode:multiply"/>
   <rect x="-3000" y="${F1(y0+H-pie*.62)}" width="7400" height="${F1(pie)}" fill="#0369A1"/>
   <line x1="-3000" y1="${F1(yb(-3000))}" x2="4400" y2="${F1(yb(4400))}" stroke="#0369A1" stroke-width="${F1(1.8*k)}"/>
   <path d="M${P.pp} ${F1(yv)}H${P.pr}" stroke="#B91C1C" stroke-width="${F1(1.2*k)}" stroke-dasharray="${8*k} ${5*k}"/>

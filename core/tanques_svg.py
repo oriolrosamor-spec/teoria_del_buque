@@ -4,9 +4,10 @@ import streamlit.components.v1 as components
 from core.contornos import ECHO_PERFIL, ECHO_PLANTA, SIRIUS_PERFIL, SIRIUS_PLANTA
 from core.marco import AJUSTE
 
+# Carga en tonos cálidos, aguas en azules y aceites en grises
 COLORES_TIPO = {
-    "Combustible": "#B7791F", "Lubricante": "#78716C", "Agua dulce": "#0EA5E9",
-    "Bodegas": "#16A34A", "Entrepuentes": "#C2CC1A", "Lastre": "#1D4ED8",
+    "Combustible": "#3F3F46", "Lubricante": "#8A8580", "Agua dulce": "#22A7D0",
+    "Bodegas": "#CF5C3C", "Entrepuentes": "#F2B84B", "Lastre": "#1D4ED8",
 }
 
 # Lámina, alto y ajuste (x0, kx, y0, ky) de los contornos a un ancho de 1.400

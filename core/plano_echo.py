@@ -15,11 +15,11 @@ def render_plano_echo():
 <style>
   .hz { fill: rgba(255,255,255,0.01); stroke: rgba(255,255,255,0.01); cursor: pointer; transition: all 0.14s ease; }
   .hz-agua:hover  { fill: rgba(2,132,199,0.34);  stroke: #0284C7; stroke-width: 3.5px; }
-  .hz-comb:hover  { fill: rgba(217,119,6,0.38);  stroke: #D97706; stroke-width: 3.5px; }
-  .hz-carga:hover { fill: rgba(16,185,129,0.32); stroke: #059669; stroke-width: 3.5px; }
-  .hz-ent:hover   { fill: rgba(194,204,26,0.42); stroke: #8A9212; stroke-width: 3.5px; }
+  .hz-comb:hover  { fill: rgba(63,63,70,0.38);  stroke: #3F3F46; stroke-width: 3.5px; }
+  .hz-carga:hover { fill: rgba(207,92,60,0.32); stroke: #A8452A; stroke-width: 3.5px; }
+  .hz-ent:hover   { fill: rgba(242,184,75,0.42); stroke: #B07A14; stroke-width: 3.5px; }
   .hz-maq:hover   { fill: rgba(99,102,241,0.28); stroke: #4F46E5; stroke-width: 3.5px; }
-  .hz-sala:hover  { fill: rgba(225,29,72,0.28);  stroke: #E11D48; stroke-width: 3.5px; }
+  .hz-sala:hover  { fill: rgba(15,118,110,0.28);  stroke: #0F766E; stroke-width: 3.5px; }
   #echo-tip { position:fixed; display:none; pointer-events:none; z-index:9999; background:rgba(255,255,255,0.92); backdrop-filter:blur(6px); color:#0F172A; padding:6px 10px; border-radius:7px; max-width:240px; box-shadow:0 4px 14px rgba(15,23,42,0.16); border:1px solid #CBD5E1; border-left:3.5px solid #0284C7; font-size:11px; line-height:1.35; }
 </style>
 <svg viewBox="0 0 1986 626" style="display:block;width:100%;" xmlns="http://www.w3.org/2000/svg">
@@ -80,11 +80,11 @@ def render_plano_echo():
 </svg>
 <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;font-weight:700;color:#334155;">
   <span><span style="display:inline-block;width:11px;height:11px;background:rgba(2,132,199,0.45);border:1.5px solid #0284C7;border-radius:2px;margin-right:5px;"></span>Lastre y Agua Dulce (1–10)</span>
-  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(217,119,6,0.45);border:1.5px solid #D97706;border-radius:2px;margin-right:5px;"></span>Combustible FO/DO (11–16)</span>
-  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(16,185,129,0.40);border:1.5px solid #059669;border-radius:2px;margin-right:5px;"></span>Bodegas (1–3)</span>
-  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(194,204,26,0.55);border:1.5px solid #8A9212;border-radius:2px;margin-right:5px;"></span>Entrepuentes (1–3)</span>
+  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(63,63,70,0.45);border:1.5px solid #3F3F46;border-radius:2px;margin-right:5px;"></span>Combustible FO/DO (11–16)</span>
+  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(207,92,60,0.40);border:1.5px solid #A8452A;border-radius:2px;margin-right:5px;"></span>Bodegas (1–3)</span>
+  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(242,184,75,0.55);border:1.5px solid #B07A14;border-radius:2px;margin-right:5px;"></span>Entrepuentes (1–3)</span>
   <span><span style="display:inline-block;width:11px;height:11px;background:rgba(99,102,241,0.38);border:1.5px solid #4F46E5;border-radius:2px;margin-right:5px;"></span>Pañoles</span>
-  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(225,29,72,0.38);border:1.5px solid #E11D48;border-radius:2px;margin-right:5px;"></span>Cámara de Máquinas</span>
+  <span><span style="display:inline-block;width:11px;height:11px;background:rgba(15,118,110,0.38);border:1.5px solid #0F766E;border-radius:2px;margin-right:5px;"></span>Cámara de Máquinas</span>
 </div>
 <div id="echo-tip"></div>
 <script>

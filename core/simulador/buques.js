@@ -73,7 +73,7 @@ sirius:{n:'Sirius',tipo:'Buque de carga «Sirius»',E:50.9,M:9.5,P:5.35,Cv:4.2,D
  ['Tanque 5, babor','L',12.7,13.04,.42,9.13,-2.6,20.74,[390,308,592,330],[402,117,440,107,485,97,529,91,573,88,609,86.5,609,151,402,151]],
  ['Tanque 5, estribor','L',12.7,13.04,.42,9.13,2.6,20.74,[390,308,592,330],[402,239,609,239,609,304,529,302,485,297.5,440,288.5,402,278.5]]]}
 };
-const GRUPOS={G:['Combustible','#A16207'],U:['Lubricante','#78716C'],A:['Agua dulce','#0EA5E9'],V:['Tripulación y consumos','#64748B'],C:['Carga','#16A34A'],L:['Agua de lastre','#1D4ED8']};
+const GRUPOS={G:['Combustible','#3F3F46'],U:['Lubricante','#8A8580'],A:['Agua dulce','#22A7D0'],V:['Tripulación y consumos','#64748B'],C:['Carga','#CF5C3C'],L:['Agua de lastre','#1D4ED8']};
 /* Un color por magnitud: el mismo en los capítulos, las tablas y el simulador */
 const COL={agua:'#0369A1',carena:'#0F766E',g:'#B45309',m:'#6D28D9',gz:'#8B1E24',t:'#0F172A',s:'#475569'};
 const MAG={ // clave: [símbolo, nombre, unidad, decimales, color, escala en la lámina {echo,sirius} por cm, origen cm]
@@ -88,4 +88,4 @@ const MAG={ // clave: [símbolo, nombre, unidad, decimales, color, escala en la 
  XF:['⊗F','Centro de flotación desde la maestra','m',2,COL.agua,{echo:.25,sirius:.2},{echo:35,sirius:90}],
  SF:['Sf','Superficie de flotación','m²',0,COL.agua,{echo:100,sirius:15}],
  Sm:['Sm','Superficie sumergida de la maestra','m²',1,COL.agua,{echo:5,sirius:2.5}]};
-const colT=t=>t[0].startsWith('Entrepuente')?'#C2CC1A':GRUPOS[t[1]][1]; // los entrepuentes, aparte de las bodegas
+const colT=t=>t[0].startsWith('Entrepuente')?'#F2B84B':GRUPOS[t[1]][1]; // los entrepuentes, aparte de las bodegas
