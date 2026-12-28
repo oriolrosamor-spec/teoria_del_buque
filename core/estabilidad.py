@@ -1,16 +1,28 @@
 import numpy as np
 import pandas as pd
-from scipy.interpolate import CubicSpline, interp1d
+from scipy.interpolate import CubicSpline, PchipInterpolator
+from scipy.optimize import brentq
+
+
+def interpolar(x, y, v):
+    """Interpolación cúbica monótona; fuera de la tabla sigue recta."""
+    if x[0] <= v <= x[-1]:
+        return float(PchipInterpolator(x, y)(v))
+    a, b = (0, 1) if v < x[0] else (-2, -1)
+    return float(y[a] + (y[b] - y[a]) * (v - x[a]) / (x[b] - x[a]))
+
+
+def _calado(despl, calados, desplazamientos):
+    if desplazamientos[0] < despl < desplazamientos[-1]:
+        curva = PchipInterpolator(calados, desplazamientos)
+        return float(brentq(lambda c: curva(c) - despl, calados[0], calados[-1]))
+    return interpolar(desplazamientos, calados, despl)
 
 
 def calcular_calados_desde_carga(despl: float, xg: float, df_ch: pd.DataFrame, epp: float) -> dict:
-    f_cm = interp1d(df_ch["Despl"].values, df_ch["Cm"].values, kind="linear", fill_value="extrapolate")
-    cm = float(f_cm(despl))
-
-    hidro = {}
-    for col in ("Tc", "Mu", "XF", "XC", "KC", "KMT"):
-        f_col = interp1d(df_ch["Cm"].values, df_ch[col].values, kind="linear", fill_value="extrapolate")
-        hidro[col] = float(f_col(cm))
+    calados, desplazamientos = df_ch["Cm"].values, df_ch["Despl"].values
+    cm = _calado(despl, calados, desplazamientos)
+    hidro = {col: interpolar(calados, df_ch[col].values, cm) for col in ("Tc", "Mu", "XF", "XC", "KC", "KMT")}
 
     # A = D (⊗G − ⊗C) / Mu, con Mu en Tm·m por centímetro
     asiento = despl * (xg - hidro["XC"]) / (100.0 * hidro["Mu"])

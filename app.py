@@ -1,6 +1,6 @@
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
-from core.simulador_web import renderizar_simulador
+from core.simulador_web import renderizar_lamina_curvas, renderizar_simulador
 from core.informes import renderizar_exportador_sidebar
 from core.formulario import renderizar_tab_formulario
 from core.densidad_rio import renderizar_tab_densidad_rio
@@ -136,6 +136,7 @@ else:
         render_plano_formas_completo(buque)
 
     with tab_abaco:
+        renderizar_lamina_curvas(buque)
         if "Echo" in buque:
             from core.curvas_echo_a3 import render_curvas_echo_a3
             render_curvas_echo_a3()

@@ -3,11 +3,12 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#
 var num=window.num=s=>{s=String(s).trim().replace('−','-').replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return s===''?NaN:+s};
 const ver=v=>String(+(+v).toFixed(4)).replace('.',','); // número para una casilla
 const SEC=[['carga','Carga'],['calados','Calados'],['estabilidad','Estabilidad'],['tablas','Tablas'],['planos','Planos'],['rio','Río y mar'],['formulario','Formulario'],['informe','Informe'],['cambios','Datos y colores']];
+const SOLO=window.SOLO;if(SOLO)document.body.classList.add('solo');
 const PRE={rosca:['En rosca',()=>0],lastre:['En lastre',t=>t[1]=='C'?0:1],verano:['Plena carga, verano',t=>t[1]=='L'?0:1],llegada:['Llegada, consumos al 10 %',t=>t[1]=='L'?0:t[1]=='C'?1:t[1]=='V'&&t[0].startsWith('Trip')?1:.1]};
 const lleno=(b,k)=>BUQUES[b].t.map(t=>+(t[3]*PRE[k][1](t)).toFixed(3));
 const NUEVO=()=>({b:'echo',src:'carga',dens:1.025,p:{echo:lleno('echo','verano'),sirius:lleno('sirius','verano')},x:{echo:{},sirius:{}},c:{echo:{pp:6,pr:5.5},sirius:{pp:4.2,pr:3.9}},te:20,tc:null,paso:.1,off:['Sm','SF','KML'],cv:['D'],cn:'D',bk:'D',bv:null,cap:'',cu:10,la:7,r:{},f:{},ft:'1',fb:'',sel:null,z:{}});
 let S=NUEVO(),antes=[],c;
-const guarda=()=>{try{localStorage.setItem('simulador-calados',JSON.stringify(S))}catch{}};
+const guarda=()=>{if(!SOLO)try{localStorage.setItem('simulador-calados',JSON.stringify(S))}catch{}};
 const kv=(f)=>`<table class="kv"><tbody>${f.map(([t,v,k,g])=>`<tr${g?' class="g"':''}><td>${t}</td><td><b style="color:${k||'inherit'}">${v}</b></td></tr>`).join('')}</tbody></table>`;
 const pone=(i,h)=>{const e=$(i);if(e._h!==h){e.innerHTML=h;e._h=h}};
 const segm=(i,ops,v)=>pone(i,ops.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==v}">${t}</button>`).join(''));
@@ -111,45 +112,107 @@ function tablas(){const b=c.b,T=TABLAS[b].h,C=TC(),h=hidro(b,C,S.dens),K=Object.
   /* buscador inverso */
   if($('busca')._b!==1){$('busca')._b=1;$('busca').innerHTML=`<label>Curva<select id="bk">${K.map(k=>`<option value="${k}">${MAG[k][0].replace(/<.*?>/g,'')}, ${MAG[k][1].toLowerCase()}</option>`).join('')}</select></label><label>Valor<input id="bv" inputmode="decimal" autocomplete="off"></label>`;$('bk').onchange=e=>{S.bk=e.target.value;S.bv=null;pinta()};alEscribir.bv=q=>S.bv=isFinite(q)?q:null}
   const m=MAG[S.bk];$('bk').value=S.bk;const val=S.bv??h[S.bk];if(document.activeElement!==$('bv'))$('bv').value=ver(+val.toFixed(m[3]+1));
-  const dn=['D','Tc','Mu'].includes(S.bk)?S.dens/1.025:1,vv=val/dn,sol=[];T.C.forEach((q,i)=>{if(!i)return;const a=T[S.bk][i-1],z=T[S.bk][i];if((a-vv)*(z-vv)<=0&&a!=z&&(z!=vv||i==T.C.length-1))sol.push(T.C[i-1]+(vv-a)/(z-a)*(q-T.C[i-1]))});
+  const dn=['D','Tc','Mu'].includes(S.bk)?S.dens/1.025:1,vv=val/dn,sol=[];T.C.forEach((q,i)=>{if(!i)return;const a=T[S.bk][i-1],z=T[S.bk][i];if((a-vv)*(z-vv)<=0&&a!=z&&(z!=vv||i==T.C.length-1))sol.push(raiz(C=>suave(T.C,T[S.bk],C)-vv,T.C[i-1],q))});
   const rg=T[S.bk].map(q=>q*dn);pone('r-busca',sol.length?kv(sol.map((q,i)=>[(sol.length>1?`Calado ${i+1} de ${sol.length}`:'Calado')+` con ${m[0]} = ${nd(val,m[3])} ${m[2]}`,n3(q)+' m',COL.agua,1])):`<p class="nota">Ese valor no aparece en la curva, que va de ${nd(Math.min(...rg),m[3])} a ${nd(Math.max(...rg),m[3])} ${m[2]}.</p>`);
   segm('paso',[[.01,'cada 1 cm'],[.05,'cada 5 cm'],[.1,'cada 10 cm']],S.paso);
   const n=30,p=S.paso,i0=Math.round(C/p),ks=['D','Tc','Mu','KC','KM','KML','XC','XF'],cab=`<tr><th>Calado</th>${ks.map(k=>`<th style="color:${CURVA[k]}">${MAG[k][0]}</th>`).join('')}</tr>`;let f='';
   for(let i=i0-n;i<=i0+n;i++){const q=i*p;if(q<A-1e-9||q>Z+1e-9)continue;const e=hidro(b,q,S.dens);f+=`<tr${i==i0?' class="on"':''}><td><b>${n2(q)}</b></td>${ks.map(k=>`<td>${nd(e[k],MAG[k][3])}</td>`).join('')}</tr>`}
   const L=$('r-larga'),k0=[b,i0,p].join();pone('r-larga',`<table>${cab}${f}</table>`);if(L._k!==k0){L._k=k0;const o=L.querySelector('.on');if(o)L.scrollTop=o.offsetTop-L.clientHeight/2}
-  buscaCurvas();lamina('cu');etiqueta()}
+  buscaCurvas();$('cu-esc').textContent=S.esc?'Ver la lámina nueva':'Ver el escaneo del libro';lamina('cu');etiqueta()}
 
-/* buscador de curvas: cada una con su color, desde el nombre o desde la propia lámina */
-const CLAVE={KMT:'KM',CML:'KML',C:'XC',F:'XF'},trazo=()=>Object.entries(TABLAS[c.b].tr).map(([k,p])=>[CLAVE[k]||k,p,k]);
+/* ---- lámina nueva: se dibuja con las tablas y se mueve como un mapa ---- */
+const LAM={echo:{X:53,C0:2,C1:7.2,e:5,ej:35,t:200},sirius:{X:97,C0:0,C1:4.6,e:10,ej:90,t:20}}; // ancho en cm, calados, cm por metro, ordenada de la maestra, toneladas por cm
+const CLAVE={KMT:'KM',CML:'KML',C:'XC',F:'XF'},nueva=()=>!S.esc;
+const listaCurvas=()=>{const T=TABLAS[c.b],L=Object.keys(T.tr).map(k=>[CLAVE[k]||k,k]);if(nueva())for(const k in COEF)if(!T.tr[k])L.push([k,k]);return L.sort((a,b)=>ORDEN.indexOf(a[0])-ORDEN.indexOf(b[0]))},ORDEN=Object.keys(CURVA);
 const llano=x=>x.replace(/<.*?>/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const datoCurva=(k,o)=>{const C=TC(),h=hidro(c.b,C,S.dens);if(k=='Corr'){const v=Math.abs(h.Tc*h.XF/c.B.E);return{s:'Corr',n:NOTAS.Corr[0],v:n3(v),u:'t por cm',cm:v*1.025/S.dens/.05}}if(COEF[k])return{s:k,n:COEF[k][0],v:n3(h[COEF[k][1]]),u:'',cm:h[COEF[k][1]]/.02};const m=MAG[k];
-  if(o=='CML')return{s:'CML',n:'Radio metacéntrico longitudinal',v:n1(h.KML-h.KC),u:'m',cm:(h.KML-h.KC)/6};
-  const g=m[6],u=['D','Tc','Mu'].includes(k)?h[k]*1.025/S.dens:h[k];return{s:m[0],n:m[1],v:g?sg(h[k],m[3]):nd(h[k],m[3]),u:m[2],cm:g?g[c.b]-h[k]/m[5][c.b]:u/m[5][c.b]}};
+/* dónde cae cada curva, en cm de lámina. h, siempre en agua salada */
+const cmCurva=(k,o,h)=>{const b=c.b,B=c.B;if(k=='Corr')return Math.abs(h.Tc*h.XF/B.E)/.05;if(COEF[k])return b=='echo'?h[k]/.02:60+10*h[COEF[k][1]];if(o=='CML')return(h.KML-h.KC)/6;const m=MAG[k],g=m[6];return g?g[b]-h[k]/m[5][b]:h[k]/m[5][b]};
+const datoCurva=(k,o,C=TC())=>{const h=hidro(c.b,C,S.dens),cm=cmCurva(k,o,hidro(c.b,C)),r=(s,n,v,u)=>({s,n,v,u,cm});
+  if(k=='Corr')return r('Corr',NOTAS.Corr[0],n3(Math.abs(h.Tc*h.XF/c.B.E)),'t por cm');if(COEF[k])return r(k,COEF[k][0],n3(h[k]??h[COEF[k][1]]),'');if(o=='CML')return r('CML','Radio metacéntrico longitudinal',n1(h.KML-h.KC),'m');
+  const m=MAG[k];return r(m[0],m[1],m[6]?sg(h[k],m[3]):nd(h[k],m[3]),m[2])};
+const escalaDe=(k,o)=>{const b=c.b,f=v=>String(v).replace('.',',');if(k=='Corr')return'1 cm = 0,05 t';if(COEF[k])return b=='echo'?'1 cm = 0,02':'1 cm = 0,1';if(o=='CML')return'1 cm = 6 m';return`1 cm = ${f(MAG[k][5][b])} ${MAG[k][2]}`};
 const enciende=k=>{const on=S.cv.includes(k);S.cv=on?S.cv.filter(q=>q!=k):[...S.cv,k];S.cn=on?(S.cn==k?null:S.cn):k;pinta()};
+const halladas=()=>{const q=llano($('cq').value).trim(),L=listaCurvas();if(!q)return L;
+  const p=([k,o])=>{const d=datoCurva(k,o),x=llano(d.s);return x==q||k.toLowerCase()==q?0:x.startsWith(q)?1:llano(d.n+' '+ALIAS[k]).includes(q)?2:9};return L.map(l=>[p(l),l]).filter(l=>l[0]<9).sort((a,b)=>a[0]-b[0]).map(l=>l[1])};
+function buscaCurvas(){const L=halladas(),on=listaCurvas().filter(q=>S.cv.includes(q[0])).sort((a,b)=>S.cv.indexOf(a[0])-S.cv.indexOf(b[0]));
+  pone('cu-k',(L.length?L.map(([k,o])=>{const d=datoCurva(k,o),e=S.cv.includes(k);return`<button data-k="${k}" aria-pressed="${e}" title="${d.n}" style="border-color:${CURVA[k]};${e?'background:'+CURVA[k]:'color:'+CURVA[k]}">${d.s}</button>`}).join(''):'<span class="nota">Ninguna curva de esta lámina se llama así.</span>')+(on.length>1?'<button data-k="*">Apagar todas</button>':''));
+  pone('r-cu',on.map(([k,o])=>{const d=datoCurva(k,o);return`<div style="border-color:${CURVA[k]}">${d.s}<b style="color:${CURVA[k]}">${d.v} ${d.u}</b><small>${d.n}<br>${n1(d.cm)} cm en la lámina</small></div>`}).join(''))}
 /* la etiqueta explica la última curva encendida: junto a su punto en pantalla ancha, debajo de la lámina en el móvil */
-function etiqueta(){const e=$('cu-et'),q=S.cv.includes(S.cn)&&trazo().find(a=>a[0]==S.cn);e.hidden=!q;if(!q)return;const[k,,o]=q,C=TC(),h=hidro(c.b,C,S.dens),d=datoCurva(k,o);
-  pone('cu-et',etiquetaCurva(o=='CML'?'CML':k,d.s,(d.v+' '+d.u).trim(),CURVA[k],h.XC,h.XF));e.style.borderColor=CURVA[k];
-  const L=$('l-cu'),v=L.querySelector('svg').getBoundingClientRect(),m=L.getBoundingClientRect();if(m.width<760){e.style.left=e.style.top='';return}
-  const T=TABLAS[c.b].h.C,x=v.left-m.left+interp(T,q[1].slice(-T.length).map(a=>a[0]),C)*v.width,y=v.top-m.top+interp(T,q[1].slice(-T.length).map(a=>a[1]),C)*v.height,w=e.offsetWidth,z=e.offsetHeight;
-  e.style.left=Math.max(8,Math.min(m.width-w-8,x>m.width/2?x-w-44:x+44))+'px';e.style.top=Math.max(8,Math.min(m.height-z-8,y+30))+'px'}
-const halladas=()=>{const q=llano($('cq').value).trim(),L=trazo().sort((a,b)=>Object.keys(CURVA).indexOf(a[0])-Object.keys(CURVA).indexOf(b[0]));if(!q)return L;
-  const p=([k,,o])=>{const d=datoCurva(k,o),x=llano(d.s);return x==q||k.toLowerCase()==q?0:x.startsWith(q)?1:llano(d.n+' '+ALIAS[k]).includes(q)?2:9};return L.map(l=>[p(l),l]).filter(l=>l[0]<9).sort((a,b)=>a[0]-b[0]).map(l=>l[1])};
-function buscaCurvas(){const L=halladas(),on=trazo().filter(q=>S.cv.includes(q[0])).sort((a,b)=>S.cv.indexOf(a[0])-S.cv.indexOf(b[0]));
-  pone('cu-k',(L.length?L.map(([k,,o])=>{const d=datoCurva(k,o),e=S.cv.includes(k);return`<button data-k="${k}" aria-pressed="${e}" title="${d.n}" style="border-color:${CURVA[k]};${e?'background:'+CURVA[k]:'color:'+CURVA[k]}">${d.s}</button>`}).join(''):'<span class="nota">Ninguna curva de esta lámina se llama así.</span>')+(on.length>1?'<button data-k="*">Apagar todas</button>':''));
-  pone('r-cu',on.map(([k,,o])=>{const d=datoCurva(k,o);return`<div style="border-color:${CURVA[k]}">${d.s}<b style="color:${CURVA[k]}">${d.v} ${d.u}</b><small>${d.n}<br>${n1(d.cm)} cm en la lámina</small></div>`}).join(''))}
+let PM={}; // punto de cada curva al calado elegido, en px de la lámina
+function etiqueta(){const e=$('cu-et'),q=S.cv.includes(S.cn)&&listaCurvas().find(a=>a[0]==S.cn);e.hidden=!q;if(!q)return;const[k,o]=q,h=hidro(c.b,TC(),S.dens),d=datoCurva(k,o),B=c.B;
+  let x=etiquetaCurva(o=='CML'?'CML':k,d.s,(d.v+' '+d.u).trim(),CURVA[k],h.XC,h.XF);if(COEF[k]&&h[k]!=null)x+=`<p>La lámina del libro da ${n3(h[k])}. Con la fórmula y las otras curvas sale ${n3(h[COEF[k][1]])}.</p>`;
+  pone('cu-et',x);e.style.borderColor=CURVA[k];const m=$('l-cu'),W=m.clientWidth,H=m.clientHeight,p=PM[k];if(matchMedia('(max-width:800px)').matches||!p){e.style.left=e.style.top='';return}
+  const w=e.offsetWidth,z=e.offsetHeight;e.style.left=Math.max(50,Math.min(W-w-10,p[0]>W/2?p[0]-w-44:p[0]+44))+'px';e.style.top=Math.max(8,Math.min(H-z-8,p[1]+30))+'px'}
+
+const CAM={echo:{z:1},sirius:{z:1}};let G=null,encima=null,marco1=0,sitios={},firma='',tSit=0;
+const paso1=(L,min,s)=>L.find(p=>p*s>=min)??L.at(-1);
+function geo(){const b=c.b,l=LAM[b],a=CAM[b],w=$('l-cu').clientWidth,H=(l.C1-l.C0)*l.e,m={l:w<600?34:46,t:24,r:12,b:34},pw=w-m.l-m.r,h=Math.round(Math.max(230,Math.min(680,m.t+m.b+pw*H/l.X))),ph=h-m.t-m.b,s=Math.min(pw/l.X,ph/H)*a.z,vx=pw/s,vy=ph/s,lim=(v,V,T)=>V>=T?T/2:Math.max(V/2,Math.min(T-V/2,v??T/2));
+  a.x=lim(a.x,vx,l.X);a.y=lim(a.y,vy,H);const x0=m.l+pw/2-a.x*s,y0=m.t+ph/2+a.y*s;return{b,l,a,w,h,m,pw,ph,s,H,X:v=>x0+v*s,Y:C=>y0-(C-l.C0)*l.e*s,iX:x=>(x-x0)/s,iY:y=>l.C0+(y0-y)/s/l.e}}
+/* puntos de una curva en pantalla, solo en el tramo de calados que se ve: al acercarse, más finos */
+function puntos(g,k,o,n=240){const T=TABLAS[g.b].h.C,a=Math.max(T[0],g.iY(g.m.t+g.ph+30)),z=Math.min(T.at(-1),g.iY(g.m.t-30)),P=[];if(a>=z)return P;const pico=k=='Corr'?picoCorr(g.b):null;
+  for(let i=0;i<=n;i++)P.push(a+(z-a)*i/n);if(pico&&pico>a&&pico<z){P.push(pico);P.sort((q,r)=>q-r)}return P.map(C=>[g.X(cmCurva(k,o,hidro(g.b,C))),g.Y(C),C])}
+const PICO={},picoCorr=b=>{if(PICO[b]!=null)return PICO[b];let a=TABLAS[b].h.C[0],z=TABLAS[b].h.C.at(-1),f=C=>hidro(b,C).XF;if(f(a)*f(z)>0)return PICO[b]=0;for(let i=0;i<50;i++){const m=(a+z)/2;f(a)*f(m)<=0?z=m:a=m}return PICO[b]=a};
+/* la corrección tiene pico: su rótulo va en la rama más larga a la vista */
+const tramo=q=>{if(q.k!='Corr')return q.p;const c0=picoCorr(c.b),a=q.p.filter(p=>p[2]<=c0),z=q.p.filter(p=>p[2]>=c0);return a.length>=z.length?a:z};
+/* sitio de cada rótulo: donde menos pisa a otras curvas y a otros rótulos */
+function coloca(g,cur){const ocup=[],R={},gr=cur.map(q=>q.p.filter((_,i)=>i%5==0)),dentro=p=>p[0]>g.m.l+4&&p[0]<g.w-g.m.r-4&&p[1]>g.m.t+4&&p[1]<g.m.t+g.ph-4;
+  [...cur.keys()].sort((a,b)=>S.cv.includes(cur[b].k)-S.cv.includes(cur[a].k)).forEach(n=>{const q=cur[n],P=tramo(q).filter(dentro);if(P.length<4)return;if(P[0][0]>P.at(-1)[0])P.reverse();const ac=[0];for(let i=1;i<P.length;i++)ac.push(ac[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=ac.at(-1);let best=null;
+    for(const tx of q.t){const w=tx.length*5.9;if(w>tot-12)continue;for(const f of[.5,.38,.62,.26,.74,.14,.86])for(const d of[-1,1]){const m=w/2+6+(tot-w-12)*f;let j=0,co=Math.abs(f-.5)*2+(d>0?.4:0),sale=0;
+        for(let u=m-w/2;u<=m+w/2;u+=11){while(j<ac.length-2&&ac[j+1]<u)j++;const A=P[j],B=P[j+1],L=ac[j+1]-ac[j]||1,t=(u-ac[j])/L,X=A[0]+(B[0]-A[0])*t+(B[1]-A[1])/L*-7*d,Y=A[1]+(B[1]-A[1])*t+(B[0]-A[0])/L*7*d;if(!dentro([X,Y]))sale++;for(const r of ocup)if(Math.abs(r[0]-X)<12&&Math.abs(r[1]-Y)<12)co+=30;gr.forEach((r,i)=>{if(i!=n)for(const p of r)if(Math.abs(p[0]-X)<8&&Math.abs(p[1]-Y)<8){co+=1.5;break}})}
+        co+=sale*30;if(!best||co<best.co)best={co,tx,m:m/tot,d,w}}if(best&&best.co<30)break}
+    if(best&&best.co<60){R[q.k]=best;const m=best.m*tot;let j=0;for(let u=m-best.w/2;u<=m+best.w/2;u+=11){while(j<ac.length-2&&ac[j+1]<u)j++;const A=P[j],B=P[j+1],L=ac[j+1]-ac[j]||1,t=(u-ac[j])/L;ocup.push([A[0]+(B[0]-A[0])*t-(B[1]-A[1])/L*7*best.d,A[1]+(B[1]-A[1])*t+(B[0]-A[0])/L*7*best.d])}}});return R}
+function mapa(){const L=$('l-cu');if(!L.clientWidth)return;const g=G=geo(),{l,m,w,h,pw,ph,s}=g,x1=m.l+pw,y1=m.t+ph,C=TC(),T=TABLAS[g.b].h.C,o=[],ej=[];
+  L.classList.add('mapa');if(L._m!==g.b+w+h){L._m=g.b+w+h;L._f='';L.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Curvas hidrostáticas, lámina dibujada"></svg>`}
+  L.style.touchAction=g.a.z>1?'none':'pan-y';
+  /* cuadrícula que se subdivide al acercarse */
+  const xa=Math.max(0,g.iX(m.l)),xz=Math.min(l.X,g.iX(x1)),ca=Math.max(l.C0,g.iY(y1)),cz=Math.min(l.C1,g.iY(m.t)),PX=[.01,.05,.1,.5,1,5,10],PC=l.e==5?[.002,.01,.02,.1,.2,1]:[.001,.005,.01,.05,.1,.5,1];
+  const fin=(P,min,k)=>{const i=P.findIndex(p=>p*k>=min);return[P[i],P[i+1]??P[i]]},[fx,Fx]=fin(PX,8,s),[fc,Fc]=fin(PC,8,s*l.e),linea=(a,z,p,f)=>{let r='';for(let i=Math.ceil(a/p-1e-6);i*p<=z+1e-9;i++)r+=f(i*p);return r},Xa=F1(g.X(xa)),Xz=F1(g.X(xz)),Yz=F1(g.Y(cz)),Ya=F1(g.Y(ca));
+  const vx=v=>`M${F1(g.X(v))} ${Yz}V${Ya}`,hc=v=>`M${Xa} ${F1(g.Y(v))}H${Xz}`;
+  o.push(`<path d="${linea(xa,xz,fx,vx)}${linea(ca,cz,fc,hc)}" stroke="#E2E8F0" fill="none"/><path d="${linea(xa,xz,Fx,vx)}${linea(ca,cz,Fc,hc)}" stroke="#B6C2D1" fill="none"/>`);
+  if(l.ej>=xa&&l.ej<=xz){const X=g.X(l.ej);o.push(`<path d="M${F1(X)} ${Yz}V${Ya}" stroke="#475569" stroke-width="1.6" stroke-dasharray="9 4 2 4"/>`);ej.push(`<g class="ro" style="fill:#334155"><text x="${F1(X-9)}" y="${m.t+15}" text-anchor="end">+ popa</text><text x="${F1(X)}" y="${m.t+15}" text-anchor="middle">⊗</text><text x="${F1(X+9)}" y="${m.t+15}">− proa</text></g>`)}
+  if(g.b=='sirius'&&w>600){const Y=F1(g.Y(.3))*1;ej.push(`<g class="ro"><path d="M${F1(g.X(60))} ${Y}H${F1(g.X(70))}" stroke="#475569" stroke-width="1.5"/>${[0,.5,1].map(v=>`<path d="M${F1(g.X(60+10*v))} ${Y-4}v8" stroke="#475569"/><text x="${F1(g.X(60+10*v))}" y="${Y+16}" text-anchor="middle">${String(v).replace('.',',')}</text>`).join('')}<text x="${F1(g.X(65))}" y="${Y-7}" text-anchor="middle">Coeficientes</text></g>`)}
+  /* curvas */
+  const cur=listaCurvas().map(([k,q])=>{const d=datoCurva(k,q),y=llano(d.s)==k.toLowerCase()?k:d.s.replace(/<.*?>/g,'');return{k,o:q,p:puntos(g,k,q),t:w>700?[`${y}, ${(NOTAS[q=='CML'?'CML':k][0]).toLowerCase()} · ${escalaDe(k,q)}`,`${y} · ${escalaDe(k,q)}`,y]:[y]}});g.cur=cur;
+  const f=[g.b,w,g.a.z,g.a.x,g.a.y,S.cv].join();if(firma!==f){firma=f;clearTimeout(tSit);if(sitios.b!==g.b||sitios.w!==w)sitios={b:g.b,w,r:coloca(g,cur)};else tSit=setTimeout(()=>{sitios={b:g.b,w,r:coloca(G,G.cur)};mapa()},90)}
+  const on=q=>S.cv.includes(q.k),d=q=>q.p.map((a,i)=>(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1)).join(''),dentro=p=>p[0]>m.l+4&&p[0]<x1-4&&p[1]>m.t+4&&p[1]<y1-4,rot=[];
+  for(const q of[...cur].sort((a,b)=>on(a)-on(b))){if(q.p.length<2)continue;const a=on(q),e=encima?.k==q.k,co=a||e?CURVA[q.k]:'#475569';
+    o.push((a?`<path d="${d(q)}" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>`:'')+`<path class="cv" data-c="${q.k}" d="${d(q)}" fill="none" stroke="${co}" stroke-width="${a?3.4:e?2.6:1.2}" stroke-linejoin="round"/>`);
+    const r=sitios.r[q.k];if(r){const P=tramo(q).filter(dentro);if(P.length>3){if(P[0][0]>P.at(-1)[0])P.reverse();rot.push(`<path id="rt-${q.k}" d="${d({p:P})}" fill="none"/><text class="ro" dy="${r.d<0?-4.5:12.5}" style="fill:${co};${a?'font-weight:700':''}"><textPath href="#rt-${q.k}" startOffset="${(r.m*100).toFixed(1)}%" text-anchor="middle">${r.tx}</textPath></text>`)}}}
+  /* calado elegido y lectura de las curvas encendidas */
+  PM={};const pu=[],lec=[],yc=g.Y(C),ve=C>=T[0]-1e-6&&C<=T.at(-1)+1e-6;
+  if(ve)for(const q of cur)PM[q.k]=[g.X(cmCurva(q.k,q.o,hidro(g.b,C))),yc];
+  const L2=cur.filter(q=>on(q)&&PM[q.k]&&dentro(PM[q.k])).sort((a,b)=>PM[a.k][0]-PM[b.k][0]);
+  for(const q of L2){const[x]=PM[q.k],t=datoCurva(q.k,q.o),tx=`${t.s.replace(/<.*?>/g,'')} ${t.v} ${t.u}`.trim(),tw=tx.length*7.7,X=x+tw+12>x1?x-tw-10:x+10;let Y=yc-10;for(const n of[-10,22,-28,40,-46,58,-64,76]){Y=yc+n;if(Y>m.t+14&&Y<y1-4&&!pu.some(a=>X<a[0]+a[2]&&a[0]<X+tw&&Math.abs(a[1]-Y)<17))break}pu.push([X,Y,tw]);lec.push(`<circle cx="${F1(x)}" cy="${F1(yc)}" r="5.5" fill="${CURVA[q.k]}" stroke="#fff" stroke-width="1.6"/><text class="le" x="${F1(X)}" y="${F1(Y)}" style="fill:${CURVA[q.k]}">${tx}</text>`)}
+  const vis=yc>=m.t&&yc<=y1;
+  /* reglas en los bordes, siempre a la vista */
+  const rx=paso1([.1,.5,1,5,10,20],46,s),rt=paso1([.1,.5,1,5,10,20],58,s),rc=paso1(l.e==5?[.01,.02,.1,.2,.5,1]:[.01,.05,.1,.5,1],24,s*l.e),de=p=>Math.max(0,Math.ceil(-Math.log10(p)-1e-9)),nu=(v,p)=>nd(v,de(p));
+  const reg=linea(xa,xz,rx,v=>`<text x="${F1(g.X(v))}" y="${m.t-8}" text-anchor="middle">${nu(v,rx)}</text>`)+linea(xa,xz,rt,v=>`<text x="${F1(g.X(v))}" y="${y1+14}" text-anchor="middle">${nd(v*l.t,rt*l.t<1?1:0)}</text>`)+linea(ca,cz,rc,v=>`<text x="${m.l-7}" y="${F1(g.Y(v)+4)}" text-anchor="end">${nu(v,rc)}</text>`);
+  const en=encima&&encima.C?(()=>{const q=cur.find(q=>q.k==encima.k);if(!q)return'';const t=datoCurva(q.k,q.o,encima.C),tx=`${t.s.replace(/<.*?>/g,'')} ${t.v} ${t.u} a ${n3(encima.C)} m`.replace('  ',' '),tw=tx.length*7+16,X=Math.min(x1-tw,encima.x+12),Y=Math.max(m.t+2,encima.y-34);return`<circle cx="${F1(encima.px)}" cy="${F1(encima.py)}" r="4" fill="#fff" stroke="${CURVA[q.k]}" stroke-width="2.5"/><rect x="${F1(X)}" y="${F1(Y)}" width="${F1(tw)}" height="24" rx="5" fill="${CURVA[q.k]}"/><text x="${F1(X+8)}" y="${F1(Y+16)}" style="fill:#fff;font:700 12.5px system-ui,sans-serif">${tx}</text>`})():'';
+  const v=L.firstElementChild;v.innerHTML=`<clipPath id="cl-m"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cl-m)">${o.join('')}${rot.join('')}${ej.join('')}${vis?`<path d="M${m.l} ${F1(yc)}H${x1}" stroke="#0369A1" stroke-width="1.6"/>`:''}${lec.join('')}${en}</g><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="none" stroke="#334155" stroke-width="1.4"/><g class="rg">${reg}<text x="4" y="${m.t-8}">cm</text><text x="${m.l+pw/2}" y="${h-5}" text-anchor="middle">${w<600?'Desplazamiento D, en t':'Desplazamiento en toneladas, para la curva D'+(g.b=='echo'?' (también m³ en la curva V)':'')}</text></g>${vis?`<g class="mando"><rect x="0" y="${F1(yc-11)}" width="${m.l-2}" height="22" rx="4" fill="#0369A1"/><text x="${(m.l-2)/2}" y="${F1(yc+4.5)}" text-anchor="middle">${n2(C)}</text></g>`:''}`}
+let pend=0;const pideMapa=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;if(sec()=='tablas'&&nueva()){mapa();etiqueta()}})};
+const acerca=(f,x,y)=>{const g=geo(),a=CAM[c.b],X=g.iX(x??g.m.l+g.pw/2),C=g.iY(y??g.m.t+g.ph/2);a.z=Math.max(1,Math.min(60,a.z*f));const n=geo();a.x+=X-n.iX(x??n.m.l+n.pw/2);a.y+=(C-n.iY(y??n.m.t+n.ph/2))*n.l.e;encima=null;pideMapa()};
 /* la curva más cercana al puntero, a menos de 14 px */
-const cerca=(e,v)=>{const r=v.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let m=14,g=null;for(const[k,p]of trazo())for(let i=1;i<p.length;i++){const ax=p[i-1][0]*r.width,ay=p[i-1][1]*r.height,dx=p[i][0]*r.width-ax,dy=p[i][1]*r.height-ay,t=Math.max(0,Math.min(1,((X-ax)*dx+(Y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(X-ax-t*dx,Y-ay-t*dy);if(d<m){m=d;g=k}}return g};
-$('l-cu').addEventListener('click',e=>{const v=$('l-cu').querySelector('svg'),k=v&&cerca(e,v);if(k)enciende(k)});
-$('l-cu').addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const v=$('l-cu').querySelector('svg'),k=v&&cerca(e,v);if(!v)return;v.style.cursor=k?'pointer':'';v.querySelectorAll('.cv').forEach(p=>p.style.opacity=p.dataset.c==k||S.cv.includes(p.dataset.c)?'':0);const o=k&&trazo().find(q=>q[0]==k);$('l-cu').title=o?datoCurva(...[o[0],o[2]]).n:''});
-$('l-cu').addEventListener('pointerleave',()=>$('l-cu').querySelectorAll('.cv').forEach(p=>p.style.opacity=S.cv.includes(p.dataset.c)?'':0));
+const masCerca=(L,X,Y)=>{let m=14,g=null;for(const[k,p]of L)for(let i=1;i<p.length;i++){const[ax,ay]=p[i-1],dx=p[i][0]-ax,dy=p[i][1]-ay,t=Math.max(0,Math.min(1,((X-ax)*dx+(Y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(X-ax-t*dx,Y-ay-t*dy);if(d<m){m=d;g={k,px:ax+t*dx,py:ay+t*dy,C:p[i][2]!=null?p[i-1][2]+t*(p[i][2]-p[i-1][2]):null,x:X,y:Y}}}return g};
+const puntero=e=>{const L=$('l-cu'),v=L.querySelector('svg');if(!v)return null;const r=v.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;if(nueva())return G&&X>G.m.l&&X<G.w-G.m.r&&Y>G.m.t&&Y<G.m.t+G.ph?masCerca(G.cur.map(q=>[q.k,q.p]),X,Y):null;return masCerca(Object.entries(TABLAS[c.b].tr).map(([k,p])=>[CLAVE[k]||k,p.map(a=>[a[0]*r.width,a[1]*r.height])]),X,Y)};
+{const L=$('l-cu'),D=new Map();let mov=0,regla=false,dp=0;const loc=e=>{const r=L.getBoundingClientRect();return[e.clientX-r.left-L.clientLeft,e.clientY-r.top-L.clientTop]};
+  const mueve=C=>{const T=TABLAS[c.b].h.C;S.tc=Math.max(T[0],Math.min(T.at(-1),Math.round(C*100)/100));pinta()};
+  L.addEventListener('wheel',e=>{if(!nueva()||(e.deltaY>0&&CAM[c.b].z<=1))return;e.preventDefault();acerca(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?20:1)))*.006),...loc(e))},{passive:false});
+  L.addEventListener('pointerdown',e=>{if(!nueva()){D.clear();mov=0;return}const p=loc(e);if(!D.size)mov=0;D.set(e.pointerId,p);regla=D.size==1&&e.target.closest?.('.mando')!=null;if(D.size==2){const[a,b]=[...D.values()];dp=Math.hypot(a[0]-b[0],a[1]-b[1]);mov=99}});
+  addEventListener('pointermove',e=>{if(!D.has(e.pointerId))return;const p=loc(e),q=D.get(e.pointerId);D.set(e.pointerId,p);if(regla){mov=99;return mueve(geo().iY(p[1]))}
+    if(D.size==2){const[a,b]=[...D.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dp)acerca(d/dp,(a[0]+b[0])/2,(a[1]+b[1])/2);dp=d;return}mov+=Math.hypot(p[0]-q[0],p[1]-q[1]);const g=geo();if(g.a.z>1&&mov>4){g.a.x-=(p[0]-q[0])/g.s;g.a.y+=(p[1]-q[1])/g.s;encima=null;L.style.cursor='grabbing';pideMapa()}});
+  const suelta=e=>{D.delete(e.pointerId);if(D.size<2)dp=0;if(!D.size){regla=false;L.style.cursor=''}};addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+  L.addEventListener('click',e=>{if(mov>5)return;const q=puntero(e);if(q)enciende(q.k)});
+  L.addEventListener('pointermove',e=>{if(e.pointerType=='touch'||D.size)return;const q=puntero(e);L.style.cursor=e.target.closest?.('.mando')?'ns-resize':q?'pointer':nueva()&&CAM[c.b].z>1?'grab':'';if(nueva()){if(q||encima){encima=q;pideMapa()}}else{L.querySelectorAll('.cv').forEach(p=>p.style.opacity=p.dataset.c==q?.k||S.cv.includes(p.dataset.c)?'':0);const o=q&&listaCurvas().find(a=>a[0]==q.k);L.title=o?datoCurva(...o).n:''}});
+  L.addEventListener('pointerleave',()=>{if(encima){encima=null;pideMapa()}if(!nueva())L.querySelectorAll('.cv').forEach(p=>p.style.opacity=S.cv.includes(p.dataset.c)?'':0)})}
 $('l-cu').addEventListener('scroll',etiqueta);$('cu-et').addEventListener('click',e=>{if(e.target.closest('.et-x')){S.cn=null;pinta()}});
 $('cq').addEventListener('input',()=>pinta());$('cq').addEventListener('keydown',e=>{if(e.key!='Enter')return;const k=halladas()[0]?.[0];if(k&&$('cq').value.trim()){if(!S.cv.includes(k))enciende(k)}});
 const larga=()=>{const T=TABLAS[c.b].h,K=Object.keys(MAG),r=[['Calado',...K.map(k=>MAG[k][0].replace(/<.*?>/g,'')+' ('+MAG[k][2]+')')]];for(let i=Math.ceil(T.C[0]/S.paso-1e-9);i*S.paso<=T.C.at(-1)+1e-9;i++){const h=hidro(c.b,i*S.paso,S.dens);r.push([i*S.paso,...K.map(k=>h[k])].map(v=>String(+v.toFixed(3)).replace('.',',')))}return r.map(q=>q.join('\t')).join('\n')};
 
 /* ---- láminas ---- */
-function lamina(q){const e=$('l-'+q),B=c.B,T=TABLAS[c.b],z=S.z[q]||1;let f,r,s='';
-  if(q=='cu'){f=B.curvas.f;r=B.curvas.r;const C=TC(),u=1e3/Math.max(200,(e.clientWidth||1000)*z),p=[],den=C>=T.h.C[0]&&C<=T.h.C.at(-1),xy=a=>F1(a[0]*1e3)+','+F1(a[1]*1e3/r);
-    for(const[k,t,o]of trazo()){const on=S.cv.includes(k),q=t.map(xy).join(' ');s+=`<g class="cv" data-c="${k}"${on?'':' style="opacity:0"'}><polyline points="${q}" fill="none" stroke="#fff" stroke-width="${F1(7*u)}" opacity=".75"/><polyline points="${q}" fill="none" stroke="${CURVA[k]}" stroke-width="${F1(3.4*u)}" stroke-linecap="round"/></g>`;if(den)p.push([interp(T.h.C,t.map(a=>a[0]),C)*1e3,interp(T.h.C,t.map(a=>a[1]),C)*1e3/r,k,o,on])}
+function lamina(q){if(q=='cu'&&nueva())return mapa();const e=$('l-'+q),B=c.B,T=TABLAS[c.b],z=S.z[q]||1;let f,r,s='';
+  if(q=='cu'){if(e.classList.contains('mapa')){e.classList.remove('mapa');e._m='';e._f='';e.style.touchAction=''}
+    f=B.curvas.f;r=B.curvas.r;const C=TC(),u=1e3/Math.max(200,(e.clientWidth||1000)*z),p=[],den=C>=T.h.C[0]&&C<=T.h.C.at(-1),xy=a=>F1(a[0]*1e3)+','+F1(a[1]*1e3/r),pc=picoCorr(c.b);PM={};
+    for(const[k,o]of listaCurvas()){const t=T.tr[o],on=S.cv.includes(k),q=t.map(xy).join(' '),Cs=k=='Corr'?[...T.h.C,pc].sort((a,b)=>a-b):T.h.C;s+=`<g class="cv" data-c="${k}"${on?'':' style="opacity:0"'}><polyline points="${q}" fill="none" stroke="#fff" stroke-width="${F1(7*u)}" opacity=".75"/><polyline points="${q}" fill="none" stroke="${CURVA[k]}" stroke-width="${F1(3.4*u)}" stroke-linecap="round"/></g>`;if(den){const x=interp(Cs,t.map(a=>a[0]),C),y=interp(Cs,t.map(a=>a[1]),C);p.push([x*1e3,y*1e3/r,k,o,on]);PM[k]=[x*e.clientWidth*z-e.scrollLeft,y*e.clientWidth*z/r-e.scrollTop]}}
     p.sort((a,b)=>a[0]-b[0]);if(p.length)s+=`<polyline points="0,${F1(p[0][1])} ${p.map(a=>F1(a[0])+','+F1(a[1])).join(' ')} 1000,${F1(p.at(-1)[1])}" fill="none" stroke="#0369A1" stroke-width="${F1(1.4*u)}" opacity=".7"/>`;
     const pu=[];for(const[x,y,k,o,on]of p){if(!on){s+=`<circle cx="${F1(x)}" cy="${F1(y)}" r="${F1(2.5*u)}" fill="#64748B"/>`;continue}
       const d=datoCurva(k,o),tx=`${d.s.replace(/<.*?>/g,'')} ${d.v} ${d.u}`.trim(),w=tx.length*7.6*u,iz=x+w+9*u>1000,x0=iz?x-w-9*u:x+9*u;let yy=y-9*u;for(const n of[-9,21,-27,39,-45,57,-63,75]){yy=y+n*u;if(yy>14*u&&!pu.some(a=>x0<a[0]+a[2]&&a[0]<x0+w&&Math.abs(a[1]-yy)<17*u))break}pu.push([x0,yy,w]);
@@ -157,7 +220,7 @@ function lamina(q){const e=$('l-'+q),B=c.B,T=TABLAS[c.b],z=S.z[q]||1;let f,r,s='
   if(q=='kn'){f=B.kn.f;r=B.kn.r;const D=c.D,k=T.kn;if(!c.kn.fuera){const p=T.tk.map(t=>[interp(k.D,t.map(a=>a[0]),D)*1e3,interp(k.D,t.map(a=>a[1]),D)*1e3/r]);s=`<line x1="${F1(p[0][0])}" x2="${F1(p[0][0])}" y1="${F1(1e3/r*.06)}" y2="${F1(1e3/r*.95)}" stroke="#0F766E" stroke-width="1.6"/>`+p.map(a=>`<circle cx="${F1(a[0])}" cy="${F1(a[1])}" r="4" fill="#8B1E24" stroke="#fff"/>`).join('')}}
   if(q=='fo'){f='echo-formas.webp';r=2;const x=(373.5+93.6*S.cu-140)/2.32,zl=Math.max(0,(S.la-.5)*15.385),yl=(555.9-zl-225)/2.32;s=`<line x1="${F1(x)}" x2="${F1(x)}" y1="25" y2="330" stroke="#B91C1C" stroke-width="2" opacity=".7"/><line x1="0" x2="1000" y1="${F1(yl)}" y2="${F1(yl+13)}" stroke="#0369A1" stroke-width="2" opacity=".7"/>`}
   const cl=f+z;if(e._f!==cl){e._f=cl;e.innerHTML=`<div style="width:${z*100}%"><img src="${f}" alt="Lámina original del libro" style="aspect-ratio:${r}"><svg viewBox="0 0 1000 ${1000/r}" preserveAspectRatio="none"></svg></div>`}e.querySelector('svg').innerHTML=s}
-document.querySelectorAll('.zoom').forEach(e=>{const q=e.dataset.z;e.innerHTML='<button data-d="1.5">Acercar</button><button data-d="0">Entera</button>';e.onclick=v=>{const d=v.target.dataset.d;if(d==null)return;const L=$('l-'+q),a=S.z[q]||1;S.z[q]=+d?Math.min(6,a*d):1;const cx=(L.scrollLeft+L.clientWidth/2)/L.scrollWidth,cy=(L.scrollTop+L.clientHeight/2)/L.scrollHeight;pinta();L.scrollLeft=cx*L.scrollWidth-L.clientWidth/2;L.scrollTop=cy*L.scrollHeight-L.clientHeight/2}});
+document.querySelectorAll('.zoom').forEach(e=>{const q=e.dataset.z;e.innerHTML='<button data-d="1.5">Acercar</button>'+(q=='cu'?'<button data-d="0.6667">Alejar</button>':'')+'<button data-d="0">Entera</button>'+(q=='cu'?'<button id="cu-esc"></button>':'');e.onclick=v=>{if(v.target.id=='cu-esc'){S.esc=!S.esc;encima=null;return pinta()}const d=v.target.dataset.d;if(d==null)return;if(q=='cu'&&nueva()){if(+d)acerca(+d);else{CAM[c.b]={z:1};pideMapa()}return}const L=$('l-'+q),a=S.z[q]||1;S.z[q]=+d?Math.max(1,Math.min(6,a*d)):1;const cx=(L.scrollLeft+L.clientWidth/2)/L.scrollWidth,cy=(L.scrollTop+L.clientHeight/2)/L.scrollHeight;pinta();L.scrollLeft=cx*L.scrollWidth-L.clientWidth/2;L.scrollTop=cy*L.scrollHeight-L.clientHeight/2}});
 
 /* ---- planos ---- */
 function planos(){const B=c.B,G=[...new Set(B.t.map(t=>t[1]))];segm('cap-k',[['','Todo'],...G.map(g=>[g,GRUPOS[g][0]])],S.cap);
@@ -208,7 +271,7 @@ const PIN={carga(){lista();planta()},calados,estabilidad:estab,tablas,planos,rio
 // Dentro de la app el marco no tiene dirección propia: la sección se guarda aquí en vez de en la URL
 const MARCO=location.protocol=='about:';let aqui='';const irA=h=>{if(MARCO){aqui=h;dispatchEvent(new Event('hashchange'))}else location.hash=h};
 if(MARCO)document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();irA(a.getAttribute('href').slice(1))}});
-const sec=()=>{const h=MARCO?aqui:location.hash.slice(1);return PIN[h]?h:'carga'};
+const sec=()=>{if(SOLO)return'tablas';const h=MARCO?aqui:location.hash.slice(1);return PIN[h]?h:'carga'};
 function pinta(){c=condicion(S);const s=sec();
   segm('s-buque',Object.keys(BUQUES).map(k=>[k,BUQUES[k].n]),S.b);segm('s-src',[['carga','Según la carga'],['calados','Según los calados leídos']],S.src);if(document.activeElement!==$('dens'))$('dens').value=ver(S.dens);
   pone('cifras',[['Desplazamiento',n0(c.D)+' t','carena'],['Calado de popa',n2(c.Cpp)+' m','agua'],['Calado de proa',n2(c.Cpr)+' m','agua'],['Asiento',sg(c.A,2)+' m','agua'],['GM corregido',n2(c.GM)+' m','m'],['Escora',c.te==null?'zozobra':n1(c.te)+'°','gz'],['GZ máximo',n2(c.gmax)+' m','gz']].map(q=>`<div><span>${q[0]}</span><b style="color:${COL[q[2]]}">${q[1]}</b></div>`).join(''));
@@ -229,6 +292,6 @@ addEventListener('hashchange',()=>{pinta();const y=document.querySelector('.barr
 let an=0;const ro=new ResizeObserver(()=>{if(an!==innerWidth){an=innerWidth;pinta()}});ro.observe(document.body);
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>pinta()));
 const pon=d=>{if(d&&BUQUES[d.b]&&['echo','sirius'].every(b=>d.p?.[b]?.length===BUQUES[b].t.length))S={...NUEVO(),...d,sel:null};pinta()};
-const local=()=>{try{return JSON.parse(localStorage.getItem('simulador-calados'))}catch{return null}};
+const local=()=>{if(SOLO)return{...NUEVO(),b:SOLO};try{return JSON.parse(localStorage.getItem('simulador-calados'))}catch{return null}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(d=>pon(d&&d.b?d:local()));else pon(hot?.data??local());
 }

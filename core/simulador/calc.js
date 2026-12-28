@@ -1,13 +1,20 @@
 /* Cálculo: una sola condición del buque para todas las herramientas. Sin nada de pantalla. */
 const rad=Math.PI/180;
 function interp(X,Y,x){const n=X.length;let i=1;while(i<n-1&&X[i]<x)i++;const t=(x-X[i-1])/(X[i]-X[i-1]);return Y[i-1]+t*(Y[i]-Y[i-1])}
+/* Interpolación cúbica monótona (PCHIP), la misma que usa la app. Fuera de la tabla sigue recta */
+const PEN=new WeakMap();
+function pendientes(X,Y){let d=PEN.get(Y);if(d)return d;const n=X.length,h=[],m=[];for(let i=0;i<n-1;i++){h.push(X[i+1]-X[i]);m.push((Y[i+1]-Y[i])/h[i])}d=Array(n).fill(0);
+  for(let i=1;i<n-1;i++)if(m[i-1]*m[i]>0){const a=2*h[i]+h[i-1],b=h[i]+2*h[i-1];d[i]=(a+b)/(a/m[i-1]+b/m[i])}
+  const ex=(h0,h1,m0,m1)=>{let v=((2*h0+h1)*m0-h0*m1)/(h0+h1);if(v*m0<=0)v=0;else if(m0*m1<=0&&Math.abs(v)>3*Math.abs(m0))v=3*m0;return v};d[0]=ex(h[0],h[1],m[0],m[1]);d[n-1]=ex(h[n-2],h[n-3],m[n-2],m[n-3]);PEN.set(Y,d);return d}
+function suave(X,Y,x){const n=X.length;if(x<X[0]||x>X[n-1])return interp(X,Y,x);let i=1;while(i<n-1&&X[i]<x)i++;const d=pendientes(X,Y),h=X[i]-X[i-1],t=(x-X[i-1])/h,u=1-t;return u*u*(1+2*t)*Y[i-1]+t*t*(3-2*t)*Y[i]+h*t*u*(u*d[i-1]-t*d[i])}
+function raiz(f,a,z){let s=f(a);if(s===0)return a;for(let i=0;i<60;i++){const m=(a+z)/2,v=f(m);if(v*s>0)a=m;else z=m}return(a+z)/2}
 /* Hidrostáticas a un calado y una densidad. D, Tc y Mu dependen del agua; lo demás es geometría */
 function hidro(b,C,dens=1.025){
-  const h=TABLAS[b].h,B=BUQUES[b],r={C};for(const k in h)if(k!='C')r[k]=interp(h.C,h[k],C);
+  const h=TABLAS[b].h,B=BUQUES[b],r={C};for(const k in h)if(k!='C')r[k]=suave(h.C,h[k],C);
   r.D=r.V*dens;r.Tc*=dens/1.025;r.Mu*=dens/1.025;
   r.fuera=C<h.C[0]-1e-6||C>h.C.at(-1)+1e-6;
   r.bloque=r.V/(B.E*B.M*C);r.flot=r.SF/(B.E*B.M);r.maestra=r.Sm/(B.M*C);r.pris=r.V/(r.Sm*B.E);return r}
-const calado=(b,D,dens=1.025)=>interp(TABLAS[b].h.V,TABLAS[b].h.C,D/dens);
+const calado=(b,D,dens=1.025)=>{const{V,C}=TABLAS[b].h,v=D/dens;if(v<=V[0]||v>=V.at(-1))return interp(V,C,v);let i=1;while(V[i]<v)i++;return raiz(q=>suave(C,V,q)-v,C[i-1],C[i])};
 /* Spline cúbico de KN(θ) a un desplazamiento: sale del origen con pendiente KM y es natural al final */
 function curvaKN(b,D,KM){
   const k=TABLAS[b].kn,x=[0,...k.a.map(a=>a*rad)],y=[0,...k.v.map(v=>interp(k.D,v,D))],n=x.length,h=[],A=[],d=[];

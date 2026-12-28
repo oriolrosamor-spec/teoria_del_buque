@@ -2,7 +2,7 @@
 const INV=[
 ['Disposición general','Zonas sensibles sobre el plano del Echo y tabla de capacidades con filtro.','Planos','planos'],
 ['Plano de formas','Cuadernas, líneas de agua y zonas sobre la lámina del Echo.','Planos','planos'],
-['Curvas del Echo en A3','Lámina con lupa, regla de calados y nombre de cada curva.','Tablas, con el calado marcado sobre la lámina','tablas'],
+['Curvas del Echo en A3','Lámina con lupa, regla de calados y nombre de cada curva.','Tablas, en una lámina nueva que se acerca como un mapa, y con el escaneo a un toque','tablas'],
 ['Buscador de tablas hidrostáticas','De un calado, el valor de la curva y los centímetros de regla. Al buscar o pinchar una curva, se enciende con su color.','Tablas, para los dos buques y también al revés: del valor al calado','tablas'],
 ['Ábaco interactivo','Curvas normalizadas con cursor y once parámetros.','Tablas','tablas'],
 ['Simulador de calados y asientos','De los calados de popa y proa, asiento, corrección, calado medio y desplazamiento.','Calados, y manda sobre todo lo demás si lo eliges','calados'],
