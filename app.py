@@ -7,6 +7,7 @@ from core.densidad_rio import renderizar_tab_densidad_rio
 from core.escora_svg import renderizar_vista_frontal_svg
 from core.tanques_svg import renderizar_tanques_svg
 from core.buque_svg import renderizar_buque_svg
+import base64
 import math
 from core.tanques_vis import dibujar_perfil_y_planta_tanques
 import os
@@ -58,11 +59,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-ruta_logo = None
-if ruta_logo:
-    st.sidebar.image(ruta_logo, width='stretch')
-else:
-    st.sidebar.markdown("### POLITEXT / NÁUTICA")
+# Portada del libro: en la barra lateral y, en el móvil, sobre el título
+PORTADA = "data:image/jpeg;base64," + base64.b64encode(open("assets/portada_libro.jpg", "rb").read()).decode()
+ALT_PORTADA = "Portada de Teoría del buque. Flotabilidad y estabilidad, de Joan Olivella Puig"
+st.sidebar.markdown(f'<img src="{PORTADA}" alt="{ALT_PORTADA}" style="display:block;width:180px;margin:0 auto;border:1px solid #7B868C;">', unsafe_allow_html=True)
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("Buque de Referencia (Apéndice I)")
@@ -101,8 +101,10 @@ st.sidebar.markdown(f"""
 * **Calado Verano:** {c_verano:.2f} m
 """)
 
-st.markdown("""
+st.markdown(f"""
+<style>.portada-movil {{ display: none; }} @media (max-width: 767px) {{ .portada-movil {{ display: block; width: 150px; margin: 0 auto 1rem; }} }}</style>
 <div style="text-align: center; margin-bottom: 0.4rem;">
+  <img class="portada-movil" src="{PORTADA}" alt="{ALT_PORTADA}">
   <h1 style="margin: 0; font-size: 2.45rem; font-weight: 800; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; color: #1E2428;">TEORÍA DEL BUQUE</h1>
   <h2 style="margin: 0.2rem 0 0 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0086C3;">FLOTABILIDAD Y ESTABILIDAD</h2>
 </div>
