@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Definiciones, capítulo 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.eq{max-width:720px;margin:18px auto;display:flex;align-items:center;gap:16px;font-size:1.12rem}.eq>span:first-child{flex:1;text-align:center;line-height:3.2}.eq .fr{vertical-align:middle;margin:0 4px}.eq small{display:inline-block;vertical-align:middle;border-left:2px solid #0F172A;padding-left:10px;text-align:left;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-style:italic;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid #0F172A;padding:0 8px 2px}.fr>span:last-child{padding:2px 8px 0}
+sub{font-size:.72em;line-height:0}.ind{padding-left:clamp(16px,6vw,48px)}ol.lib{max-width:720px;margin:8px auto;padding-left:26px}
+table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;font-family:inherit}table.lib td{border:0;text-align:left;padding:3px 20px 3px 0;white-space:normal;cursor:auto}
+.viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
+button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem 'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Introducción a la Teoría del Buque</span><span>Joan Olivella Puig, págs. 17–36</span></header>
+<h1>1 &nbsp;Definiciones</h1>
+<h2 class="upc-sec">1.1 &nbsp;Definición de Teoría del Buque</h2>
+<p class="upc-p">La Teoría del Buque es una aplicación de la geometría y de la mecánica al estudio del buque, considerado como estructura que está flotando, parcialmente sumergido en el agua, parcialmente en el aire, o totalmente sumergido en el agua, y que puede moverse con seis grados de libertad en su interacción con la mar y el aire.</p>
+<p class="upc-p">La Teoría del Buque puede subdividirse en las siguientes partes:</p>
+<ol class="lib"><li>Flotabilidad</li><li>Estabilidad</li><li>Resistencia</li><li>Propulsor</li><li>Maniobrabilidad</li><li>Comportamiento en la mar</li></ol><p class="upc-p"><i>Flotabilidad.</i> El buque como flotador debe mantener una posición definida con respecto a la superficie del agua.</p>
+<p class="upc-p"><i>Estabilidad.</i> Conceptualmente la estabilidad del buque explica su comportamiento cuando es apartado de la posición de equilibrio por una fuerza externa o interna.</p>
+<p class="upc-p"><i>Resistencia.</i> Estudio de las resistencias que se oponen al movimiento del buque, fundamentalmente avance, y de la fuerza necesaria para vencerlas.</p>
+<p class="upc-p"><i>Propulsor.</i> El medio propulsor ejerce sobre el buque un movimiento determinado. Existen dos grandes grupos de propulsores: por reacción del agua y del aire. Entre los primeros tenemos, remos, chorro, ruedas de paletas y hélices; y entre los segundos vela y chorro.</p>
+<p class="upc-p"><i>Maniobrabilidad.</i> Control sobre el cambio de rumbo del buque. Podemos dividirlo en: estabilidad de rumbo, a fin de que el buque navegue a un rumbo determinado la mayor parte del tiempo posible, y cambio de rumbo, esto es, que el buque pueda realizar un cambio de rumbo en el menor tiempo y espacio posibles.</p>
+<p class="upc-p"><i>Comportamiento en la mar.</i> La interacción buque-ola, complementada con la estabilidad del mismo, da lugar a tres movimientos de traslación y tres de rotación producidos sobre el buque por el oleaje.</p>
+<h2 class="upc-sec">1.2 &nbsp;Cualidades de los buques</h2>
+<p class="upc-p">Desde el punto de vista de la Teoría del Buque, las cualidades vendrán determinadas por la subdivisión que hemos realizado de la materia, recibiendo consecuentemente las mismas denominaciones: flotabilidad, estabilidad, resistencia, propulsor, maniobrabilidad y comportamiento en la mar. A estas cualidades podemos añadir las que afectan a la economía del buque: velocidad, autonomía, habitabilidad, peso muerto, capacidad de carga y descarga, así como automatización, y las que afectan a la seguridad del buque: resistencia estructural, compartimentado y servicios de seguridad, de acuerdo con las reglamentaciones nacionales e internacionales.</p>
+<p class="upc-p">La problemática que se presenta, no distinta de la de cualquier otro campo, reside en que las cualidades son entre sí a la vez opuestas y complementarias, debiéndose llegar en cada caso a un compromiso entre la operatividad y seguridad del buque.</p>
+<div id="fig-1-1"></div><figure class=""><canvas id="g1-3d" tabindex="0" role="img" aria-label="Casco con los planos longitudinal, horizontal y transversal. Se gira arrastrando o con las flechas."></canvas><div class="ctl"><button type="button" data-xt="0" aria-pressed="true">Transversal en la Ppp</button><button type="button" data-xt="50" aria-pressed="false">Transversal en la Pm</button><button id="g1-r" type="button">Vista inicial</button></div><p class="ay">Arrastra el casco para girarlo.</p><figcaption>Fig. 1.1 Planos de referencia</figcaption></figure>
+<h2 class="upc-sec">1.3 &nbsp;Planos y líneas de referencia</h2>
+<p class="upc-p">Sobre el buque se sitúan tres planos, longitudinal, horizontal y transversal, (<a class="fig-link" href="#fig-1-1">Fig. 1.1</a>), y una serie de líneas, unas actuando de ejes para referir con respecto a ellos cualquier punto del buque, y otras con funciones auxiliares.</p>
+<p class="upc-p"><i>Plano longitudinal;</i> plano vertical XZ. Plano vertical trazado en la dirección popa-proa, dividiendo al buque en dos bandas simétricas, denominadas banda de estribor y banda de babor. Al plano longitudinal limitado por el contorno del buque se le denomina plano diametral.</p>
+<p class="upc-p">Sobre este plano diametral se sitúan las siguientes líneas de referencia, (<a class="fig-link" href="#fig-1-2">Fig. 1.2</a>):</p>
+<p class="upc-p"><i>Línea base.</i> Línea horizontal trazada por el punto más bajo de la quilla. Si ésta es horizontal coincidirán sus trazados; por el contrario, en el caso de que la quilla por construcción tenga pendiente con respecto a la horizontal (quilla con asiento de construcción), el punto de contacto entre base y quilla quedará definido usualmente en la popa, coincidiendo con el punto más bajo de la misma. Nos referiremos a la línea base de construcción o de trazado, según se tenga en cuenta o no el espesor del forro. Es la línea de referencia para las coordenadas verticales.</p>
+<p class="upc-p"><i>Línea de flotación.</i> Intersección de la superficie horizontal de la mar -plano de flotación- con el casco del buque, definiendo una línea cerrada que sigue sus formas. Se le denomina de manera habitual flotación. Su proyección sobre el plano diametral da una línea recta, que también recibe el nombre de flotación. Su altura sobre la línea base es el calado.</p>
+<div id="fig-1-2"></div><figure class=""><div class="scroll"><svg viewBox="25 8 740 246" class="viejo" role="img" aria-label="Perfil del buque con perpendiculares, flotación y línea base">
+      <defs>
+        <clipPath id="clip-casco-12">
+          <path d="M 92,154 L 652,154 L 660,142 L 700,142 L 690,178 L 692,196 Q 696,208 684,216 L 168,216 Q 135,204 104,192 Q 90,180 92,154 Z"/>
+        </clipPath>
+      </defs>
+      
+
+      <!-- Superestructura popa en blanco y detalles -->
+      <g stroke="#0F172A" stroke-width="1.1" fill="#FFFFFF">
+        <defs><linearGradient id="ch0"><stop offset="0" stop-color="#94A3B8"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#A8B5C6"/></linearGradient><linearGradient id="cb0"><stop offset="0" stop-color="#5C1116"/><stop offset=".35" stop-color="#C43A42"/><stop offset="1" stop-color="#701820"/></linearGradient><linearGradient id="cn0"><stop offset="0" stop-color="#0F172A"/><stop offset=".35" stop-color="#475569"/><stop offset="1" stop-color="#0F172A"/></linearGradient><linearGradient id="gr0"><stop offset="0" stop-color="#CA8A04"/><stop offset=".35" stop-color="#FDE047"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs><g stroke="#0F172A" stroke-width="1" stroke-linejoin="round"><path d="M116,154V139Q116,134 121,134H134Q139,134 139,139V154Z" fill="url(#ch0)"/><path d="M121,85V79Q121,77.500 122.500,77.500T124,79V85M127,85V80.500Q127,79 128.500,79T130,80.500V85" fill="#475569"/><path d="M118,134C118,118 116.500,102 116.500,89Q116.500,84 121.500,84H128Q132.500,84 133.500,89C136,102 138,118 138,134Z" fill="url(#ch0)"/><path d="M116.700,95Q125.500,97.500 134.800,95L136.400,106Q126.500,108.500 117.200,106Z" fill="url(#cb0)"/><path d="M116.500,90V89Q116.500,84 121.500,84H128Q132.500,84 133.500,89L133.700,90Q125,92 116.500,90Z" fill="url(#cn0)"/><path d="M122,142H133M122,145.500H133M122,149H133M123,120H132M123,123H132" stroke="#64748B" stroke-width="1.100" stroke-linecap="round" fill="none"/></g>
+        
+        <rect x="143" y="135" width="54" height="19"/><rect x="143" y="116" width="54" height="19"/>
+        <rect x="143" y="97" width="54" height="19"/><rect x="158" y="84" width="38" height="13"/>
+        <polygon points="156,76 198,76 195,84 158,84" fill="#CBD5E1"/>
+        <line x1="162" y1="76" x2="162" y2="48" stroke-width="1.5"/>
+        <line x1="156" y1="56" x2="168" y2="56"/><line x1="158" y1="64" x2="167" y2="64"/>
+      </g>
+
+      <!-- Pareja de grúas popel en amarillo dorado -->
+      <g stroke="#92400E" stroke-width="1">
+        <rect x="282" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="280,132 294,132 292,98 282,98" fill="#EAB308"/><rect x="287" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        <rect x="372" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="370,132 384,132 382,98 372,98" fill="#EAB308"/><rect x="371" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        
+        
+        
+      </g>
+
+      <!-- Pareja de grúas proel en amarillo dorado -->
+      <g stroke="#92400E" stroke-width="1">
+        <rect x="468" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="466,132 480,132 478,98 468,98" fill="#EAB308"/><rect x="473" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        <rect x="558" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="556,132 570,132 568,98 558,98" fill="#EAB308"/><rect x="557" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        
+        
+        
+      </g>
+
+      <!-- Brazolas de escotillas y palo de proa -->
+      <g fill="#CBD5E1" stroke="#0F172A" stroke-width="1">
+        <rect x="206" y="148" width="68" height="6"/><rect x="302" y="148" width="62" height="6"/>
+        <rect x="392" y="148" width="68" height="6"/><rect x="488" y="148" width="62" height="6"/>
+        <rect x="578" y="148" width="68" height="6"/>
+      </g>
+      <line x1="665" y1="142" x2="665" y2="112" stroke="#0F172A" stroke-width="1.4"/>
+      <line x1="665" y1="120" x2="696" y2="142" stroke="#64748B" stroke-width="1"/>
+
+      <!-- Timón rojo patente y hélice bronce -->
+      <polygon points="104,192 122,196 122,216 105,216" fill="#8B1E24" stroke="#0F172A" stroke-width="1.1"/>
+      <ellipse cx="131" cy="208" rx="3" ry="9" fill="#D97706" stroke="#0F172A" stroke-width="1"/>
+      <line x1="131" y1="208" x2="152" y2="213" stroke="#0F172A" stroke-width="1.4"/>
+
+      <!-- Casco recortado: Obra muerta azul marino oscuro arriba + Obra viva rojo patente abajo -->
+      <g clip-path="url(#clip-casco-12)">
+        <rect x="85" y="135" width="625" height="43" fill="#1E293B"/>
+        <rect x="85" y="178" width="625" height="45" fill="#8B1E24"/>
+      </g>
+      <path d="M 92,154 L 652,154 L 660,142 L 700,142 L 690,178 L 692,196 Q 696,208 684,216 L 168,216 Q 135,204 104,192 Q 90,180 92,154 Z" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+
+      <!-- Agua y Línea de Flotación (FL) -->
+      <rect x="65" y="178" width="665" height="38" fill="#0284C7" fill-opacity="0.16"/>
+      <line x1="55" y1="178" x2="740" y2="178" stroke="#0284C7" stroke-width="2.4"/>
+      <text x="47" y="182" font-size="12" font-weight="800" fill="#0284C7" text-anchor="end">F</text>
+      <text x="748" y="182" font-size="12" font-weight="800" fill="#0284C7">L</text>
+      <text x="235" y="171" font-size="11.5" font-weight="700" fill="#FFFFFF">Flotación</text>
+
+      <!-- Línea Base -->
+      <line x1="55" y1="216" x2="740" y2="216" stroke="#0F172A" stroke-width="1.8"/>
+      <text x="235" y="232" font-size="11.5" font-weight="700" fill="#0F172A">Línea base</text>
+
+      <!-- Perpendiculares exactas -->
+      <line x1="115" y1="34" x2="115" y2="245" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="115" y="27" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppp</text>
+      <line x1="402.5" y1="34" x2="402.5" y2="245" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="402.5" y="27" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Pm</text>
+      <line x1="690" y1="34" x2="690" y2="245" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="690" y="27" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppr</text>
+
+      
+    <g class="gente" transform="translate(181,76) scale(0.72,0.72)"><title>Capitán</title><path d="M-2,-8V0M2,-8V0" stroke="#0F172A" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#0F172A"/><path d="M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#FDBA74"/><ellipse cx="0" cy="-23.6" rx="5" ry="2" fill="#fff" stroke="#0F172A" stroke-width=".6"/><rect x="-3.8" y="-22.6" width="7.6" height="1.4" fill="#0F172A"/><circle cx="0" cy="-23.4" r=".9" fill="#FBBF24"/><rect x="2" y="-21.6" width="5" height="2.4" rx="1" fill="#1E293B"/><path d="M-2,-14H-1M-2,-11H-1" stroke="#FBBF24" stroke-width="1.2"/></g><g class="gente" transform="translate(222,148) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(327,148) scale(0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(345,148) scale(-0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(430,148) scale(-0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(520,148) scale(0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(676,142) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M290,98L352,84" stroke="#475569" stroke-width=".9"/><path d="M290.5,123.9L351.5,83.3L352.5,84.7L293.5,128.1Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="290.5,123.9 300.0,123.3 304.1,114.8 313.2,113.7 317.6,105.8 326.3,104.0 331.2,96.8 339.4,94.4 344.7,87.8 352.5,84.7" stroke="#A16207" stroke-width="0.8"/><path d="M352,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="350.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M352,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M476,98L538,84" stroke="#475569" stroke-width=".9"/><path d="M476.5,123.9L537.5,83.3L538.5,84.7L479.5,128.1Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="476.5,123.9 486.0,123.3 490.1,114.8 499.2,113.7 503.6,105.8 512.3,104.0 517.2,96.8 525.4,94.4 530.7,87.8 538.5,84.7" stroke="#A16207" stroke-width="0.8"/><path d="M538,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="536.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M538,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M374,98L312,84" stroke="#475569" stroke-width=".9"/><path d="M370.5,128.1L311.5,84.7L312.5,83.3L373.5,123.9Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="370.5,128.1 366.7,119.4 357.4,118.5 353.2,110.3 344.3,108.8 339.6,101.3 331.2,99.2 326.1,92.3 318.0,89.6 312.5,83.3" stroke="#A16207" stroke-width="0.8"/><path d="M312,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="310.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M312,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M560,98L498,84" stroke="#475569" stroke-width=".9"/><path d="M556.5,128.1L497.5,84.7L498.5,83.3L559.5,123.9Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="556.5,128.1 552.7,119.4 543.4,118.5 539.2,110.3 530.3,108.8 525.6,101.3 517.2,99.2 512.1,92.3 504.0,89.6 498.5,83.3" stroke="#A16207" stroke-width="0.8"/><path d="M498,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="496.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M498,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g stroke="#0F172A" stroke-width="1" stroke-linejoin="round"><title>Alerón del puente</title><rect x="160.500" y="85.500" width="33" height="3.200" fill="#475569" stroke="none"/><path d="M170,100L173,105H187L190,100Z" fill="#94A3B8"/><rect x="166" y="90" width="28" height="10" rx="1.500" fill="#E2E8F0"/></g><g><title>Aro salvavidas</title><circle cx="180" cy="95" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="180" cy="95" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="180" cy="95" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g><g><title>Aro salvavidas</title><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g><g><title>Aro salvavidas</title><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g></svg></div><figcaption>Fig. 1.2 Plano diametral</figcaption></figure>
+<p class="upc-p"><i>Perpendicular de popa (P<sub>pp</sub>).</i> Línea vertical cuya posición queda definida en función de la forma de la popa del buque. En los buques con timón y hélice en el plano diametral, la P<sub>pp</sub> pasa por la cara de popa del codaste popel, mientras que en los buques con timón compensado en el plano diametral, la P<sub>pp</sub> coincide con el eje del timón.</p>
+<p class="upc-p"><i>Perpendicular de proa (P<sub>pr</sub>).</i> Línea vertical trazada por la intersección de la línea de flotación que se considere con el canto de proa de la roda. Por tanto esta perpendicular tendrá una posición que variará según la forma de la proa y la flotación tomada. A efectos prácticos se determina que es la perpendicular correspondiente a la flotación de verano o línea de máxima carga.</p>
+<p class="upc-p"><i>Perpendicular media (P<sub>m</sub>).</i> Es la perpendicular equidistante entre las perpendiculares de popa y proa. La perpendicular media se utiliza como línea de referencia para las coordenadas longitudinales, aunque también se puede tomar en su lugar la perpendicular de popa.</p>
+<p class="upc-p"><i>Plano horizontal o plano base;</i> plano horizontal XY. Plano horizontal que corre por la parte inferior de la quilla, por tanto, paralelo a la superficie de la mar. En el supuesto de que la quilla del buque se haya construido con pendiente (quilla con asiento de construcción), se tomará usualmente el punto más bajo de la quilla para trazar el plano base. El plano horizontal contiene la línea base.</p>
+<p class="upc-p"><i>Plano transversal;</i> plano vertical YZ. Plano vertical transversal perpendicular a los planos diametral y base (<a class="fig-link" href="#fig-1-3">Fig. 1.3</a>). Se traza por la perpendicular media o por la perpendicular de popa, llamándose a los planos limitados por los contornos del buque secciones transversales (de la P<sub>m</sub> o P<sub>pp</sub>). En el primer caso se le denomina también cuaderna maestra y su intersección con el plano diametral, coincidente por tanto con la perpendicular media, se denomina, también, por extensión, cuaderna maestra (⊗).</p>
+<p class="upc-p">Sobre el plano transversal distinguiremos la línea de referencia siguiente:</p>
+<div id="fig-1-3"></div><figure class=""><div class="scroll"><svg viewBox="205 0 410 306" class="viejo corto" role="img" aria-label="Buque visto desde popa: babor a la izquierda y estribor a la derecha, con el capitán en el alerón del puente">
+      
+      <line x1="410" y1="32" x2="410" y2="66" stroke="#94A3B8" stroke-width="2.2"/>
+      <line x1="398" y1="42" x2="422" y2="42" stroke="#94A3B8" stroke-width="1.8"/>
+      <line x1="402" y1="51" x2="418" y2="51" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="362" y="66" width="96" height="14" fill="#CBD5E1" stroke="#64748B" stroke-width="1"/>
+      <rect x="366" y="70" width="88" height="5" fill="#475569"/>
+      <!-- Capitán Wally con gorra blanca y prismáticos bien visibles en el alerón -->
+      <g id="capitan-wally">
+        <title>¡Capitán de guardia ojeando el horizonte!</title>
+        <rect x="331" y="66" width="9" height="14" rx="2" fill="#0F172A"/>
+        <rect x="330.5" y="66.5" width="2.5" height="1.5" fill="#FBBF24"/>
+        <rect x="338" y="66.5" width="2.5" height="1.5" fill="#FBBF24"/>
+        <circle cx="335.5" cy="62" r="3.4" fill="#FDBA74"/>
+        <ellipse cx="335.5" cy="58" rx="5.5" ry="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.6"/>
+        <rect x="331.5" y="59.2" width="8" height="1.4" fill="#0F172A"/>
+        <circle cx="335.5" cy="58.4" r="0.9" fill="#FBBF24"/>
+        <path d="M 331,68 L 328,63 L 332,61.5 M 340,68 L 343,63 L 339,61.5" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="333.6" cy="61.8" r="2.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.7"/>
+        <circle cx="337.4" cy="61.8" r="2.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.7"/>
+        <circle cx="333.6" cy="61.8" r="1.1" fill="#38BDF8"/>
+        <circle cx="337.4" cy="61.8" r="1.1" fill="#38BDF8"/>
+      </g>
+      <polygon points="324,80 496,80 496,96 472,102 472,175 348,175 348,102 324,96" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+      <g fill="#64748B">
+        <rect x="360" y="102" width="7" height="7"/><rect x="453" y="102" width="7" height="7"/>
+        <rect x="360" y="124" width="7" height="7"/><rect x="453" y="124" width="7" height="7"/>
+        <rect x="360" y="146" width="7" height="7"/><rect x="453" y="146" width="7" height="7"/>
+      </g>
+      <g stroke="#92400E" stroke-width="0.9">
+        <rect x="387" y="138" width="16" height="32" fill="#D99B26"/>
+        <polygon points="384,138 406,138 403,84 387,84" fill="#EAB308"/>
+        <rect x="415" y="138" width="16" height="32" fill="#CA8A04"/>
+        <polygon points="413,138 433,138 430,86 416,86" fill="#D99B26"/>
+      </g>
+      <rect x="387" y="104" width="7" height="9" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/><rect x="424" y="104" width="7" height="9" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M388,86L318,104" stroke="#475569" stroke-width=".9"/><path d="M384.7,135.1L317.5,105.1L318.5,102.9L387.3,128.9Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.56"/><polyline points="384.7,135.1 379.6,126.0 369.8,128.5 364.3,120.2 354.9,121.8 349.0,114.4 339.9,115.1 333.7,108.7 325.0,108.4 318.5,102.9" stroke="#A16207" stroke-width="1.04"/><path d="M318,104V142.1" stroke="#0F172A" stroke-width=".9"/><rect x="315.66" y="136.9" width="4.680000000000001" height="5.2" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M318,142.1v2.6a2.6,2.6 0 1 1 -2.6,2.6" stroke="#0F172A" stroke-width="1.56"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M429,88L502,104" stroke="#475569" stroke-width=".9"/><path d="M429.8,128.9L501.6,102.9L502.4,105.1L432.2,135.1Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.56"/><polyline points="429.8,128.9 440.0,131.8 445.7,123.1 455.6,125.1 461.7,117.3 471.2,118.5 477.6,111.6 486.8,111.8 493.6,105.8 502.4,105.1" stroke="#A16207" stroke-width="1.04"/><path d="M502,104V142.1" stroke="#0F172A" stroke-width=".9"/><rect x="499.66" y="136.9" width="4.680000000000001" height="5.2" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M502,142.1v2.6a2.6,2.6 0 1 1 -2.6,2.6" stroke="#0F172A" stroke-width="1.56"/></g><path d="M 358,168 L 462,168 L 464,186 L 478,188 L 474,225 L 346,225 L 342,188 L 356,186 Z" fill="#1E293B"/>
+      <path d="M 410,168 L 462,168 L 464,186 L 478,188 L 474,225 L 410,225 Z" fill="#0F172A" fill-opacity="0.35"/>
+      
+      
+      <path d="M 346,225 L 474,225 L 470,268 Q 468,284 450,284 L 370,284 Q 352,284 350,268 Z" fill="#8B1E24"/>
+      <path d="M 410,225 L 474,225 L 470,268 Q 468,284 450,284 L 410,284 Z" fill="#5C1116" fill-opacity="0.4"/>
+      <rect x="235" y="225" width="350" height="72" fill="#0284C7" fill-opacity="0.22" rx="4"/>
+      <line x1="235" y1="225" x2="585" y2="225" stroke="#0284C7" stroke-width="2.6"/>
+      <text x="225" y="229" font-size="12" font-weight="800" fill="#0284C7" text-anchor="end">F</text>
+      <text x="595" y="229" font-size="12" font-weight="800" fill="#0284C7">L</text>
+      <text x="285" y="145" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">Br</text>
+      <text x="535" y="145" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">Er</text>
+      <line x1="410" y1="22" x2="410" y2="302" stroke="#0F172A" stroke-width="1.6" stroke-dasharray="6,3"/>
+      <text x="410" y="16" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle">℄</text>
+      
+    <g class="gente" transform="translate(367,168) scale(0.8,0.8)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(453,168) scale(-0.8,0.8)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g><title>Aro salvavidas</title><circle cx="337" cy="88.5" r="4" fill="none" stroke="#0F172A" stroke-width="3.4"/><circle cx="337" cy="88.5" r="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="337" cy="88.5" r="4" fill="none" stroke="#F97316" stroke-width="2.4" stroke-dasharray="3.1416 3.1416" stroke-dashoffset="1.5708"/></g><g><title>Aro salvavidas</title><circle cx="483" cy="88.5" r="4" fill="none" stroke="#0F172A" stroke-width="3.4"/><circle cx="483" cy="88.5" r="4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="483" cy="88.5" r="4" fill="none" stroke="#F97316" stroke-width="2.4" stroke-dasharray="3.1416 3.1416" stroke-dashoffset="1.5708"/></g></svg></div><figcaption>Fig. 1.3 Sección transversal</figcaption></figure>
+<p class="upc-p"><i>Línea Central (℄).</i> Intersección del plano diametral con el plano transversal, siendo el eje de simetría del barco sobre el cual se miden las coordenadas transversales de las bandas de Er y Br. Otra denominación que recibe es la de línea de crujía.</p>
+<h2 class="upc-sec">1.4 &nbsp;Flotación</h2>
+<p class="upc-p"><i>Plano de flotación y superficie de flotación.</i> El plano de flotación coincide con la superficie horizontal de la mar. Su intersección con el casco del buque define la línea de flotación o flotación, (<a class="fig-link" href="#fig-1-4">Fig. 1.4</a>), como ya se ha indicado. Al área del plano encerrada por la línea de flotación se le denomina superficie de flotación.</p>
+<div id="fig-1-4"></div><figure class=""><canvas id="g4-3d" tabindex="0" role="img" aria-label="Casco cortado por el plano de flotación. Se gira arrastrando o con las flechas."></canvas><div class="ctl"><label for="g4-s">Calado</label><input type="range" id="g4-s" min="1" max="8" step="0.05" value="6"><button id="g4-r" type="button">Vista inicial</button></div><output id="g4-o"></output><figcaption>Fig. 1.4 Flotación</figcaption></figure>
+<p class="upc-p"><i>Línea de flotación de verano o línea de máxima carga.</i> Es la línea de flotación, paralela a la línea base, correspondiente a la situación de máxima carga. En los buques mercantes se toma como línea de máxima carga la línea de carga de verano definida según el Convenio Internacional sobre Líneas de Carga de la IMO.</p>
+<p class="upc-p"><i>Centro de flotación (F).</i> Se llama así al centro de gravedad de cada superficie de flotación. Dada la simetría transversal del buque, F estará sobre el plano diametral cuando el buque esté adrizado.</p>
+<h2 class="upc-sec">1.5 &nbsp;Carena</h2>
+<p class="upc-p"><i>Volumen sumergido (∇).</i> Se denomina volumen sumergido, o de carena del buque, al volumen limitado por el casco y por la superficie de flotación, (<a class="fig-link" href="#fig-1-5">Fig. 1.5</a>).</p>
+<p class="upc-p"><i>Centro de carena (C).</i> Centro de gravedad del volumen sumergido o de carena. Como veremos más adelante, el centro de carena es el centro de presión del agua sobre el casco y está relacionado con el centro de empuje vertical.</p>
+<div id="fig-1-5"></div><figure class=""><div class="scroll"><svg viewBox="25 8 740 230" class="viejo" role="img" aria-label="Perfil con obra muerta, obra viva y centros F y C">
+      <defs><clipPath id="clip-casco-15"><path d="M 92,154 L 652,154 L 660,142 L 700,142 L 690,178 L 692,196 Q 696,208 684,216 L 168,216 Q 135,204 104,192 Q 90,180 92,154 Z"/></clipPath></defs>
+      
+      <g stroke="#0F172A" stroke-width="1.1" fill="#FFFFFF">
+        <defs><linearGradient id="ch2"><stop offset="0" stop-color="#94A3B8"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#A8B5C6"/></linearGradient><linearGradient id="cb2"><stop offset="0" stop-color="#5C1116"/><stop offset=".35" stop-color="#C43A42"/><stop offset="1" stop-color="#701820"/></linearGradient><linearGradient id="cn2"><stop offset="0" stop-color="#0F172A"/><stop offset=".35" stop-color="#475569"/><stop offset="1" stop-color="#0F172A"/></linearGradient><linearGradient id="gr2"><stop offset="0" stop-color="#CA8A04"/><stop offset=".35" stop-color="#FDE047"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs><g stroke="#0F172A" stroke-width="1" stroke-linejoin="round"><path d="M116,154V139Q116,134 121,134H134Q139,134 139,139V154Z" fill="url(#ch2)"/><path d="M121,85V79Q121,77.500 122.500,77.500T124,79V85M127,85V80.500Q127,79 128.500,79T130,80.500V85" fill="#475569"/><path d="M118,134C118,118 116.500,102 116.500,89Q116.500,84 121.500,84H128Q132.500,84 133.500,89C136,102 138,118 138,134Z" fill="url(#ch2)"/><path d="M116.700,95Q125.500,97.500 134.800,95L136.400,106Q126.500,108.500 117.200,106Z" fill="url(#cb2)"/><path d="M116.500,90V89Q116.500,84 121.500,84H128Q132.500,84 133.500,89L133.700,90Q125,92 116.500,90Z" fill="url(#cn2)"/><path d="M122,142H133M122,145.500H133M122,149H133M123,120H132M123,123H132" stroke="#64748B" stroke-width="1.100" stroke-linecap="round" fill="none"/></g>
+        
+        <rect x="143" y="135" width="54" height="19"/><rect x="143" y="116" width="54" height="19"/>
+        <rect x="143" y="97" width="54" height="19"/><rect x="158" y="84" width="38" height="13"/>
+        <polygon points="156,76 198,76 195,84 158,84" fill="#CBD5E1"/><line x1="162" y1="76" x2="162" y2="48" stroke-width="1.5"/>
+      </g>
+      <g stroke="#92400E" stroke-width="1">
+        <rect x="282" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="280,132 294,132 292,98 282,98" fill="#EAB308"/><rect x="287" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        <rect x="372" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="370,132 384,132 382,98 372,98" fill="#EAB308"/><rect x="371" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        
+        <rect x="468" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="466,132 480,132 478,98 468,98" fill="#EAB308"/><rect x="473" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        <rect x="558" y="132" width="10" height="22" fill="#CA8A04"/><polygon points="556,132 570,132 568,98 558,98" fill="#EAB308"/><rect x="557" y="112" width="6" height="8" rx="1" fill="#BAE6FD" stroke="#0F172A" stroke-width=".9"/>
+        
+      </g>
+      <polygon points="104,192 122,196 122,216 105,216" fill="#8B1E24" stroke="#0F172A" stroke-width="1.1"/>
+      <ellipse cx="131" cy="208" rx="3" ry="9" fill="#D97706" stroke="#0F172A" stroke-width="1"/>
+      <g clip-path="url(#clip-casco-15)">
+        <rect x="85" y="135" width="625" height="43" fill="#1E293B"/><rect x="85" y="178" width="625" height="45" fill="#8B1E24"/>
+      </g>
+      <path d="M 92,154 L 652,154 L 660,142 L 700,142 L 690,178 L 692,196 Q 696,208 684,216 L 168,216 Q 135,204 104,192 Q 90,180 92,154 Z" fill="none" stroke="#0F172A" stroke-width="1.6"/>
+      <line x1="115" y1="30" x2="115" y2="232" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/><text x="115" y="24" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">Ppp</text>
+      <line x1="402.5" y1="30" x2="402.5" y2="232" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/><text x="402.5" y="24" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">Pm</text>
+      <line x1="690" y1="30" x2="690" y2="232" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/><text x="690" y="24" font-size="11" font-weight="800" fill="#0F172A" text-anchor="middle">Ppr</text>
+      <text x="535" y="170" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Obra muerta</text>
+      <text x="535" y="206" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Obra viva</text>
+      <rect x="65" y="178" width="665" height="58" fill="#0284C7" fill-opacity="0.16" rx="4"/>
+      <line x1="55" y1="178" x2="740" y2="178" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="47" y="182" font-size="12" font-weight="800" fill="#0284C7" text-anchor="end">F</text><text x="748" y="182" font-size="12" font-weight="800" fill="#0284C7">L</text>
+      <circle cx="322" cy="178" r="4.5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.5"/><text x="308" y="171" font-size="11.5" font-weight="800" fill="#FFFFFF">F</text>
+      <circle cx="386" cy="197" r="4.5" fill="#FBBF24" stroke="#0F172A" stroke-width="1.5"/><text x="368" y="201" font-size="11.5" font-weight="800" fill="#FBBF24">C</text>
+      
+    <g class="gente" transform="translate(181,76) scale(0.72,0.72)"><title>Capitán</title><path d="M-2,-8V0M2,-8V0" stroke="#0F172A" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#0F172A"/><path d="M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#FDBA74"/><ellipse cx="0" cy="-23.6" rx="5" ry="2" fill="#fff" stroke="#0F172A" stroke-width=".6"/><rect x="-3.8" y="-22.6" width="7.6" height="1.4" fill="#0F172A"/><circle cx="0" cy="-23.4" r=".9" fill="#FBBF24"/><rect x="2" y="-21.6" width="5" height="2.4" rx="1" fill="#1E293B"/><path d="M-2,-14H-1M-2,-11H-1" stroke="#FBBF24" stroke-width="1.2"/></g><g class="gente" transform="translate(215,154) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(318,154) scale(0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(338,154) scale(-0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(510,154) scale(0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(610,154) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(674,142) scale(0.72,0.72)"><title>Capitán</title><path d="M-2,-8V0M2,-8V0" stroke="#0F172A" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#0F172A"/><path d="M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#FDBA74"/><ellipse cx="0" cy="-23.6" rx="5" ry="2" fill="#fff" stroke="#0F172A" stroke-width=".6"/><rect x="-3.8" y="-22.6" width="7.6" height="1.4" fill="#0F172A"/><circle cx="0" cy="-23.4" r=".9" fill="#FBBF24"/><rect x="2" y="-21.6" width="5" height="2.4" rx="1" fill="#1E293B"/><path d="M-2,-14H-1M-2,-11H-1" stroke="#FBBF24" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M290,98L352,84" stroke="#475569" stroke-width=".9"/><path d="M290.5,123.9L351.5,83.3L352.5,84.7L293.5,128.1Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="290.5,123.9 300.0,123.3 304.1,114.8 313.2,113.7 317.6,105.8 326.3,104.0 331.2,96.8 339.4,94.4 344.7,87.8 352.5,84.7" stroke="#A16207" stroke-width="0.8"/><path d="M352,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="350.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M352,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M476,98L538,84" stroke="#475569" stroke-width=".9"/><path d="M476.5,123.9L537.5,83.3L538.5,84.7L479.5,128.1Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="476.5,123.9 486.0,123.3 490.1,114.8 499.2,113.7 503.6,105.8 512.3,104.0 517.2,96.8 525.4,94.4 530.7,87.8 538.5,84.7" stroke="#A16207" stroke-width="0.8"/><path d="M538,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="536.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M538,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M374,98L312,84" stroke="#475569" stroke-width=".9"/><path d="M370.5,128.1L311.5,84.7L312.5,83.3L373.5,123.9Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="370.5,128.1 366.7,119.4 357.4,118.5 353.2,110.3 344.3,108.8 339.6,101.3 331.2,99.2 326.1,92.3 318.0,89.6 312.5,83.3" stroke="#A16207" stroke-width="0.8"/><path d="M312,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="310.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M312,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M560,98L498,84" stroke="#475569" stroke-width=".9"/><path d="M556.5,128.1L497.5,84.7L498.5,83.3L559.5,123.9Z" fill="#FEF3C7" fill-opacity=".6" stroke="#A16207" stroke-width="1.2"/><polyline points="556.5,128.1 552.7,119.4 543.4,118.5 539.2,110.3 530.3,108.8 525.6,101.3 517.2,99.2 512.1,92.3 504.0,89.6 498.5,83.3" stroke="#A16207" stroke-width="0.8"/><path d="M498,84V109" stroke="#0F172A" stroke-width=".9"/><rect x="496.2" y="105" width="3.6" height="4" rx="1" fill="#CA8A04" stroke="#0F172A" stroke-width=".6"/><path d="M498,109v2a2,2 0 1 1 -2,2" stroke="#0F172A" stroke-width="1.2"/></g><g stroke="#0F172A" stroke-width="1" stroke-linejoin="round"><title>Alerón del puente</title><rect x="160.500" y="85.500" width="33" height="3.200" fill="#475569" stroke="none"/><path d="M170,100L173,105H187L190,100Z" fill="#94A3B8"/><rect x="166" y="90" width="28" height="10" rx="1.500" fill="#E2E8F0"/></g><g><title>Aro salvavidas</title><circle cx="180" cy="95" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="180" cy="95" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="180" cy="95" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g><g><title>Aro salvavidas</title><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="151" cy="125.5" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g><g><title>Aro salvavidas</title><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#0F172A" stroke-width="2.38"/><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#fff" stroke-width="1.68"/><circle cx="189" cy="125.5" r="2.8" fill="none" stroke="#F97316" stroke-width="1.68" stroke-dasharray="2.1991199999999997 2.1991199999999997" stroke-dashoffset="1.0995599999999999"/></g></svg></div><figcaption>Fig. 1.5 Obra viva y obra muerta</figcaption></figure>
+<p class="upc-p"><i>Obra viva y obra muerta.</i> La obra viva es la parte del buque por debajo de la superficie de flotación, por tanto, la correspondiente a la carena. La parte superior es la obra muerta, y se consideran espacios de la misma al casco, desde la flotación hasta la cubierta más alta que sea continua, resistente y estanca, y a las superestructuras que sean estancas. La obra muerta es, también, la reserva de flotabilidad que tiene el buque para hacer frente a un incremento del volumen sumergido. Con respecto a la obra viva y a la obra muerta, podemos hablar de la superficie y del volumen de cada una de ellas. Por ejemplo, la superficie de la obra viva será la superficie mojada del casco.</p>
+<p class="upc-p">Se define como coeficiente de flotabilidad a la relación entre el volumen de la obra muerta (reserva de flotabilidad) y el volumen de la obra viva (carena)</p>
+<div class="eq"><span><i>Coeficiente de flotabilidad</i> = <span class="fr"><span>Obra muerta</span><span>Obra viva</span></span></span><span>(1.1)</span></div><p class="upc-p"><i>Superficie de deriva.</i> Proyección de la superficie de carena sobre el plano diametral. Esta superficie es importante en los estudios de la resistencia opuesta por el agua al movimiento del buque. En este sentido existe, también, una aceptación del término cuaderna maestra, como proyección de la carena sobre el plano transversal que da la máxima sección.</p>
+<h2 class="upc-sec">1.6 &nbsp;Desplazamiento</h2>
+<p class="upc-p"><i>Desplazamiento (Δ).</i> Peso del buque para una condición de carga dada. Es igual al volumen sumergido por la densidad, Δ=∇·γ, y representa el peso del agua desplazada por este volumen.</p>
+<p class="upc-p">Las unidades utilizadas son metros y toneladas y en unidades anglosajonas pies y <i>Long Tons</i>.</p>
+<div class="eq"><span>Δ = ∇ · γ &emsp; <small>∇ en m³<br>γ en Tm/m³</small></span><span>(1.2)</span></div><p class="upc-p">Unidades anglosajonas:</p>
+<p class="upc-p ind">a) Buque flotando en agua salada:</p><div class="eq"><span>Δ = <span class="fr"><span>∇</span><span>FE</span></span> = <span class="fr"><span>∇</span><span>35</span></span></span><span>(1.3)</span></div><p class="upc-p ind">Δ desplazamiento en <i>Long Ton</i>s (1 <i>Long Ton</i> = 1,016 Tm).</p><p class="upc-p ind">∇ volumen sumergido en pies cúbicos.</p><p class="upc-p ind">FE factor de estiba = 35 pies cúbicos / <i>Long Ton</i>, (agua salada).</p><p class="upc-p ind">b) Buque flotando en agua dulce:</p><div class="eq"><span>Δ = <span class="fr"><span>∇</span><span>FE</span></span> = <span class="fr"><span>∇</span><span>35,84</span></span></span><span>(1.4)</span></div><p class="upc-p ind">FE = 35,84 pies cúbicos / <i>Long Ton</i>, (agua dulce).</p><p class="upc-p">Relación entre el factor de estiba (FE) y la densidad (γ):</p>
+<div class="eq"><span><span class="fr"><span>FE</span><span>35,84</span></span> (pies cúbicos/<i>Long Ton</i>) = FE (m³/Tm)</span><span>(1.5)</span></div><div class="eq"><span>γ (Tm/m³) = <span class="fr"><span>1</span><span>FE (m³/Tm)</span></span></span><span>(1.6)</span></div><p class="upc-p">Según la condición de carga en la que se encuentre el buque tendremos distintos desplazamientos, de los cuales haremos referencia a los siguientes:</p>
+<p class="upc-p"><i>Desplazamiento en rosca.</i> Peso del buque completada su construcción, con maquinaria, instalaciones, botes y accesorios.</p>
+<p class="upc-p"><i>Desplazamiento en lastre.</i> Desplazamiento en rosca aumentado con los pesos necesarios para dejar el buque en condiciones de navegar, pero sin carga comercial. Algunos de estos pesos serán: combustible, aceite, agua, tripulación, víveres, lastre, etc.</p>
+<p class="upc-p"><i>Desplazamiento en máxima carga.</i> Peso del buque cargado hasta los máximos calados permitidos por el Convenio Internacional de Líneas de Carga de la IMO. Cuando dentro de los datos característicos del buque se indica el desplazamiento, éste se refiere al calado de verano, C<sub>v</sub>.</p>
+<p class="upc-p"><i>Desplazamiento en carga.</i> Peso del buque para una condición de carga cualquiera, que no corresponda a ninguna de las definidas anteriormente.</p>
+<p class="upc-p"><i>Centro de gravedad del buque (G).</i> Punto de aplicación del peso del buque, dependiendo del desplazamiento en rosca y de la distribución de pesos que se realice para dejar al barco en unas condiciones de carga.</p>
+<p class="upc-p"><i>Peso muerto.</i> Diferencia entre el desplazamiento de una línea de carga o calado determinado y el desplazamiento del buque en rosca. Dentro del peso muerto estarán, además de la carga, los pertrechos del buque, de manera que éstos deberán racionalizarse en función del viaje para beneficio de la carga.</p>
+<p class="upc-p"><i>Escala de peso muerto.</i> Tabla en la que entrando en la columna de los calados en metros o en pies se halla el desplazamiento del buque y el peso muerto, (<a class="fig-link" href="#fig-1-6">Fig. 1.6</a>). En la misma viene indicada la condición del buque en lastre, y otros datos como el francobordo, las toneladas por centímetro de inmersión y el momento unitario para variar el asiento un centímetro. Cada buque tendrá, por supuesto, su propia tabla de peso muerto.</p>
+<p class="upc-p"><i>Porte.</i> Peso de la carga, pasaje y equipaje; por tanto, se obtiene del peso muerto restándole el peso de los pertrechos.</p>
+<p class="upc-p"><i>Exponente de carga.</i> Relación entre el porte y el desplazamiento correspondiente al calado hasta el que se ha cargado el buque.</p>
+<h2 class="upc-sec">1.7 &nbsp;Arqueo</h2>
+<p class="upc-p"><i>Arqueo.</i> Es la expresión del tamaño de un buque determinado de acuerdo con la Conferencia Internacional sobre Arqueo de Buques de la IMO. Se divide en arqueo bruto y neto, el primero expresa el tamaño total del buque y el segundo expresa la capacidad utilizable para carga y pasaje.</p>
+<div id="fig-1-6"></div><figure class="ancha"><div class="ctl"><label for="g6-s">Calado</label><input type="range" id="g6-s" min="1.95" max="6.25" step="0.01" value="4.5"></div><output id="g6-o"></output><p class="ay">Mueve la línea azul para leer la escala. Valores leídos de la figura del libro, aproximados.</p><div class="scroll"><svg id="g6-2d" class="plano" role="img" aria-label="Escala de peso muerto"></svg></div><p class="ed"><b>Nota de esta edición.</b> En la figura impresa, la columna del peso muerto salta de 2.000 a 2.100, 2.200, 2.400 y 2.600. Por la separación de las marcas y por la diferencia con el desplazamiento, corresponden a 2.200, 2.400, 2.600 y 2.800, que son los valores usados aquí.</p><figcaption>Fig. 1.6 Escala de peso muerto</figcaption></figure>
+<h2 class="upc-sec">1.8 &nbsp;Dimensiones</h2>
+<p class="upc-p"><i>Eslora (E, L).</i> Distancia medida en el sentido longitudinal del buque sobre el plano diametral.</p>
+<p class="upc-p">Según los diferentes puntos de referencia tomados, se obtienen diferentes esloras, de entre las cuales se citan las siguientes, (<a class="fig-link" href="#fig-1-7">Fig. 1.7</a>):</p>
+<p class="upc-p"><i>Eslora de trazado (E<sub>T</sub>).</i> Longitud medida sobre la flotación de verano, desde la perpendicular de popa hasta la intersección de la cara interior de la roda con dicha flotación.</p>
+<p class="upc-p"><i>Eslora entre perpendiculares (E<sub>pp</sub>).</i> Distancia longitudinal comprendida entre la perpendicular de popa y la perpendicular de proa, entendida esta última en la flotación de verano.</p>
+<p class="upc-p"><i>Eslora de la carena (E<sub>∇</sub>).</i> Si para una flotación determinada, limitamos la carena por dos planos transversales en sus extremos de popa y de proa, la distancia entre estos planos será la eslora de la carena para aquella flotación. También se le denomina eslora de desplazamiento.</p>
+<p class="upc-p"><i>Eslora de la flotación (E<sub>fl</sub>).</i> Longitud máxima de la flotación considerada.</p>
+<p class="upc-p"><i>Eslora total (E<sub>t</sub>).</i> Eslora total o máxima es la longitud entre dos planos transversales trazados en los extremos más salientes de popa y de proa del buque; por tanto es su máxima longitud.</p>
+<div id="fig-1-7"></div><figure class="ancha"><div id="g7-b" class="ctl chips"></div><div id="g7"><div class="scroll"><svg viewBox="14 8 796 332" class="viejo" role="img" aria-label="Perfil con las cinco esloras acotadas">
+      <defs>
+        <marker id="aL" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M 10 1 L 0 5 L 10 9 z" fill="#0F172A"/></marker>
+        <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/></marker>
+        <clipPath id="clip-casco-17">
+          <path d="M 55,68 L 165,68 L 185,82 L 645,82 L 662,68 L 765,68 Q 735,112 722,146 Q 705,172 672,172 L 136,172 Q 130,152 118,144 L 88,140 Q 62,126 55,68 Z"/>
+        </clipPath>
+      </defs>
+      
+      <line x1="100" y1="30" x2="100" y2="275" stroke="#0F172A" stroke-width="1.1" stroke-dasharray="3,2"/><text x="100" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppp</text>
+      <line x1="418" y1="30" x2="418" y2="335" stroke="#0F172A" stroke-width="1.1" stroke-dasharray="3,2"/><text x="418" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Pm</text>
+      <line x1="736" y1="30" x2="736" y2="275" stroke="#0F172A" stroke-width="1.1" stroke-dasharray="3,2"/><text x="736" y="23" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">Ppr</text>
+      <g clip-path="url(#clip-casco-17)">
+        <rect x="50" y="65" width="720" height="53" fill="#1E293B" fill-opacity="0.14"/>
+        <rect x="50" y="118" width="720" height="56" fill="#8B1E24" fill-opacity="0.18"/>
+      </g>
+      <polygon points="80,140 108,142 108,172 80,172" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.4"/><circle cx="101" cy="147" r="2.2" fill="#0F172A"/>
+      <path d="M 55,68 L 165,68 L 185,82 L 645,82 L 662,68 L 765,68 Q 735,112 722,146 Q 705,172 672,172 L 136,172 Q 130,152 118,144 L 88,140 Q 62,126 55,68 Z" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+      <path d="M 754,68 Q 726,110 714,145 Q 698,168 668,172" fill="none" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <line x1="58" y1="88" x2="752" y2="88" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="42" y1="118" x2="782" y2="118" stroke="#0284C7" stroke-width="2"/><text x="36" y="114" font-size="11.5" font-weight="800" fill="#0284C7" text-anchor="end">F</text><text x="786" y="114" font-size="11.5" font-weight="800" fill="#0284C7">L</text>
+      <line x1="42" y1="142" x2="782" y2="142" stroke="#0F172A" stroke-width="1.3"/><text x="36" y="138" font-size="11" font-weight="700" fill="#0F172A" text-anchor="end">F'</text><text x="786" y="138" font-size="11" font-weight="700" fill="#0F172A">L'</text>
+      <circle cx="418" cy="118" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/><line x1="398" y1="118" x2="438" y2="118" stroke="#0F172A" stroke-width="2.5"/>
+      <line x1="55" y1="68" x2="55" y2="335" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="65" y1="118" x2="65" y2="305" stroke="#0284C7" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="122" y1="144" x2="122" y2="215" stroke="#8B1E24" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="722" y1="142" x2="722" y2="215" stroke="#8B1E24" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="729" y1="118" x2="729" y2="245" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="765" y1="68" x2="765" y2="335" stroke="#64748B" stroke-width="1" stroke-dasharray="2,2"/>
+      <g class="cotas" font-size="13" font-weight="700" fill="#0F172A">
+        <line x1="124" y1="205" x2="720" y2="205" stroke="#0F172A" stroke-width="1.3" marker-start="url(#aL)" marker-end="url(#aR)"/><text x="165" y="200">Eslora de la carena (E∇)</text>
+        <line x1="102" y1="235" x2="727" y2="235" stroke="#0F172A" stroke-width="1.3" marker-start="url(#aL)" marker-end="url(#aR)"/><text x="165" y="230">Eslora de trazado (ET)</text>
+        <line x1="102" y1="265" x2="734" y2="265" stroke="#0284C7" stroke-width="1.5" marker-start="url(#aL)" marker-end="url(#aR)"/><text x="165" y="260" fill="#0369A1">Eslora entre perpendiculares (Epp)</text>
+        <line x1="67" y1="295" x2="734" y2="295" stroke="#0F172A" stroke-width="1.3" marker-start="url(#aL)" marker-end="url(#aR)"/><text x="165" y="290">Eslora de la flotación (Efl)</text>
+        <line x1="57" y1="325" x2="763" y2="325" stroke="#0F172A" stroke-width="1.4" marker-start="url(#aL)" marker-end="url(#aR)"/><text x="165" y="320">Eslora total (Et)</text>
+      </g>
+      
+    <g class="gente" transform="translate(135,68) scale(0.72,0.72)"><title>Capitán</title><path d="M-2,-8V0M2,-8V0" stroke="#0F172A" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#0F172A"/><path d="M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#FDBA74"/><ellipse cx="0" cy="-23.6" rx="5" ry="2" fill="#fff" stroke="#0F172A" stroke-width=".6"/><rect x="-3.8" y="-22.6" width="7.6" height="1.4" fill="#0F172A"/><circle cx="0" cy="-23.4" r=".9" fill="#FBBF24"/><rect x="2" y="-21.6" width="5" height="2.4" rx="1" fill="#1E293B"/><path d="M-2,-14H-1M-2,-11H-1" stroke="#FBBF24" stroke-width="1.2"/></g><g class="gente" transform="translate(250,82) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g><g class="gente" transform="translate(500,82) scale(0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(520,82) scale(-0.72,0.72)"><title>Estibador</title><path d="M-2,-8V0M2,-8V0" stroke="#334155" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#EA580C"/><path d="M4,-15L8,-13M-4,-15L-7,-19" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#8D5524"/><path d="M-4,-21A4,4 0 0 1 4,-21Z" fill="#FACC15" stroke="#0F172A" stroke-width=".6"/><path d="M-4,-12H4" stroke="#FEF08A" stroke-width="1.6"/></g><g class="gente" transform="translate(705,68) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g></svg></div></div><figcaption>Fig. 1.7 Esloras</figcaption></figure>
+<p class="upc-p"><i>Manga (M, B).</i> Distancia medida horizontalmente en el sentido transversal del buque. Según los puntos que se tomen como referencia se obtendrán diferentes mangas, (<a class="fig-link" href="#fig-1-8">Fig. 1.8</a>).</p>
+<p class="upc-p"><i>Manga de trazado (M<sub>T</sub>).</i> La manga máxima de trazado o manga fuera de miembros, por tanto, sin el espesor del forro del casco.</p>
+<p class="upc-p"><i>Manga fuera de forros (M<sub>M</sub>), o manga en el fuerte.</i> Es la dimensión transversal máxima del buque, incluido el espesor del forro; es decir, es la manga de trazado más el espesor del forro.</p>
+<p class="upc-p"><i>Manga máxima de la flotación (M<sub>fl</sub>).</i> Distancia transversal máxima de la flotación que se considere. Puede tomarse fuera de miembros o fuera de forros.</p>
+<div id="fig-1-8"></div><figure class=""><div id="g8-b" class="ctl chips"></div><output id="g8-o"></output><svg id="g8-2d" class="full" role="img" aria-label="Sección maestra con mangas y puntales acotados"></svg><p class="ay">El espesor del forro está exagerado.</p><figcaption>Fig. 1.8 Mangas y puntales</figcaption></figure>
+<p class="upc-p"><i>Puntal (P, D).</i> Distancia vertical en la sección media del barco entre el plano de la quilla y la cubierta, (<a class="fig-link" href="#fig-1-8">Fig. 1.8</a>).</p>
+<p class="upc-p"><i>Puntal de trazado (P<sub>T</sub>).</i> Medido en la cuaderna maestra, entre la cara alta de la quilla y la intersección del canto alto del bao de la cubierta corrida más alta con el costado. El puntal de trazado puede definirse también para cualquier otra cubierta.</p>
+<p class="upc-p"><i>Puntal máximo (P<sub>C</sub>).</i> Distancia vertical medida en la sección de la perpendicular media, desde la cara exterior de la quilla hasta el canto alto del bao en su intersección con el costado. Se le denomina también puntal de construcción.</p>
+<p class="upc-p"><i>Puntal de entrepuente.</i> Distancia vertical entre dos cubiertas contiguas, medida en el costado entre los cantos altos de los baos correspondientes.</p>
+<h2 class="upc-sec">1.9 &nbsp;Calados</h2>
+<p class="upc-p">El calado (C, T, d) en un punto cualquiera de una flotación es la distancia vertical entre éste y la línea base, con el espesor del forro incluido, (<a class="fig-link" href="#fig-1-9">Fig. 1.9</a>), caso de no estar incluido se obtendrá el calado de trazado.</p>
+<div id="fig-1-9"></div><figure class="ancha"><div class="ctl tres"><div><label for="g9-pp">Calado de popa</label><input type="range" id="g9-pp" min="3" max="8.5" step="0.05" value="6.8"></div><div><label for="g9-pm">Calado en el medio</label><input type="range" id="g9-pm" min="3" max="8.5" step="0.05" value="5.6"></div><div><label for="g9-pr">Calado de proa</label><input type="range" id="g9-pr" min="3" max="8.5" step="0.05" value="4.4"></div></div><output id="g9-o"></output><svg id="g9-2d" class="full" role="img" aria-label="Buque con la flotación inclinada y los calados acotados"></svg><p class="ay">La escala vertical está exagerada para que se aprecie el asiento.</p><figcaption>Fig. 1.9 Calados</figcaption></figure>
+<p class="upc-p"><i>Calado de popa (C<sub>pp</sub>).</i> Calado medido en la perpendicular de popa.</p>
+<p class="upc-p"><i>Calado de proa (C<sub>pr</sub>).</i> Calado medido en la perpendicular de proa.</p>
+<p class="upc-p"><i>Asiento (A).</i> Diferencia entre el calado de popa y el calado de proa de una flotación determinada.</p>
+<div class="eq"><span>A = C<sub>pp</sub> − C<sub>pr</sub></span><span>(1.7)</span></div><table class="lib"><tr><td>C<sub>pp</sub> &gt; C<sub>pr</sub></td><td>A &gt; 0</td><td>(asiento positivo o apopante)</td></tr><tr><td>C<sub>pp</sub> &lt; C<sub>pr</sub></td><td>A &lt; 0</td><td>(asiento negativo o aproante)</td></tr><tr><td>C<sub>pp</sub> = C<sub>pr</sub></td><td>A = 0</td><td>(aguas iguales)</td></tr></table>
+<p class="upc-p"><i>Alteración (a).</i> Diferencia entre los asientos de dos flotaciones. Si se denomina al asiento de la flotación inicial A<sub>i</sub>, y al asiento de la flotación final A<sub>f</sub>, la alteración será:</p>
+<div class="eq"><span>a = A<sub>f</sub> − A<sub>i</sub></span><span>(1.8)</span></div><div class="eq"><span>A<sub>i</sub> = C<sub>ppi</sub> − C<sub>pri</sub></span><span>(1.9)</span></div><div class="eq"><span>A<sub>f</sub> = C<sub>ppf</sub> − C<sub>prf</sub></span><span>(1.10)</span></div><table class="lib"><tr><td>A<sub>f</sub> &gt; A<sub>i</sub></td><td>a &gt; 0</td><td>(alteración apopante)</td></tr><tr><td>A<sub>f</sub> &lt; A<sub>i</sub></td><td>a &lt; 0</td><td>(alteración aproante)</td></tr><tr><td>A<sub>f</sub> = A<sub>i</sub></td><td>a = 0</td><td></td></tr></table>
+<p class="upc-p"><i>Calado en el medio.</i> Calado medido en la perpendicular media. La semisuma de los calados de popa y de proa (C<sub>pm</sub>) debería coincidir con el calado en el medio, lo cual no suele suceder debido a las deformaciones de quebranto o de arrufo que pueda tener el buque. En el primer caso las cabezas o extremos estarán más bajos que el centro del buque, con lo cual la quilla tendrá curvatura hacia arriba, y en el segundo caso sucederá lo contrario, es decir, la quilla estará curvada hacia abajo.</p>
+<div class="eq"><span>C<sub>pm</sub> = <span class="fr"><span>C<sub>pp</sub> + C<sub>pr</sub></span><span>2</span></span></span><span>(1.11)</span></div><p class="upc-p">En el quebranto el calado por semisuma será mayor que el calado leído en la escala de la perpendicular media, y en el arrufo será menor.</p>
+<p class="upc-p"><i>Calado medio (C<sub>m</sub>).</i> Calado en la vertical de F, centro de gravedad de la flotación que se considere. El calado medio se obtiene por cálculo a partir de la semisuma de los calados de popa y proa, con una corrección por asiento y valor de la posición de F con respecto a la P<sub>m</sub>.</p>
+<p class="upc-p"><i>Escala de calados.</i> Los calados se miden en unas escalas situadas a cada banda, a proa y a popa, y en algunos buques también en la perpendicular media. Las escalas van en decímetros, en cuyo caso se representan solamente los valores pares, o en pies, figurando tanto los pares como los impares, con lo que en este caso es usual grabarlos en números romanos.</p>
+<p class="upc-p">La lectura de las escalas de calados se realiza de acuerdo con lo siguiente: el pie del número indica el calado, siendo la altura del número un centímetro o media pulgada, según el caso; por tanto, las posiciones intermedias se obtendrán proporcionalmente, (<a class="fig-link" href="#fig-1-10">Fig. 1.10</a>). Para relacionar ambas escalas, se indican las equivalencias entre pies, pulgadas y centímetros.</p>
+<table class="lib"><tr><td>1 pie = 12 pulgadas</td><td>(1’ = 12”)</td></tr><tr><td>1 pulgada = 2,54 cm</td><td>(1” = 2,54 cm)</td></tr><tr><td>1 pie = 30,48 cm</td><td>(1’ = 30,48 cm)</td></tr></table>
+<div id="fig-1-10"></div><figure class=""><div class="ctl"><label for="c10-slider">Nivel del agua</label><input type="range" id="c10-slider" min="1.95" max="3.25" step="0.01" value="2.3"><span id="c10-val" hidden></span></div><output id="c10-display"></output><p class="ay">Son dos buques distintos: uno marcado en decímetros y otro en pies.</p><div class="scroll"><svg id="c10-svg" viewBox="30 4 765 254" class="viejo" xmlns="http://www.w3.org/2000/svg" style="cursor:ns-resize;user-select:none;">
+      <text x="210" y="18" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">Escala en decímetros</text>
+      <path d="M 45,34 L 318,34 L 256,172 L 45,172 Z" fill="#1E293B"/>
+      <line x1="45" y1="50" x2="311" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+      <path d="M 45,172 L 256,172 L 245,212 Q 276,228 266,246 L 45,246 Z" fill="#8B1E24"/>
+      <g id="c10-m-marks"></g>
+
+      <line x1="408" y1="14" x2="408" y2="255" stroke="#CBD5E1" stroke-dasharray="4,4"/>
+
+      <text x="615" y="18" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">Escala en pies</text>
+      <path d="M 435,34 L 708,34 L 646,172 L 435,172 Z" fill="#1E293B"/>
+      <line x1="435" y1="50" x2="701" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+      <path d="M 435,172 L 646,172 L 635,212 Q 666,228 656,246 L 435,246 Z" fill="#8B1E24"/>
+      <g id="c10-i-marks"></g>
+
+      <path id="c10-water-fill" fill="#0284C7" fill-opacity="0.24"/>
+      <path id="c10-water-line" fill="none" stroke="#0284C7" stroke-width="2"/>
+
+      
+    <g class="gente" transform="translate(75,32) scale(0.72,0.72)"><title>Capitán</title><path d="M-2,-8V0M2,-8V0" stroke="#0F172A" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#0F172A"/><path d="M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#FDBA74"/><ellipse cx="0" cy="-23.6" rx="5" ry="2" fill="#fff" stroke="#0F172A" stroke-width=".6"/><rect x="-3.8" y="-22.6" width="7.6" height="1.4" fill="#0F172A"/><circle cx="0" cy="-23.4" r=".9" fill="#FBBF24"/><rect x="2" y="-21.6" width="5" height="2.4" rx="1" fill="#1E293B"/><path d="M-2,-14H-1M-2,-11H-1" stroke="#FBBF24" stroke-width="1.2"/></g><g class="gente" transform="translate(465,32) scale(0.72,0.72)"><title>Marinero</title><path d="M-2,-8V0M2,-8V0" stroke="#1D4ED8" stroke-width="2.6"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="#fff"/><path d="M4,-15L8,-21M-4,-15L-6,-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="-20" r="3.3" fill="#C68642"/><path d="M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z" fill="#fff" stroke="#0F172A" stroke-width=".7"/><path d="M-4,-14.5H4M-4,-11.5H4" stroke="#1D4ED8" stroke-width="1.3"/><rect x="-4" y="-17" width="8" height="10" rx="2" fill="none" stroke="#0F172A" stroke-width=".6"/></g></svg></div><p class="ed"><b>Nota de esta edición.</b> El libro imprime «un centímetro o media pulgada» como altura del número. Según su propia figura, la altura es de un decímetro o medio pie (6 pulgadas).</p><figcaption>Fig. 1.10 Lectura de las escalas de calados</figcaption></figure>
+<p class="upc-p"><i>Francobordo.</i> Distancia medida verticalmente en el centro del buque, desde la intersección de la cara superior de la cubierta de francobordo (definida de acuerdo con el Convenio Internacional sobre Líneas de Carga de la IMO) con la superficie exterior del forro, hasta la línea de flotación de carga correspondiente. Su función es la de limitar la carga máxima que pueda tomar un buque, (<a class="fig-link" href="#fig-1-9">Fig. 1.9</a>).</p>
+<h2 class="upc-sec">1.10 &nbsp;Coeficientes de formas</h2>
+<p class="upc-p">La eslora, manga y puntal son datos de dimensiones lineales del buque, longitudinal, transversal y vertical, respectivamente, pero para tener una idea de las formas del casco, por ejemplo, si la carena corresponde a un buque de líneas finas o de líneas llenas, se utilizan los coeficientes de afinamiento. Los datos para el cálculo de los coeficientes suelen ser datos de trazado.</p>
+<p class="upc-p"><i>Coeficiente de afinamiento cúbico o de bloque (K<sub>b</sub>, δ).</i> Relación entre el volumen de trazado desplazado por el buque o volumen sumergido y el prisma rectangular que tiene por dimensiones la eslora, la manga y el calado hasta la flotación considerada, (<a class="fig-link" href="#fig-1-11">Fig. 1.11</a>).</p>
+<div class="eq"><span>K<sub>b</sub> = δ = <span class="fr"><span>Volumen de la carena</span><span>vol. prisma rectangular</span></span> = <span class="fr"><span>∇</span><span>E · M · C</span></span></span><span>(1.12)</span></div><div id="fig-1-11"></div><figure class=""><canvas id="g11-3d" tabindex="0" role="img" aria-label="Carena dentro de su prisma rectangular. Se gira arrastrando o con las flechas."></canvas><div class="ctl"><label for="g11-s">Calado</label><input type="range" id="g11-s" min="1.5" max="8" step="0.05" value="6"><button id="g11-r" type="button">Vista inicial</button></div><output id="g11-o"></output><figcaption>Fig. 1.11 Coeficiente de afinamiento cúbico</figcaption></figure>
+<p class="upc-p"><i>Coeficiente de afinamiento de líneas de agua o superficial (K<sub>s</sub>, α).</i> Relación entre al área de la línea de agua o flotación y la de un rectángulo cuya eslora y manga de trazado son las de la flotación, (<a class="fig-link" href="#fig-1-12">Fig. 1.12</a>).</p>
+<div id="fig-1-12"></div><figure class=""><div class="ctl"><label for="g12-s">Calado</label><input type="range" id="g12-s" min="1.5" max="8" step="0.05" value="6"></div><output id="g12-o"></output><svg id="g12-2d" class="full" role="img" aria-label="Flotación dentro de su rectángulo"></svg><figcaption>Fig. 1.12 Coeficiente de afinamiento superficial</figcaption></figure>
+<div class="eq"><span>K<sub>s</sub> = α = <span class="fr"><span>Superficie de flotación</span><span>Eslora × Manga</span></span> = <span class="fr"><span>S<sub>F</sub></span><span>E · M</span></span></span><span>(1.13)</span></div><p class="upc-p"><i>Coeficiente de afinamiento de la cuaderna maestra (K<sub>m</sub>, β).</i> Relación entre el área de la cuaderna maestra hasta una flotación y el área de un rectángulo cuyas dimensiones son el calado y la manga de trazado de la misma, (<a class="fig-link" href="#fig-1-13">Fig. 1.13</a>).</p>
+<div class="eq"><span>K<sub>m</sub> = β = <span class="fr"><span>Superficie de la maestra</span><span>Manga × Calado</span></span> = <span class="fr"><span>S<sub>m</sub></span><span>M · C</span></span></span><span>(1.14)</span></div><div id="fig-1-13"></div><figure class=""><div class="ctl"><label for="g13-s">Calado</label><input type="range" id="g13-s" min="1.5" max="8" step="0.05" value="6"></div><output id="g13-o"></output><svg id="g13-2d" class="full" role="img" aria-label="Cuaderna maestra dentro de su rectángulo"></svg><figcaption>Fig. 1.13 Coeficiente de afinamiento de la cuaderna maestra</figcaption></figure>
+<p class="upc-p"><i>Coeficiente de afinamiento cilíndrico o prismático (K<sub>p</sub>, φ).</i> Relación entre el volumen sumergido del buque y el de un prisma de sección transversal constante e igual al área de la cuaderna maestra hasta la flotación, y que tiene por longitud la eslora, (<a class="fig-link" href="#fig-1-14">Fig. 1.14</a>).</p>
+<div class="eq"><span>K<sub>p</sub> = φ = <span class="fr"><span>Volumen sumergido</span><span>Superficie maestra × Eslora</span></span> = <span class="fr"><span>∇</span><span>S<sub>m</sub> · E</span></span></span><span>(1.15)</span></div><p class="upc-p">Relación entre los coeficientes φ, δ, β.</p><div class="eq"><span>φ = <span class="fr"><span>∇</span><span>S<sub>m</sub> · E</span></span> = <span class="fr"><span>∇</span><span>E · M · C</span></span> · <span class="fr"><span>M · C</span><span>S<sub>m</sub></span></span> = <span class="fr"><span>δ</span><span>β</span></span></span><span>(1.16)</span></div><div id="fig-1-14"></div><figure class=""><canvas id="g14-3d" tabindex="0" role="img" aria-label="Carena dentro del prisma de sección igual a la maestra. Se gira arrastrando o con las flechas."></canvas><div class="ctl"><label for="g14-s">Calado</label><input type="range" id="g14-s" min="1.5" max="8" step="0.05" value="6"><button id="g14-r" type="button">Vista inicial</button></div><output id="g14-o"></output><figcaption>Fig. 1.14 Coeficiente de afinamiento prismático</figcaption></figure>
+<p class="upc-p"><i>Coeficiente de afinamiento prismático del cuerpo de popa (φ<sub>popa</sub>).</i> Relación entre el volumen sumergido de popa y el de un prisma que tiene por sección la cuaderna maestra y como longitud la mitad de la eslora.</p>
+<div class="eq"><span>φ<sub>popa</sub> = <span class="fr"><span>Volumen sumergido de popa</span><span>Superficie maestra × ½ Eslora</span></span> = <span class="fr"><span>∇<sub>popa</sub></span><span>S<sub>m</sub> · ½ E</span></span></span><span>(1.17)</span></div><p class="upc-p"><i>Coeficiente de afinamiento prismático del cuerpo de proa (φ<sub>proa</sub>).</i> Relación entre el volumen sumergido de proa y el de un prisma de sección constante e igual a la cuaderna maestra y de longitud la mitad de la eslora.</p>
+<div class="eq"><span>φ<sub>proa</sub> = <span class="fr"><span>Volumen sumergido de proa</span><span>Superficie maestra × ½ Eslora</span></span> = <span class="fr"><span>∇<sub>proa</sub></span><span>S<sub>m</sub> · ½ E</span></span></span><span>(1.18)</span></div><p class="upc-p"><i>Coeficiente de afinamiento prismático vertical (φ<sub>v</sub>).</i> Relación entre el volumen sumergido del buque y el de un prisma de sección horizontal constante e igual al área de la flotación máxima para este volumen y de altura el calado.</p>
+<div class="eq"><span>φ<sub>v</sub> = <span class="fr"><span>Volumen sumergido</span><span>Superficie flotación × calado</span></span> = <span class="fr"><span>∇</span><span>S<sub>F</sub> · C</span></span></span><span>(1.19)</span></div><p class="upc-p">Además se utilizan como parámetros para el estudio, diseño y comparación de buques las siguientes relaciones:</p>
+<table class="lib"><tr><td>Eslora/Calado,</td><td>E/C</td></tr><tr><td>Eslora/Manga,</td><td>E/M</td></tr><tr><td>Manga/Calado,</td><td>M/C</td></tr></table>
+<h2 class="upc-sec">1.11 &nbsp;Plano de formas</h2>
+<p class="upc-p"><i>Plano de formas.</i> Como plano de formas o plano de trazado se entiende el conjunto de planos sobre los cuales se representan las formas del casco del buque, (Fig. 2.4, del capítulo siguiente). Los planos de referencia son el longitudinal, el horizontal y el transversal.</p>
+<p class="upc-p">En el plano longitudinal se representan las intersecciones de planos paralelos al diametral con el casco. Cuando la línea que representa a la cubierta está más elevada en la proa y en la popa que en el centro, se dice que la cubierta tiene arrufo, siendo su misión evitar en lo posible que el agua embarque por los extremos, principalmente por la proa. En el plano horizontal se proyectan las líneas de agua que resultan de la intersección de los planos de las distintas flotaciones con el casco.</p>
+<p class="upc-p">En el plano transversal, se trazan las intersecciones de las secciones transversales o cuadernas con el casco. A la sección transversal de mayor área se le denomina aquí cuaderna maestra y suele coincidir con la sección transversal media.</p>
+<p class="upc-p">Se define como brusca, en una sección transversal, a la curvatura de la cubierta con pendiente del centro hacia los costados. Tiene una doble misión: desalojar rápidamente el agua embarcada y aumentar la resistencia longitudinal del buque.</p>
+<p class="upc-p"><i>Astilla muerta.</i> El fondo del buque puede no ser plano. Si desde la quilla trazamos una tangente al fondo y una línea horizontal, el ángulo que forman es el ángulo de astilla muerta, (<a class="fig-link" href="#fig-1-15">Fig. 1.15</a>). También puede definirse por la elevación de la tangente al fondo sobre la línea horizontal medida en la prolongación del costado.</p>
+<div class="eq"><span>tan α = <span class="fr"><span>a</span><span>M/2</span></span></span><span>(1.20)</span></div><table class="lib"><tr><td>a</td><td>astilla muerta</td></tr><tr><td>α</td><td>ángulo de astilla muerta o astilla muerta</td></tr></table>
+<div id="fig-1-15"></div><figure class=""><div class="ctl"><label for="g15-s">Astilla muerta</label><input type="range" id="g15-s" min="0" max="2" step="0.05" value="1.2"></div><output id="g15-o"></output><svg id="g15-2d" class="full" role="img" aria-label="Fondo del buque con la tangente y el ángulo de astilla muerta"></svg><figcaption>Fig. 1.15 Astilla muerta</figcaption></figure>
+<h2 class="upc-sec">1.12 &nbsp;Situación de un punto en el buque</h2>
+<p class="upc-p">En el barco hay que indicar la situación de los centros de flotación, carena, gravedad del buque, gravedad de un peso, etc. Para ello utilizaremos como líneas de referencia la línea base, la línea central, y la cuaderna maestra o, en su lugar, la perpendicular de popa.</p>
+<p class="upc-p">Tomaremos como ejemplos las situaciones de F, C y G, centros de flotación, carena y gravedad del buque respectivamente.</p>
+<p class="upc-p">La posición vertical se toma sobre la línea base (quilla); siempre será positiva y no es necesario poner signo.</p>
+<table class="lib"><tr><td>KC</td><td>altura del c. de c. sobre la quilla</td></tr><tr><td>KG</td><td>altura del c. de g. sobre la quilla</td></tr></table>
+<p class="upc-p">Transversalmente tomaremos como eje la línea central. Las distancias a estribor de esta línea serán positivas y a babor negativas. Es necesario reflejar el signo en el valor.</p>
+<table class="lib"><tr><td>℄G</td><td>Er (+)</td><td>Br (−)</td></tr></table>
+<p class="upc-p">Y finalmente la posición longitudinal se establece con respecto a la cuaderna maestra (⊗) o a la perpendicular de popa (P<sub>pp</sub>).</p>
+<p class="upc-p">Al tomar distancias a la cuaderna maestra, cuando éstas sean hacia popa se les da signo positivo y así se indicará, y hacia proa signo negativo.</p>
+<table class="lib"><tr><td>⊗F</td><td></td><td></td></tr><tr><td>⊗C</td><td>Pp (+)</td><td>Pr (−)</td></tr><tr><td>⊗G</td><td></td><td></td></tr></table>
+<p class="upc-p">Cuando la línea de referencia sea la perpendicular de popa, las distancias serán prácticamente siempre positivas, con lo que no es necesario indicar esta circunstancia, salvo que fuera negativa.</p>
+<table class="lib"><tr><td>P<sub>pp</sub>F</td></tr><tr><td>P<sub>pp</sub>C</td></tr><tr><td>P<sub>pp</sub>G</td></tr></table>
+<figure class="ancha"><div class="ctl tres"><div><label for="gs-x">⊗G</label><input type="range" id="gs-x" min="-45" max="45" step="0.5" value="12"></div><div><label for="gs-y">℄G</label><input type="range" id="gs-y" min="-6" max="6" step="0.1" value="2.5"></div><div><label for="gs-z">KG</label><input type="range" id="gs-z" min="0.5" max="9" step="0.1" value="5.5"></div></div><output id="gs-o"></output><svg id="gs-2d" class="full" role="img" aria-label="Coordenadas de G en el perfil y en la sección"></svg><figcaption>Gráfico añadido, no figura en el libro: situación de F, C y G con sus signos</figcaption></figure><h2 class="upc-sec">1.13 &nbsp;Curvas hidrostáticas</h2>
+<p class="upc-p">Las curvas hidrostáticas son unas gráficas (también pueden estar tabuladas) en las que entrando con el calado medio del buque se obtiene la información necesaria para solucionar los diferentes problemas que se presentan en Teoría del Buque. Los datos de las curvas han sido previamente calculados a partir de los planos de formas, por tanto son datos afectados por la geometría concreta de cada buque. Las flotaciones para las cuales se ha obtenido la información son paralelas entre sí, siendo el asiento de los calados el de construcción, el cual es, usualmente, cero en los buques mercantes. Los cálculos de los datos que se representan en las curvas han sido realizados considerando el buque adrizado.</p>
+<p class="upc-p">Entre otros datos, las curvas hidrostáticas dan para cada calado: desplazamiento, volumen sumergido, posición vertical y longitudinal del centro de carena, área de la flotación, posición longitudinal del centro de flotación, coeficientes de afinamiento,..., (Apéndice I).</p>
+<p class="upc-p">Como abreviatura de curvas hidrostáticas, se utilizará CH.</p>
+
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Flotabilidad y estabilidad</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/handle/2099.3/36216" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+const GENTE={"capitan": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#0F172A\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#0F172A\"/><path d=\"M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#FDBA74\"/><ellipse cx=\"0\" cy=\"-23.6\" rx=\"5\" ry=\"2\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".6\"/><rect x=\"-3.8\" y=\"-22.6\" width=\"7.6\" height=\"1.4\" fill=\"#0F172A\"/><circle cx=\"0\" cy=\"-23.4\" r=\".9\" fill=\"#FBBF24\"/><rect x=\"2\" y=\"-21.6\" width=\"5\" height=\"2.4\" rx=\"1\" fill=\"#1E293B\"/><path d=\"M-2,-14H-1M-2,-11H-1\" stroke=\"#FBBF24\" stroke-width=\"1.2\"/>", "marinero": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#1D4ED8\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#fff\"/><path d=\"M4,-15L8,-21M-4,-15L-6,-10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#C68642\"/><path d=\"M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".7\"/><path d=\"M-4,-14.5H4M-4,-11.5H4\" stroke=\"#1D4ED8\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\".6\"/>", "estibador": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#334155\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#EA580C\"/><path d=\"M4,-15L8,-13M-4,-15L-7,-19\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#8D5524\"/><path d=\"M-4,-21A4,4 0 0 1 4,-21Z\" fill=\"#FACC15\" stroke=\"#0F172A\" stroke-width=\".6\"/><path d=\"M-4,-12H4\" stroke=\"#FEF08A\" stroke-width=\"1.6\"/>"};/* hidrostáticas del casco de ejemplo */
+const hid=c=>{const n=160,dx=115/n,m=26;let V=0,Mx=0,Mz=0,S=0,Fx=0,Vp=0;for(let i=0;i<=n;i++){const x=-7+i*dx;let a=0,az=0;for(let j=0;j<=m;j++){const t=j/m,z=c*t*t,w=(j?z-c*((j-1)/m)**2:0)/2+(j<m?c*((j+1)/m)**2-z:0)/2,y=2*semi(x,z);a+=y*w;az+=y*z*w}const y=2*semi(x,c-1e-6);V+=a*dx;Mx+=a*x*dx;Mz+=az*dx;S+=y*dx;Fx+=y*x*dx;if(x<50)Vp+=a*dx;else if(x-dx<50)Vp+=a*(dx/2-(x-50))}
+  let Sm=0;for(let j=0;j<200;j++)Sm+=2*semi(50,c*(j+.5)/200)*c/200;return{V,S,xF:Fx/S,xC:Mx/V,KC:Mz/V,Sm,Vp,Vr:V-Vp}};
+const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}), sg2=n=>(n<0?'−':'+')+F2(Math.abs(n)), F3=n=>n.toFixed(3).replace('.',',');
+const M16=2*B;
+const fle=(x1,y1,x2,y2,c,w=1.6)=>{const l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,p=(x,y,s)=>`M${x+s*(u*8-v*3.6)},${y+s*(v*8+u*3.6)}L${x},${y}L${x+s*(u*8+v*3.6)},${y+s*(v*8-u*3.6)}`;return ruta(`M${x1},${y1}L${x2},${y2}${p(x1,y1,1)}${p(x2,y2,-1)}`,c,w)};
+const yo=(t,x,y,s=.8,v=1)=>`<g transform="translate(${x},${y}) scale(${s*v},${s})">${GENTE[t]}</g>`;
+const obs=(id,f)=>{const el=$(id);const o=new ResizeObserver(()=>el.clientWidth&&f(el));o.observe(el);return()=>el.clientWidth&&f(el)};
+
+/* ===== Escena 3D ===== */
+function escena(id,yaw0,pit0,dib){
+  const cv=$(id+'-3d');let yaw=yaw0,pit=pit0,W=0,H=0,cola=0;
+  function pinta(){if(!W)return;const g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit),ext=Math.abs(cA)*63+Math.abs(sA)*12,k=Math.min((W-28)/2/ext,H/2/(10+(Math.abs(sA)*57+Math.abs(cA)*10)*Math.abs(sP)));
+    const P=([x,y,z])=>{x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]},V=[-sA*cP,-cA*cP,sP],L=[-.25,-.55,.8];
+    const A={g,W,H,P,V,
+      poli(p,o={}){g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});if(o.c!==0)g.closePath();if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.setLineDash(o.d||[]);g.strokeStyle=o.s;g.lineWidth=o.w||1;g.stroke();g.setLineDash([])}},
+      casco(e=2,v=99,sg=-1,alfa=1){const r=[];for(const m of malla){const q=recorta(m.q,e,v,sg);if(q.length<3)continue;const a=q[0],b=q[1],c=q[2],f=q[q.length-1],u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[f[0]-b[0],f[1]-b[1],f[2]-b[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+          if(alfa<1){const my=q.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;if(ok===null)continue;if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<=0)continue}
+          else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+          const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
+        r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
+      punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
+    dib(A)}
+  const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;cv.addEventListener('pointerdown',e=>{ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!ag)return;yaw+=(e.clientX-ag[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-ag[1])*.006,-.5,1.45);ag=[e.clientX,e.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  $(id+'-r').addEventListener('click',()=>{yaw=yaw0;pit=pit0;pide()});
+  const s=$(id+'-s');if(s)s.addEventListener('input',pide);return pide}
+const flot=z=>{const c=cAgua(z);return[...c.map(q=>[q[0],q[1],z]),...c.reverse().map(q=>[q[0],-q[1],z])]};
+const secc=(x,z)=>{const c=cCuad(50).filter(q=>q[1]<z);c.push([semi(50,z),z]);return[...c.map(q=>[x,q[0],q[1]]),...c.reverse().map(q=>[x,-q[0],q[1]])]};
+const perf=[...popaPerfil.filter(q=>q[1]<=cub(q[0])+SUP).reverse(),...proaPerfil.filter(q=>q[1]<=cub(q[0])+SUP)].map(q=>[q[0],0,q[1]]);
+
+/* 1.1 */
+{let xt=0;const rep=escena('g1',.5,.4,A=>{
+  const l=[[-12,0,-4],[112,0,-4],[112,0,19],[-12,0,19]],h=[[-12,-15,0],[112,-15,0],[112,15,0],[-12,15,0]],t=[[xt,-15,-4],[xt,15,-4],[xt,15,19],[xt,-15,19]];
+  A.poli(h,{f:'#0284C733',s:C.a});A.poli(l,{f:'#B4530922',s:C.l});A.poli(t,{f:'#8B1E2422',s:C.c});
+  A.casco();
+  A.poli(h,{f:'#0284C714',s:C.a,w:1.3});A.poli(l,{f:'#B4530918',s:C.l,w:1.3});A.poli(t,{f:'#8B1E2418',s:C.c,w:1.3});
+  A.poli(perf,{c:0,s:'#fff',w:2.6});A.poli(perf,{c:0,s:C.l,w:1.4});
+  A.poli([[-12,0,0],[112,0,0]],{c:0,s:C.t,w:1.4,d:[5,3]});A.poli([[xt,0,-4],[xt,0,19]],{c:0,s:C.t,w:1.4,d:[5,3]});A.poli([[xt,-15,0],[xt,15,0]],{c:0,s:C.t,w:1.4,d:[5,3]});
+  A.txt([112,0,0],'X',C.t,-10,16);A.txt([xt,-15,0],'Y',C.t,8,16);A.txt([xt,0,19],'Z',C.t,12,14);
+  A.txt([88,0,19],'Plano longitudinal',C.l,0,-8);A.txt([88,-15,0],'Plano horizontal',C.a,0,18);A.txt([xt,15,19],'Plano transversal',C.c,20,-8)});
+ for(const b of document.querySelectorAll('[data-xt]'))b.onclick=()=>{xt=+b.dataset.xt;document.querySelectorAll('[data-xt]').forEach(o=>o.setAttribute('aria-pressed',o===b));rep()}}
+/* 1.4 */
+escena('g4',.45,.5,A=>{const z=+$('g4-s').value,H=hid(z),pl=[[-14,-15,z],[114,-15,z],[114,15,z],[-14,15,z]];
+  A.casco(2,z,-1);A.poli(pl,{f:'#0284C726',s:C.a,d:[5,3]});A.poli(flot(z),{f:'#0284C799',s:'#fff',w:3});A.poli(flot(z),{s:C.a,w:1.8});A.casco(2,z,1,.13);
+  A.poli([[-14,0,z],[114,0,z]],{c:0,s:'#fff',w:1,d:[6,3]});
+  A.punto([H.xF,0,z],'F',C.l);A.txt([22,15,z],'Plano de flotación',C.a,0,-9);A.txt([72,0,z],'Superficie de flotación',C.t,0,5);A.txt([30,-B,z],'Línea de flotación',C.a,0,22);
+  $('g4-o').textContent=`Calado ${F2(z)} m · superficie de flotación ${mil(H.S)} m² · F a ${F2(Math.abs(50-H.xF))} m a ${H.xF<50?'popa':'proa'} de la perpendicular media`});
+/* 1.11 y 1.14 */
+escena('g11',.45,.42,A=>{const z=+$('g11-s').value,H=hid(z),q=(x,y,h)=>[x,y,h],d={s:C.s,d:[5,3],w:1.2};
+  A.poli([q(0,B,0),q(EPP,B,0),q(EPP,B,z),q(0,B,z)],{...d,f:'#0284C712'});A.poli([q(0,-B,0),q(EPP,-B,0),q(EPP,B,0),q(0,B,0)],{...d,f:'#0284C70c'});
+  A.casco(2,z,-1);A.poli(flot(z),{f:'#8B1E2466',s:C.c,w:2});
+  A.poli([q(0,-B,0),q(EPP,-B,0),q(EPP,-B,z),q(0,-B,z)],{...d,f:'#0284C71a'});A.poli([q(0,-B,z),q(EPP,-B,z),q(EPP,B,z),q(0,B,z)],d);
+  A.cota(q(0,B+4,z),q(EPP,B+4,z),'E');A.cota(q(EPP+5,-B,0),q(EPP+5,B,0),'M',C.t,12,-5);A.cota(q(-6,-B,0),q(-6,-B,z),'C',C.t,-13,5);A.txt([50,0,z],'∇',C.t,0,5);
+  const v=EPP*M16*z;$('g11-o').textContent=`δ = ∇ / (E · M · C) = ${mil(H.V)} / ${mil(v)} = ${F3(H.V/v)}`});
+escena('g14',.45,.42,A=>{const z=+$('g14-s').value,H=hid(z),s0=secc(0,z),s1=secc(EPP,z),sm=secc(50,z),d={s:C.l,w:1.3,d:[5,3]};
+  A.poli(s1,{f:'#B4530922',s:C.l,w:1.5});A.casco(2,z,-1);A.poli(flot(z),{f:'#8B1E2466',s:C.c,w:2});A.poli(s0,{f:'#B4530933',s:C.l,w:1.5});A.poli(sm,{s:'#fff',w:3});A.poli(sm,{s:C.l,w:1.8});
+  for(const i of[0,9,18,s0.length-1,s0.length-10,s0.length-19])if(s0[i])A.poli([s0[i],s1[i]],{...d,c:0});
+  A.cota([0,B+4,z],[EPP,B+4,z],'E');A.cota([EPP+6,B,0],[EPP+6,B,z],'C',C.t,13,5);A.txt([50,-B,z/2],'Sm',C.l,14,4);
+  const p=n=>F3(n);$('g14-o').textContent=`φ = ∇ / (Sm · E) = ${p(H.V/H.Sm/EPP)} · cuerpo de popa ${p(H.Vp/H.Sm/50)} · cuerpo de proa ${p(H.Vr/H.Sm/50)}`});
+/* Secciones transversales: 1.3, 1.8, 1.13, 1.15 */
+const cajon=(X,Z,b,zc,r,br,a=0)=>`M${X(-b)},${Z(zc)}Q${X(0)},${Z(zc+2*br)} ${X(b)},${Z(zc)}L${X(b)},${Z(a+r)}Q${X(b)},${Z(a)} ${X(b-r)},${Z(a*.8)}L${X(0)},${Z(0)}L${X(r-b)},${Z(a*.8)}Q${X(-b)},${Z(a)} ${X(-b)},${Z(a+r)}Z`;
+{let sel=1;const N=['Manga de trazado','Manga fuera de forros','Manga máxima de la flotación','Puntal de entrepuente','Puntal de trazado','Puntal máximo'];
+ const p=obs('g8-2d',s=>{const w=s.clientWidth,ap=w<560,k=Math.min((w-(ap?86:250))/17,21),h=10*k+158,x0=ap?8.6*k+10:w/2-30;marco(s,h);const X=y=>x0+y*k,Z=z=>30+(9.8-z)*k,e=.55,i=(n,c)=>n===sel?C.a:c,g=n=>n===sel?3:1.4;
+  const ze=9,zi=9-.35;let t=`<path d="${cajon(X,Z,8,ze,1.7,.3)}" fill="#CBD5E1" stroke="${C.t}" stroke-width="2"/><path d="${cajon(X,z=>Z(z+e),8-e,zi-e,1.35,.3)}" fill="#fff" stroke="${C.t}" stroke-width="1.2"/>`;
+  const cu=z=>ruta(`M${X(-8+e)},${Z(z)}Q${X(0)},${Z(z+.6)} ${X(8-e)},${Z(z)}`,C.t,1.4);t+=cu(6.4)+cu(2.4)+lin(X(0),18,X(0),Z(-.4),C.s,1.2,'stroke-dasharray="6 3 1 3"')+lin(X(-8.8),Z(5.4),X(8.2),Z(5.4),C.a,1.6)+yo('estibador',X(-4),Z(2.75),k/20)+yo('estibador',X(3.6),Z(2.75),k/20,-1)+yo('marinero',X(-2.6),Z(6.85),k/22)+txt(X(0),13,'℄',C.t,'middle','style="font-size:17px"');
+  const cH=(n,b,y)=>lin(X(-b),Z(2.2),X(-b),y+5,C.g)+lin(X(b),Z(2.2),X(b),y+5,C.g)+fle(X(-b),y,X(b),y,i(n,C.t),g(n))+txt(X(0),y-6,N[n],i(n,C.t));
+  t+=cH(0,8-e,Z(0)+34)+cH(1,8,Z(0)+66)+cH(2,8,Z(0)+98);
+  const cV=(n,a,b,j)=>{const x=X(8)+(ap?16:22)+j*(ap?22:44);return lin(X(8-e),Z(a),x+5,Z(a),C.g)+lin(X(8-e),Z(b),x+5,Z(b),C.g)+fle(x,Z(a),x,Z(b),i(n,C.t),g(n))+(ap?'':`<text transform="translate(${x-7},${(Z(a)+Z(b))/2}) rotate(-90)" text-anchor="middle" fill="${i(n,C.t)}">${n===3?'Entrepuente':N[n]}</text>`)};
+  t+=cV(3,2.4,6.4,0)+cV(4,e,zi,1)+cV(5,0,zi,2);s.innerHTML=t;$('g8-o').textContent=N[sel]});
+ $('g8-b').innerHTML=N.map((n,i)=>`<button type="button" aria-pressed="${i===sel}">${n}</button>`).join('');[...$('g8-b').children].forEach((b,i)=>b.onclick=()=>{sel=i;[...$('g8-b').children].forEach((o,j)=>o.setAttribute('aria-pressed',i===j));p()})}
+$('g13-s').oninput=obs('g13-2d',s=>{const c=+$('g13-s').value,w=s.clientWidth,k=Math.min((w-90)/19,20),h=10*k+78;marco(s,h);const X=y=>w/2+y*k,Z=z=>h-34-z*k,q=cCuad(50),a=q.filter(p=>p[1]<c);a.push([semi(50,c),c]);const r=a.slice().reverse(),d='M'+[...a.map(p=>[X(p[0]),Z(p[1])]),...r.map(p=>[X(-p[0]),Z(p[1])])].map(p=>p.join()).join('L')+'Z',H=hid(c);
+  s.innerHTML=ruta(pl(q,p=>X(p[0]),p=>Z(p[1]))+pl(q,p=>X(-p[0]),p=>Z(p[1]))+`M${X(-8)},${Z(9)}Q${X(0)},${Z(9.7)} ${X(8)},${Z(9)}`,C.t,1.8)+`<rect x="${X(-8)}" y="${Z(c)}" width="${16*k}" height="${c*k}" fill="${C.a}" fill-opacity=".1" stroke="${C.a}" stroke-dasharray="5 3" stroke-width="1.4"/><path d="${d}" fill="${C.c}" fill-opacity=".8"/>`+lin(X(-9),Z(c),X(9),Z(c),C.a,2)+lin(X(0),Z(9.9),X(0),Z(-.5),C.s,1,'stroke-dasharray="6 3 1 3"')
+  +yo('marinero',X(-5),Z(9.25),.8)+yo('capitan',X(5),Z(9.25),.8,-1)+txt(X(0),Z(c/2)+5,'Sm','#fff','middle')+txt(X(-9)-6,Z(c)+4,'F',C.a,'end')+txt(X(9)-2,Z(c)-7,'L',C.a)+fle(X(8)+16,Z(c),X(8)+16,Z(0),C.t)+txt(X(8)+24,Z(c/2)+4,'C',C.t,'start')+fle(X(-8),Z(0)+14,X(8),Z(0)+14,C.t)+txt(X(0),Z(0)+31,'M');
+  $('g13-o').textContent=`β = Sm / (M · C) = ${F2(H.Sm)} / ${F2(M16*c)} = ${F3(H.Sm/M16/c)}`});
+$('g12-s').oninput=obs('g12-2d',s=>{const c=+$('g12-s').value,w=s.clientWidth,k=(w-64)/110,h=16*k+66;marco(s,h);const q=cAgua(c),X=x=>12+(x+5)*k,Y=y=>38+(8-y)*k,H=hid(c),d=pl([...q,...q.slice().reverse().map(p=>[p[0],-p[1]])],p=>X(p[0]),p=>Y(p[1]))+'Z';
+  s.innerHTML=`<rect x="${X(0)}" y="${Y(8)}" width="${100*k}" height="${16*k}" fill="${C.a}" fill-opacity=".08" stroke="${C.a}" stroke-dasharray="5 3" stroke-width="1.4"/><path d="${d}" fill="${C.a}" fill-opacity=".4" stroke="${C.a}" stroke-width="2.2"/>`+lin(X(-5),Y(0),X(104),Y(0),C.t,1,'stroke-dasharray="6 3 1 3"')+txt(X(50),Y(0)-6,'S_F'.replace('_F','<tspan dy="3" font-size="10">F</tspan>'))+fle(X(0),22,X(100),22,C.t)+txt(X(50),15,'E')+fle(X(100)+18,Y(8),X(100)+18,Y(-8),C.t)+txt(X(100)+26,Y(0)-6,'M',C.t,'start');
+  $('g12-o').innerHTML=`α = S<sub>F</sub> / (E · M) = ${mil(H.S)} / ${mil(EPP*M16)} = ${F3(H.S/EPP/M16)}`});
+$('g15-s').oninput=obs('g15-2d',s=>{const a=+$('g15-s').value,w=s.clientWidth,k=Math.min((w-80)/10,46),h=5.4*k+64;marco(s,h);const x0=(w-9*k)/2,X=y=>x0+y*k,Z=z=>h-34-z*k,q=.9,m=a/8,tq=z=>m*z;
+  const xb=8,zb=Math.min(4.6,a+2.6),cx=5.4;s.innerHTML=`<path d="M${X(0)},${Z(0)}L${X(q)},${Z(0)}L${X(cx-2.4)},${Z(tq(cx-2.4))}Q${X(8)},${Z(tq(8))} ${X(8)},${Z(zb)}V${Z(5)}H${X(0)}Z" fill="${C.c}" fill-opacity=".1"/>`+ruta(`M${X(q)},${Z(m*q)}L${X(cx-2.4)},${Z(tq(cx-2.4))}Q${X(8)},${Z(tq(8))} ${X(8)},${Z(zb)}V${Z(5)}`,C.t,2.6)
+  +`<rect x="${X(-.3)}" y="${Z(.09)}" width="${1.2*k}" height="${.18*k}" fill="${C.casco}"/>`+lin(X(0),Z(5),X(0),Z(-.3),C.s,1.3,'stroke-dasharray="6 3 1 3"')+txt(X(0),Z(5)-8,'℄',C.t,'middle','style="font-size:17px"')
+  +lin(X(0),Z(0),X(9),Z(0),C.s,1.2,'stroke-dasharray="5 3"')+lin(X(0),Z(0),X(9),Z(tq(9)),C.c,1.6,'stroke-dasharray="5 3"')+lin(X(8),Z(zb),X(8),Z(0),C.s,1.2,'stroke-dasharray="4 3"')+fle(X(8),Z(0),X(8),Z(a),C.c,2.2)+txt(X(8)+9,Z(a/2)+5,'a',C.c,'start')
+  +ruta(`M${X(4.4)},${Z(0)}A${4.4*k},${4.4*k} 0 0 0 ${X(4.4*Math.cos(Math.atan(m)))},${Z(4.4*Math.sin(Math.atan(m)))}`,C.c,2)+txt(X(4.4)+8,Z(tq(4.4)/2)+5,'α',C.c,'start')+fle(X(0),Z(0)+14,X(8),Z(0)+14,C.t)+txt(X(4),Z(0)+30,'M/2');
+  $('g15-o').textContent=`a = ${F2(a)} m · M/2 = 8,00 m · tan α = ${F3(m)} · α = ${F1(Math.atan(m)*180/Math.PI)}°`});
+/* 1.6: valores leídos de la figura del libro */
+{const tab=(v)=>v,De=[[1100,1.915],[1300,2.255],[1500,2.594],[1700,2.926],[1900,3.249],[2100,3.566],[2300,3.866],[2500,4.167],[2700,4.452],[2900,4.746],[3100,5.015],[3300,5.278],[3500,5.54],[3700,5.77],[3900,6.01],[4100,6.25]],
+ Pm=[[0,2.077],[200,2.417],[400,2.756],[600,3.087],[800,3.411],[1000,3.72],[1200,4.036],[1400,4.329],[1600,4.622],[1800,4.907],[2000,5.177],[2200,5.44],[2400,5.69],[2600,5.93],[2800,6.18]],
+ Tc=[[6,2.324],[6.5,3.519],[7,4.722],[7.5,5.92]],Mu=[[16,2.062],[18,2.563],[20,3.041],[22,3.504],[24,3.92],[26,4.321],[28,4.699],[30,5.031],[32,5.339],[34,5.63],[36,5.85],[38,6.09],[40,6.28]];
+ const lee=(t,c)=>{let i=1;while(i<t.length-1&&t[i][1]<c)i++;const[a,b]=[t[i-1],t[i]];return a[0]+(b[0]-a[0])*(c-a[1])/(b[1]-a[1])};
+ const co=[['Calado','metros',[2,3,4,5,6].map(v=>[v,v]),v=>v,.1],['Calado','pies',rango(7,20,13).map(v=>[v,v*.3048]),v=>v],['Despl.','Tm',De,mil],['Peso muerto','Tm',Pm,mil],['Tc','Tm/cm',Tc,F1],['Mu','Tm·m/cm',Mu,v=>v],['Francobordo','m',[4,3,2,1].map(v=>[v,6.455-v]),v=>v]];
+ const y=c=>62+(6.3-c)*88;
+ const p=obs('g6-2d',s=>{const w=s.clientWidth,h=456,n=co.length,a=(w-2)/n,c=+$('g6-s').value;marco(s,h);let t=`<rect x="1" y="1" width="${w-2}" height="48" fill="${C.casco}"/>`;
+  co.forEach((q,i)=>{const x=1+i*a;t+=txt(x+a/2,20,q[0],'#fff')+txt(x+a/2,38,q[1],'#CBD5E1')+`<rect x="${x}" y="49" width="${a}" height="${h-50}" fill="none" stroke="${C.g}"/>`;
+   const ti=(cc,l)=>cc>1.86&&cc<6.32?lin(x,y(cc),x+l,y(cc),C.s,1):'';
+   q[2].forEach((v,j)=>{if(v[1]<6.3&&v[1]>1.9)t+=ti(v[1],18)+txt(x+a-8,y(v[1])+4,q[3](v[0]),C.t,'end');const u=q[2][j+1];if(u)for(const f of q[4]||i===6?rango(.1,.9,8):i===1?[.25,.5,.75]:[.5])t+=ti(v[1]+(u[1]-v[1])*f,f===.5?12:7)})});
+  t+=`<rect x="1" y="${y(c)-13}" width="${w-2}" height="26" fill="${C.a}" fill-opacity=".16"/>`+lin(1,y(c),w-1,y(c),C.a,2.4);s.innerHTML=t;
+  const pu=Math.round(c/.0254);$('g6-o').textContent=`Calado ${F2(c)} m (${Math.floor(pu/12)}' ${String(pu%12).padStart(2,'0')}") · Δ ${mil(lee(De,c))} Tm · peso muerto ${mil(Math.max(0,lee(Pm,c)))} Tm · Tc ${F2(lee(Tc,c))} · Mu ${F1(lee(Mu,c))} · francobordo ${F2(6.455-c)} m`});
+ $('g6-s').oninput=p;const mv=e=>{const r=$('g6-2d').getBoundingClientRect();$('g6-s').value=6.3-(e.clientY-r.top-62)/88;p()};$('g6-2d').addEventListener('click',mv);$('g6-2d').addEventListener('pointermove',e=>{if(e.buttons)mv(e)})}
+/* 1.7: resaltar la eslora elegida */
+{const g=document.querySelectorAll('#g7 .cotas line'),t=document.querySelectorAll('#g7 .cotas text'),b=$('g7-b');const pon=i=>{g.forEach((l,j)=>{l.setAttribute('stroke',i===j?C.a:C.t);l.setAttribute('stroke-width',i===j?3:1.3);t[j].setAttribute('fill',i===j?'#0369A1':C.t);b.children[j].setAttribute('aria-pressed',i===j)})};
+ b.innerHTML=[...t].map(x=>`<button type="button">${x.textContent.replace(/ \(.*/,'')}</button>`).join('');[...b.children].forEach((x,i)=>x.onclick=()=>pon(i));pon(2)}
+/* 1.9 */
+{const a=$('g9-pp'),b=$('g9-pr'),m=$('g9-pm');const p=obs('g9-2d',s=>{const w=s.clientWidth,k=(w-40)/118,kz=Math.max(k*2.3,13),h=9.9*kz+86;marco(s,h);const X=x=>18+(x+9)*k,Z=z=>h-34-z*kz,pp=+a.value,pr=+b.value,cm=(pp+pr)/2,c=x=>pp+(pr-pp)*x/100,xF=hid(cm).xF,A=pp-pr,cx=x=>cub(x);
+  const cas=[...proaPerfil.filter(q=>q[1]<=cx(q[0])),...rango(xStem(10.5),xStern(9.7),50).map(x=>[x,cx(x)]),...popaPerfil.filter(q=>q[1]<=cx(q[0])).reverse()],d=pl(cas,q=>X(q[0]),q=>Z(q[1]))+'Z';
+  const ag=`M${X(-9)},${Z(c(-9))}L${X(109)},${Z(c(109))}V${Z(-.8)}H${X(-9)}Z`,cot=(x,z,t,col,an='start',dx=7)=>fle(X(x),Z(z),X(x),Z(0),col,1.8)+`<text x="${X(x)+dx}" y="${Z(z/2)+4}" fill="${col}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+  s.innerHTML=`<defs><clipPath id="c9"><path d="${ag}"/></clipPath></defs><path d="${ag}" fill="${C.a}" fill-opacity=".14"/><path d="${d}" fill="#F1F5F9"/><path d="${d}" fill="${C.c}" fill-opacity=".2" clip-path="url(#c9)"/>`+ruta(d,C.t,2)
+  +[0,50,100].map((x,i)=>lin(X(x),26,X(x),Z(-.9),C.s,1.1,'stroke-dasharray="6 3 1 3"')+txt(X(x),18,['Ppp','Pm','Ppr'][i])).join('')+lin(X(-9),Z(0),X(109),Z(0),C.t,1.4)+lin(X(-9),Z(6),X(109),Z(6),C.s,1.2,'stroke-dasharray="5 4"')
+  +lin(X(-9),Z(c(-9)),X(109),Z(c(109)),C.a,2.8)+cot(0,pp,'Cpp',C.a)+cot(xF,c(xF),'Cm',C.l,'end',-7)+cot(50,cm,'Cpm',C.a)+cot(72,6,'Cv',C.s)+cot(100,pr,'Cpr',C.a,'end',-7)
+  +`<circle cx="${X(50)}" cy="${Z(6)}" r="9" fill="none" stroke="${C.t}" stroke-width="2.4"/>`+lin(X(50)-15,Z(6),X(50)+15,Z(6),C.t,2.4)+fle(X(56),Z(cub(56)),X(56),Z(6),C.v,1.8)+`<text x="${X(56)+7}" y="${Z(7.5)+4}" fill="${C.v}">${w<560?`Francobordo<tspan x="${X(56)+7}" dy="15">mínimo</tspan>`:'Francobordo mínimo'}</text>`+yo('capitan',X(12),Z(cub(12)),.8)+yo('marinero',X(38),Z(cub(38)),.8)+yo('estibador',X(80),Z(cub(80)),.8)
+  +`<circle cx="${X(xF)}" cy="${Z(c(xF))}" r="5" fill="${C.l}" stroke="#fff" stroke-width="2"/>`+txt(X(xF)-12,Z(c(xF))-6,'F',C.l)
+  +(Math.abs(A)>.05?(()=>{const e=A>0?107.5:-7.5,o=A>0?0:100;return lin(X(o),Z(c(o)),X(e),Z(c(o)),C.c,1.1,'stroke-dasharray="4 3"')+fle(X(e),Z(pp),X(e),Z(pr),C.c,1.8)+txt(X(e),Z(Math.max(pp,pr))-8,'A',C.c)})():'')+txt(X(24),Z(0)+20,'Línea base');
+  m.value=cm;$('g9-o').innerHTML=`C<sub>pp</sub> ${F2(pp)} m · C<sub>pr</sub> ${F2(pr)} m · C<sub>pm</sub> ${F2(cm)} m · C<sub>m</sub> ${F2(c(xF))} m · A ${Math.abs(A)<.005?'0 (aguas iguales)':sg2(A)+' m ('+(A>0?'apopante':'aproante')+')'}`});
+ a.oninput=b.oninput=p;m.oninput=()=>{const h=(a.value-b.value)/2,c=cl(+m.value,3+Math.abs(h),8.5-Math.abs(h));a.value=c+h;b.value=c-h;p()}}
+/* añadido: situación de un punto */
+{const l=$('gs-x'),t=$('gs-y'),v=$('gs-z');const p=obs('gs-2d',s=>{const w=s.clientWidth,ap=w<620,w1=ap?w:w*.68,k=(w1-30)/118,ky=Math.min(((ap?w:w-w1)-40)/18,16),h1=14*k+44,h2=11*ky+44,h=ap?h1+h2:Math.max(h1,h2);marco(s,h);const x=50-(+l.value),y=+t.value,z=+v.value,X=q=>14+(q+8)*k,Z=q=>(ap?h1:h)-22-q*k,ox=ap?w/2:w1+(w-w1)/2,Y=q=>ox+q*ky,Zt=q=>h-22-q*ky,H=hid(T);
+  const pt=(a,b,n,c)=>`<circle cx="${a}" cy="${b}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`+txt(a+9,b-6,n,c,'start');
+  s.innerHTML=`<path d="${perfilD(X,Z)}" fill="#F1F5F9" stroke="${C.t}" stroke-width="1.8"/>`+lin(X(-8),Z(T),X(110),Z(T),C.a,1.8)+lin(X(50),Z(13.5),X(50),Z(-1),C.s,1.1,'stroke-dasharray="6 3 1 3"')+txt(X(50),Z(13.5)-4,'⊗')+txt(X(12),Z(0)+17,'Popa (+)',C.v)+txt(X(88),Z(0)+17,'Proa (−)',C.c)+pt(X(H.xF),Z(T),'F',C.a)+pt(X(H.xC),Z(H.KC),'C',C.l)+lin(X(50),Z(z),X(x),Z(z),C.t,1.4,'stroke-dasharray="3 3"')+lin(X(x),Z(0),X(x),Z(z),C.t,1.4,'stroke-dasharray="3 3"')+pt(X(x),Z(z),'G',C.t)
+  +`<path d="${cajon(Y,Zt,8,9,1.8,.35)}" fill="#F1F5F9" stroke="${C.t}" stroke-width="1.8"/>`+lin(Y(0),Zt(10.3),Y(0),Zt(-.6),C.s,1.1,'stroke-dasharray="6 3 1 3"')+txt(Y(0),Zt(10.3)-3,'℄')+txt(Y(-5.4),Zt(0)+17,'Br (−)',C.c)+txt(Y(5.4),Zt(0)+17,'Er (+)',C.v)+lin(Y(0),Zt(z),Y(y),Zt(z),C.t,1.4,'stroke-dasharray="3 3"')+lin(Y(y),Zt(0),Y(y),Zt(z),C.t,1.4,'stroke-dasharray="3 3"')+pt(Y(y),Zt(z),'G',C.t);
+  $('gs-o').innerHTML=`KG ${F2(z)} m · ℄G ${sg2(y)} m · ⊗G ${sg2(+l.value)} m · P<sub>pp</sub>G ${F2(x)} m`});l.oninput=t.oninput=v.oninput=p}
+
+}
+{
+
+      const gM = document.getElementById("c10-m-marks"), gI = document.getElementById("c10-i-marks");
+      const rom = ["XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI"];
+      // Paso fino 1:1 -> 22 px = 2 dm = 1 pie (11 px altura del número + 11 px hueco)
+      for (let k = 0; k < 7; k++) {
+        const yBot = 224 - k * 22, yTop = yBot - 11;
+        const xM = 224 + k * 4.8, xI = 626 + k * 4.8;
+        const dm = 20 + k * 2, ft = 20 + k;
+        gM.innerHTML += `<text x="${xM}" y="${yBot}" fill="#FFF" font-weight="800" font-size="11.5" text-anchor="end">${dm}</text>` +
+          `<line x1="${xM+4}" y1="${yTop}" x2="368" y2="${yTop}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<line x1="${xM+4}" y1="${yBot}" x2="368" y2="${yBot}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<text x="330" y="${yTop-1.5}" font-size="10.5" font-weight="700" fill="#0F172A">${dm+1} dm</text>` +
+          `<text x="330" y="${yBot-1.5}" font-size="10.5" font-weight="700" fill="#0F172A">${dm} dm</text>`;
+        gI.innerHTML += `<text x="${xI}" y="${yBot}" fill="#FFF" font-weight="800" font-size="10.5" text-anchor="end">${rom[k]}</text>` +
+          `<line x1="${xI+4}" y1="${yTop}" x2="778" y2="${yTop}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<line x1="${xI+4}" y1="${yBot}" x2="778" y2="${yBot}" stroke="#64748B" stroke-width="0.7"/>` +
+          `<text x="730" y="${yTop-1.5}" font-size="10.5" font-weight="700" fill="#0F172A">${ft}' 06"</text>` +
+          `<text x="730" y="${yBot-1.5}" font-size="10.5" font-weight="700" fill="#0F172A">${ft}' 00"</text>`;
+      }
+      const s10 = document.getElementById("c10-slider"), v10 = document.getElementById("c10-val"), d10 = document.getElementById("c10-display");
+      const wf = document.getElementById("c10-water-fill"), wl = document.getElementById("c10-water-line"), svg10 = document.getElementById("c10-svg");
+      function setCalado10(c) {
+        c = Math.max(1.95, Math.min(3.25, c));
+        s10.value = c.toFixed(2);
+        // 2.00 m -> y = 224; 110 px por metro = 11 px por dm
+        const y = 224 - (c - 2.00) * 110;
+        let wave = `M 35,${y.toFixed(1)}`;
+        for (let x = 35; x < 785; x += 28) {
+          wave += ` Q ${x+7},${(y-1.8).toFixed(1)} ${x+14},${y.toFixed(1)} Q ${x+21},${(y+1.8).toFixed(1)} ${x+28},${y.toFixed(1)}`;
+        }
+        wl.setAttribute("d", wave);
+        wf.setAttribute("d", `${wave} L 785,254 L 35,254 Z`);
+        const cm = Math.round(c * 100);
+        const totIn = c * 39.3701;
+        const ftEq = Math.floor(totIn / 12), inEq = (totIn % 12).toFixed(1).replace(".", ",");
+        const totInI = Math.round((20 + (c - 2.00) * 5) * 12);
+        const ftI = Math.floor(totInI / 12), inI = totInI % 12;
+        const cStr = c.toFixed(2).replace(".", ",");
+        v10.textContent = `${cStr} m`;
+        d10.textContent = `Escala en decímetros: ${cStr} m · Escala en pies: ${ftI}' ${String(inI).padStart(2,"0")}" (${((ftI*12+inI)*.0254).toFixed(2).replace(".",",")} m)`;
+      }
+      setCalado10(2.30);
+      s10.addEventListener("input", () => setCalado10(parseFloat(s10.value)));
+      let drag10 = false;
+      svg10.addEventListener("pointerdown", e => { drag10 = true; move10(e); });
+      window.addEventListener("pointerup", () => drag10 = false);
+      svg10.addEventListener("pointermove", e => { if (drag10) move10(e); });
+      function move10(e) {
+        const pt = svg10.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const ySvg = pt.matrixTransform(svg10.getScreenCTM().inverse()).y;
+        setCalado10(2.00 + (224 - ySvg) / 110);
+      }
+    
+}</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>
