@@ -39,13 +39,22 @@ _COMA = r"""
   if (window.__comaDecimal) return;
   window.__comaDecimal = true;
   const caja = '[data-testid="stNumberInput"] input';
+  const celda = '#portal input.gdg-input[inputmode="numeric"], #portal input.gdg-input[inputmode="decimal"]';
+  const conPunto = (1.5).toLocaleString().includes(".");
   const prepara = () => document.querySelectorAll(caja + '[type="number"]').forEach(q => {
     q.inputMode = parseFloat(q.min) >= 0 ? "decimal" : "text";
     q.type = "text";
-  });
+  }) || document.querySelectorAll('#portal input.gdg-input[inputmode="numeric"]').forEach(q => { q.inputMode = "decimal"; });
   const pon = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
   addEventListener("input", e => {
     const q = e.target;
+    // La tabla de pesos sigue el idioma del navegador: donde espera punto, la coma también vale
+    if (q.matches && q.matches(celda) && conPunto && q.value.includes(",")) {
+      const i = q.selectionStart;
+      pon.call(q, q.value.replace(/,/g, "."));
+      q.setSelectionRange(i, i);
+      return;
+    }
     if (!q.matches || !q.matches(caja) || !/[^0-9.\-]/.test(q.value)) return;
     const i = q.selectionStart, limpia = s => s.replace(/,/g, ".").replace(/\u2212/g, "-").replace(/[^0-9.\-]/g, "");
     const antes = limpia(q.value.slice(0, i)).length;

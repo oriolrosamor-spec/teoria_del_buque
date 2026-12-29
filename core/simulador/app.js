@@ -285,6 +285,8 @@ function informe(){pone('r-inf',`<div class="dos"><div>${kv(ficha())}</div><div>
 document.addEventListener('click',e=>{const q=e.target.closest('[data-c]');if(!q)return;const x=q.dataset.c=='larga'?larga():[...ficha().map(f=>[f[0],f[1]]),[],['Pesos a bordo','t'],...pesos().map(f=>[f[0],String(f[1]).replace('.',',')])].map(f=>f.join('\t')).join('\n'),o=q._t??=q.textContent,di=s=>{q.textContent=s;setTimeout(()=>q.textContent=o,1800)};
   const plan=()=>{const a=document.createElement('textarea');a.value=x;a.rows=8;a.style.width='100%';a.setAttribute('aria-label','Texto para copiar');q.nextElementSibling?.tagName=='TEXTAREA'&&q.nextElementSibling.remove();q.after(a);a.select();di('Cópialo de aquí abajo')};try{navigator.clipboard.writeText(x).then(()=>di('Copiado'),plan)}catch{plan()}});
 
+$('b-pdf').onclick=async e=>{const q=e.currentTarget,t=q.textContent;q.disabled=true;try{await informePDF(c,S,COL,escora)}catch{q.textContent='No se ha podido crear el PDF';setTimeout(()=>q.textContent=t,2500)}q.disabled=false};
+
 /* ---- datos y colores (fijo) ---- */
 $('colores').innerHTML=[['agua','Agua','Calados, flotación, F, Tc'],['carena','Carena','C, volumen, desplazamiento'],['g','Pesos','G, KG, ⊗G, ℄G, superficies libres'],['m','Metacentro','M, KM, GM, Mu'],['gz','Escora','GZ, par adrizante, ángulos']].map(([k,t,d])=>`<div style="background:${COL[k]}"><b>${t}</b>${d}</div>`).join('');
 $('r-inv').innerHTML='<div class="cab"><b>Herramienta</b><b>Qué hace</b><b>Dónde está</b></div>'+INV.map(([g,h,a,s])=>`<div><b>${g}</b><span>${h}</span><span><a href="#${s}">${a}</a></span></div>`).join('');

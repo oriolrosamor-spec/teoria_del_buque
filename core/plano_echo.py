@@ -6,12 +6,8 @@ def _img_b64(rel_path):
     with open(p, "rb") as f:
         return base64.b64encode(f.read()).decode("utf-8")
 
-def render_plano_echo():
-    b64 = _img_b64("assets/echo_perfil_orig.png")
-    b64_p = _img_b64("assets/echo_plantas_orig.png")
-    html = """<div style="font-family:Maestra,'Plus Jakarta Sans',sans-serif;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px;">
-
-<style>
+# Estilo, etiqueta flotante y guion: los usa también el plano del Sirius
+ESTILO = """<style>
   .hz { fill: rgba(255,255,255,0.01); stroke: rgba(255,255,255,0.01); cursor: pointer; transition: all 0.14s ease; }
   .hz-agua:hover  { fill: rgba(2,132,199,0.34);  stroke: #0284C7; stroke-width: 3.5px; }
   .hz-comb:hover  { fill: rgba(63,63,70,0.38);  stroke: #3F3F46; stroke-width: 3.5px; }
@@ -21,7 +17,34 @@ def render_plano_echo():
   .hz-sala:hover  { fill: rgba(15,118,110,0.28);  stroke: #0F766E; stroke-width: 3.5px; }
   #echo-tip { position:fixed; display:none; pointer-events:none; z-index:9999; background:rgba(255,255,255,0.92); backdrop-filter:blur(6px); color:#0F172A; padding:6px 10px; border-radius:7px; max-width:240px; box-shadow:0 4px 14px rgba(15,23,42,0.16); border:1px solid #CBD5E1; border-left:3.5px solid #0284C7; font-size:11px; line-height:1.35; }
 </style>
-<svg viewBox="0 0 1986 626" style="display:block;width:100%;" xmlns="http://www.w3.org/2000/svg">
+"""
+GUION = """<div id="echo-tip"></div>
+<script>
+  const tip = document.getElementById("echo-tip");
+  document.querySelectorAll(".hz, .hl").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      tip.innerHTML = `<div style="font-weight:800;color:#0369A1;margin-bottom:2px;">${el.getAttribute("data-t")}</div><div style="color:#334155;">${el.getAttribute("data-d")}</div>`;
+      tip.style.display = "block";
+    });
+    el.addEventListener("mousemove", e => {
+      const r = el.closest("svg").getBoundingClientRect();
+      const relY = (e.clientY - r.top) / r.height;
+      const x = Math.min(window.innerWidth - 255, Math.max(10, e.clientX + 16));
+      const y = relY > 0.58 ? (e.clientY + 22) : Math.max(8, e.clientY - 68);
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    });
+    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+</script>
+"""
+
+def render_plano_echo():
+    b64 = _img_b64("assets/echo_perfil_orig.png")
+    b64_p = _img_b64("assets/echo_plantas_orig.png")
+    html = """<div style="font-family:Maestra,'Plus Jakarta Sans',sans-serif;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:14px;">
+
+__ESTILO__<svg viewBox="0 0 1986 626" style="display:block;width:100%;" xmlns="http://www.w3.org/2000/svg">
   <image href="data:image/png;base64,__B64__" x="0" y="0" width="1986" height="626" preserveAspectRatio="xMidYMid meet"/>
 
   <polygon class="hz hz-agua" data-t="Pique de Popa (5,10 m)" data-d="Tanque extremo de popa (lastre/trimado) desde codaste hasta mamparo de prensaestopas." points="128,318 210,321 210,487 173,487 172,426 166,416 156,410 128,399"/>
@@ -85,28 +108,13 @@ def render_plano_echo():
   <span><span style="display:inline-block;width:11px;height:11px;background:rgba(99,102,241,0.38);border:1.5px solid #4F46E5;border-radius:2px;margin-right:5px;"></span>Pañoles</span>
   <span><span style="display:inline-block;width:11px;height:11px;background:rgba(15,118,110,0.38);border:1.5px solid #0F766E;border-radius:2px;margin-right:5px;"></span>Cámara de Máquinas</span>
 </div>
-<div id="echo-tip"></div>
-<script>
-  const tip = document.getElementById("echo-tip");
-  document.querySelectorAll(".hz, .hl").forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      tip.innerHTML = `<div style="font-weight:800;color:#0369A1;margin-bottom:2px;">${el.getAttribute("data-t")}</div><div style="color:#334155;">${el.getAttribute("data-d")}</div>`;
-      tip.style.display = "block";
-    });
-    el.addEventListener("mousemove", e => {
-      const r = el.closest("svg").getBoundingClientRect();
-      const relY = (e.clientY - r.top) / r.height;
-      const x = Math.min(window.innerWidth - 255, Math.max(10, e.clientX + 16));
-      const y = relY > 0.58 ? (e.clientY + 22) : Math.max(8, e.clientY - 68);
-      tip.style.left = x + "px";
-      tip.style.top = y + "px";
-    });
-    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-  });
-</script>
-</div>"""
+__GUION__</div>"""
+    html = html.replace("__ESTILO__", ESTILO).replace("__GUION__", GUION)
     incrusta(html.replace("__B64__", b64).replace("__B64_P__", b64_p) + AJUSTE, height=845)
-    render_tabla_echo()
+    render_tabla("Buque Tipo «E»", [
+        ("Eslora entre perpendiculares", "110,00 m"), ("Manga de trazado", "17,30 m"), ("Puntal cubierta superior", "8,90 m"),
+        ("Desplazamiento de verano", "8.200,00 Tm"), ("Peso muerto", "5.150,00 Tm"), ("Calado de verano", "5,80 m"),
+    ], DATOS_ECHO, "ΔGM libre<br>(mm)", "filtro_tabla_echo")
 
 import streamlit as st
 import pandas as pd
@@ -146,7 +154,9 @@ DATOS_ECHO = [
     ("AGUA DE LASTRE A.L.", "Tanque nº 6", "60,000", "61,560", "0,600", "37,000", "-3,300", "-203,150", "+3,900", "+240,000", "50,0"),
 ]
 
-def render_tabla_echo():
+def render_tabla(titulo, medidas, datos, ultima, clave):
+    """Tabla de capacidades, centros de gravedad y momentos. `ultima` es la cabecera de la última columna."""
+    celdas = "".join(f'<div><span style="color:#475569;">{n}:</span> <b style="color:#0F172A;">{v}</b></div>' for n, v in medidas)
     st.markdown("""<style>
 .upc-card { font-family:Maestra,'STIX Two Text',Georgia,serif !important; margin-top:16px; margin-bottom:12px; padding:16px 20px; background:#FAFAFA; border:1px solid #CBD5E1; border-radius:10px; color:#1E293B; }
 .upc-card * { font-family:Maestra,'STIX Two Text',Georgia,serif !important; }
@@ -158,24 +168,17 @@ def render_tabla_echo():
 .upc-tbl td.grp { text-align:left; font-weight:700; color:#475569; font-size:0.80rem; }
 .upc-tbl tr:nth-child(even) { background:#FAFAFA; }
 .upc-tbl tr.tot-row { background:#F1F5F9 !important; font-weight:700; border-top:1.5px solid #94A3B8; border-bottom:1.5px solid #94A3B8; }
-</style>
+</style>""" + f"""
 <div class="upc-card">
-  <div style="font-size:1.18rem;font-weight:700;color:#0F172A;margin-bottom:10px;border-bottom:1.5px solid #334155;padding-bottom:6px;">Capacidades, Centros de Gravedad y Momentos de Bodegas y Tanques — Buque Tipo «E»</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 24px;font-size:0.96rem;color:#334155;">
-    <div><span style="color:#475569;">Eslora entre perpendiculares:</span> <b style="color:#0F172A;">110,00 m</b></div>
-    <div><span style="color:#475569;">Manga de trazado:</span> <b style="color:#0F172A;">17,30 m</b></div>
-    <div><span style="color:#475569;">Puntal cubierta superior:</span> <b style="color:#0F172A;">8,90 m</b></div>
-    <div><span style="color:#475569;">Desplazamiento de verano:</span> <b style="color:#0F172A;">8.200,00 Tm</b></div>
-    <div><span style="color:#475569;">Peso muerto:</span> <b style="color:#0F172A;">5.150,00 Tm</b></div>
-    <div><span style="color:#475569;">Calado de verano:</span> <b style="color:#0F172A;">5,80 m</b></div>
-  </div>
+  <div style="font-size:1.18rem;font-weight:700;color:#0F172A;margin-bottom:10px;border-bottom:1.5px solid #334155;padding-bottom:6px;">Capacidades, Centros de Gravedad y Momentos de Bodegas y Tanques — {titulo}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 24px;font-size:0.96rem;color:#334155;">{celdas}</div>
 </div>""", unsafe_allow_html=True)
 
-    grupos = ["Todos"] + list(dict.fromkeys(r[0] for r in DATOS_ECHO))
-    sel = st.selectbox("Filtrar por compartimento / fluido:", grupos, key="filtro_tabla_echo")
-    filas = [r for r in DATOS_ECHO if sel == "Todos" or r[0] == sel]
+    grupos = ["Todos"] + list(dict.fromkeys(r[0] for r in datos))
+    sel = st.selectbox("Filtrar por compartimento / fluido:", grupos, key=clave)
+    filas = [r for r in datos if sel == "Todos" or r[0] == sel]
 
-    th = """<tr>
+    th = f"""<tr>
       <th style="text-align:left;">Grupo</th>
       <th style="text-align:left;">Descripción</th>
       <th>Cap.<br>(m³)</th>
@@ -186,7 +189,7 @@ def render_tabla_echo():
       <th>Mom. Long.<br>(Tm·m)</th>
       <th>Dist. ℄<br>(m)</th>
       <th>Mom. Transv.<br>(Tm·m)</th>
-      <th>ΔGM libre<br>(mm)</th>
+      <th>{ultima}</th>
     </tr>"""
     trs = []
     for r in filas:

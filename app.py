@@ -49,6 +49,8 @@ st.markdown("""
 <style>
     [data-testid="stSidebar"] { background-color: #414B50; }
     [data-testid="stSidebar"] * { color: #FFFFFF !important; }
+    [data-testid="stSidebar"] [data-testid="stDownloadButton"] button { background-color: transparent; border: 1px solid #A9B4BA; }
+    [data-testid="stSidebar"] [data-testid="stDownloadButton"] button:hover { background-color: #0086C3; border-color: #0086C3; }
     [data-testid="stSidebar"] input, [data-testid="stSidebar"] div[data-baseweb="select"] * { color: #2C3539 !important; }
     header[data-testid="stHeader"] { border-top: 5px solid #0086C3; }
     [data-testid="stMetricValue"] {
@@ -141,7 +143,8 @@ else:
             from core.plano_echo import render_plano_echo
             render_plano_echo()
         else:
-            st.info(f"Has seleccionado **{buque}**. El plano interactivo apaisado completo está disponible al seleccionar **Buque Echo (Tipo «E»)** en el menú de la izquierda.")
+            from core.plano_sirius import render_plano_sirius
+            render_plano_sirius(df_tanques)
 
     with tab_formas:
         from core.plano_formas_graf import render_plano_formas_completo
@@ -229,6 +232,7 @@ else:
                 st.caption("Sin superficie libre, por estar exceptuados de la corrección (Msl < D mínimo/100): " + "; ".join(parciales.loc[exceptuados, "Compartimento"]) + ".")
             parciales = parciales[~exceptuados]
         suma_fsm = parciales["FSM_max"].sum()
+        df_editado["SL_Tm_m"] = parciales["FSM_max"].reindex(df_editado.index).fillna(0.0)
         ggv = suma_fsm / despl_total if despl_total > 0 else 0.0
 
         kg_sin_corr = mom_vertical / despl_total if despl_total > 0 else 0.0
@@ -241,10 +245,13 @@ else:
         yg_final = (df_editado["Peso_Actual_Tm"] * df_editado["YG_m"]).sum() / despl_total if despl_total > 0 else 0.0
         curva_gz = CurvaGZ(despl_total, kg_corr, df_kn, res_final["KMT"], yg_final)
 
+        avisos = []
         if res_final["Cm"] > c_verano + 0.005:
-            st.warning(f"El buque pasa del calado de verano: {res_final['Cm']:.2f} m sobre {c_verano:.2f} m.")
+            avisos.append(f"El buque pasa del calado de verano: {res_final['Cm']:.2f} m sobre {c_verano:.2f} m.")
         if res_final["fuera_de_rango"] or curva_gz.fuera_de_rango:
-            st.warning("Esta carga se sale de las tablas del libro: los resultados están extrapolados y no son fiables.")
+            avisos.append("Esta carga se sale de las tablas del libro: los resultados están extrapolados y no son fiables.")
+        for aviso in avisos:
+            st.warning(aviso)
 
         st.markdown("#### 1. Resultados de Flotabilidad y Calados Finales (vía Mu)")
         k1, k2, k3, k4, k5 = st.columns(5)
@@ -336,4 +343,8 @@ else:
         "KG corregido": f"{kg_corr:.3f} m", "GM corregido": f"{gm_corr:.3f} m",
         "Escora": texto_escora.replace("*", ""),
     }
-    renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_editado, condicion)
+    renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_editado, condicion, {
+        "medidas": (epp, manga, puntal, c_verano), "res": res_final, "curva": curva_gz, "criterio": criterio, "df": df_editado,
+        "kg": kg_sin_corr, "ggv": ggv, "gm": gm_corr, "xg": xg_final, "yg": yg_final,
+        "escora": texto_escora.replace("*", "").replace(".", ","), "avisos": avisos,
+    })

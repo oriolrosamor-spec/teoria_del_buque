@@ -1,15 +1,32 @@
 import io
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import pandas as pd
 import streamlit as st
 from core.calados import interpolar_ch
 
-def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_tanques, condicion):
+def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df_tanques, condicion, datos_pdf):
     st.sidebar.markdown("---")
     st.sidebar.subheader("Exportar Memoria de Cálculo")
 
     hidro_v = interpolar_ch(df_ch, c_verano)
-    fecha_str = datetime.now().strftime("%d/%m/%Y %H:%M")
+    ahora = datetime.now(ZoneInfo("Europe/Madrid"))
+    fecha_str = ahora.strftime("%d/%m/%Y %H:%M")
+
+    # 0. Informe en PDF
+    try:
+        from core.informe_pdf import generar_pdf
+        pdf = generar_pdf(buque, fecha_str, **datos_pdf)
+    except ModuleNotFoundError:  # la app se está actualizando y fpdf2 aún no está instalada
+        pdf = None
+    if pdf:
+        st.sidebar.download_button(
+            label="Descargar Informe PDF (.pdf)",
+            data=pdf,
+            file_name=f"Informe_{buque.replace(' ', '_')}_{ahora:%Y%m%d}.pdf",
+            mime="application/pdf",
+            width='stretch'
+        )
 
     # 1. Generar Excel completo en memoria
     buffer_xlsx = io.BytesIO()
@@ -37,7 +54,7 @@ def renderizar_exportador_sidebar(buque, epp, manga, puntal, c_verano, df_ch, df
     st.sidebar.download_button(
         label="Descargar Informe Excel (.xlsx)",
         data=buffer_xlsx.getvalue(),
-        file_name=f"Informe_{buque.replace(' ', '_')}_{datetime.now().strftime('%Y%m%d')}.xlsx",
+        file_name=f"Informe_{buque.replace(' ', '_')}_{ahora:%Y%m%d}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         width='stretch'
     )
