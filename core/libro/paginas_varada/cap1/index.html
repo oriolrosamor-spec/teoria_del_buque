@@ -482,7 +482,26 @@ ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{mar
 <p class="upc-p">Los valores de K se pueden hallar en unas gráficas confeccionadas para distintas relaciones manga/calado, M/C, y distintos coeficientes de afinamiento de la cuaderna maestra, β.</p>
 <figure class="ancha"><div class="ctl"><label for="q4-c">Calado (m)</label><input type="range" id="q4-c" min="2" max="8.7" step="0.1" value="6"></div><output id="q4-o"></output><svg id="q4-2d" class="full" role="img" aria-label="Curvas de superficie mojada según el calado"></svg><figcaption>Gráfico añadido, no figura en el libro: La superficie mojada: el valor de la geometría y el de las fórmulas de Kirk y Denny</figcaption></figure>
 <footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Estabilidad, varada e inundación</i>, Edicions UPC, disponible en <a href="https://upcommons.upc.edu/" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
-</main><script>
+</main><style id="subtemas-css">
+.temas{max-width:860px;margin:26px auto 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,195px),1fr));gap:10px;font-family:Maestra,system-ui,sans-serif}
+.temas a{display:flex;flex-direction:column;gap:3px;padding:11px 13px 12px;border:1px solid #D5DCE0;border-radius:8px;background:#fff;color:#1E2428;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.35;overflow-wrap:break-word;transition:border-color .15s,box-shadow .15s}
+.temas a:hover{border-color:#0086C3;box-shadow:0 4px 14px rgba(65,75,80,.16)}
+.temas b{color:#0076AD;font-size:.86rem}.temas small{margin-top:auto;padding-top:3px;font-size:.8rem;font-weight:400;color:#4A565C}
+.upc-sec{scroll-margin-top:76px}.temas{scroll-margin-top:90px}
+.sube{float:right;margin:.2em 0 0 14px;font:600 .82rem Maestra,system-ui,sans-serif;color:#0369A1;text-decoration:none}.sube:hover{text-decoration:underline}
+</style><script id="subtemas">
+/* Una tarjeta por subtema del capítulo, sacada de los propios títulos */
+{const T=[...document.querySelectorAll('h2.upc-sec')],h1=document.querySelector('h1');
+if(T.length>1){const n=document.createElement('nav');n.className='temas';n.id='temas';n.setAttribute('aria-label','Subtemas del capítulo');
+T.forEach((h,i)=>{h.id=h.id||'tema-'+(i+1);const a=document.createElement('a'),c=h.cloneNode(true),t=c.firstChild,m=t&&t.nodeType===3&&t.data.match(/^\s*(\d+\.\d+)\.?\s+/);a.href='#'+h.id;
+if(m){t.data=t.data.slice(m[0].length);const b=document.createElement('b');b.textContent=m[1];a.append(b)}
+const s=document.createElement('span');s.append(...c.childNodes);a.append(s);
+let g=0;for(const f of document.querySelectorAll('figure'))if(h.compareDocumentPosition(f)&4&&!(T[i+1]&&T[i+1].compareDocumentPosition(f)&4))g++;
+if(g){const e=document.createElement('small');e.textContent=g===1?'1 gráfico':g+' gráficos';a.append(e)}n.append(a);
+const u=document.createElement('a');u.className='sube';u.href='#temas';u.textContent='↑ Subtemas';h.prepend(u)});
+const d=h1.nextElementSibling;(d&&d.classList.contains('dedi')?d:h1).after(n)}}
+</script>
+<script>
 {
 /* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
 const EPP=100, B=8, T=6, PUNTAL=9;
