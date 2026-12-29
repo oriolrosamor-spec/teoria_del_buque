@@ -7,7 +7,7 @@ LIBRO = {
     "resumen": "La ola trocoidal, el balance y el cabeceo entre olas, y los esfuerzos del casco.",
     "datos": "4 capítulos",
     "listo": False,
-    "edicion": "Edicions UPC, Politext 71. Primera edición, 1998.",
+    "edicion": "Iniciativa Digital Politècnica (UPC), Politext 71. Primera edición, 1998.",
 }
 
 # Título, página y apartados (título, página), como en el índice del libro

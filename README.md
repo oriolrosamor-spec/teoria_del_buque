@@ -36,4 +36,4 @@ streamlit run app.py
 ## Referencia Académica
 * Olivella Puig, J. (1994). *Teoría del buque. Flotabilidad y estabilidad*. Edicions UPC (Politext 34).
 * Olivella Puig, J. (1996). *Teoría del buque. Estabilidad, varada e inundación*. Edicions UPC (Politext 52).
-* Olivella Puig, J. (1998). *Teoría del buque. Ola trocoidal, movimientos y esfuerzo*. Edicions UPC (Politext 71).
+* Olivella Puig, J. (1998). *Teoría del buque. Ola trocoidal, movimientos y esfuerzo*. Iniciativa Digital Politècnica, UPC (Politext 71).
