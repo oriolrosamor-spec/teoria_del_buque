@@ -105,23 +105,30 @@ function balsa(x, u) {
 function baliza(x, u, luz) {
   x.strokeStyle = "#1B2631"; x.lineWidth = 1.3; x.beginPath(); x.moveTo(0.12 * u, -0.7 * u); x.lineTo(0.2 * u, -1.5 * u); x.stroke(); x.fillStyle = "#FACC15"; x.lineWidth = 1.1; x.beginPath(); x.roundRect(-0.24 * u, -0.8 * u, 0.48 * u, 0.85 * u, 0.16 * u); x.fill(); x.stroke(); x.fillStyle = "#EA580C"; x.fillRect(-0.24 * u, -0.42 * u, 0.48 * u, 0.14 * u);
   if (luz == null) return; const c = luz % 1.4; if (c < 0.25) { x.fillStyle = "#FFF"; x.strokeStyle = "#D97706"; x.lineWidth = 1; x.beginPath(); for (let i = 0; i < 16; i++) { const g = i * Math.PI / 8, q = (i % 2 ? 0.2 : 0.62) * u; x.lineTo(Math.cos(g) * q, -0.95 * u + Math.sin(g) * q); } x.closePath(); x.fill(); x.stroke(); }
-  x.strokeStyle = C.rojo; x.lineWidth = 1.5; for (const q of [0, 0.7]) { const g = (luz + q) % 1.4 / 1.4; x.globalAlpha = 1 - g; for (const s of [-1, 1]) { x.beginPath(); x.arc(0.2 * u, -1.5 * u, (0.3 + 1.3 * g) * u, (s < 0 ? Math.PI : 0) - 0.6, (s < 0 ? Math.PI : 0) + 0.6); x.stroke(); } } x.globalAlpha = 1;
+}
+/** Señal de socorro en 406 MHz: ondas amarillas desde la radiobaliza hacia el espacio. */
+function emite(x, i, j, luz) {
+  const D = j + 12; x.lineCap = "round";
+  for (let k = 0; k < 4; k++) { const f = (luz * 0.45 + k / 4) % 1; if (k && luz * 0.45 < 1 - k / 4) continue;
+    for (const [c, l] of [["#92600A", 4], ["#FFD21F", 2.4]]) { x.globalAlpha = Math.min(1, f * 6, (1 - f) * 5); x.strokeStyle = c; x.lineWidth = l; x.beginPath(); x.arc(i, j, 6 + f * D, -Math.PI / 2 - 0.42, -Math.PI / 2 + 0.42); x.stroke(); } }
+  x.globalAlpha = 1; x.lineCap = "butt";
 }
 function salvamento(x, w, v, sitios, giro, prof, alto, sup, e, delante) {
   const quien = agua.capitan || agua.marinero, lado = quien ? -quien.s : 1;
   for (const n in sitios) {
     const [i, j] = sitios[n], a = zafa && zafa[v][n], dt = zafa ? zafa.dt : 0;
     if (!a) { if (delante) { if (zafa && j + prof > sup(i) + 1.6 * e) zafa[v][n] = { f: 1, x: i, y: j + prof, t: 0 }; continue; }
-      x.save(); x.translate(i, j + prof); x.rotate(giro); n === "balsa" ? capsula(x, alto * (v === "pro" ? 0.42 : 0.85), alto * 0.4) : baliza(x, alto * 0.6); x.restore(); continue; }
+      x.save(); x.translate(i, j + prof); x.rotate(giro); n === "balsa" ? capsula(x, alto * (v === "pro" ? 0.42 : 0.85), alto * 0.4) : baliza(x, Math.max(6, alto * 0.3)); x.restore(); continue; }
     if (!delante) continue;
     const meta = w * (0.5 + lado * (n === "balsa" ? 0.27 : 0.08)); a.t += dt; a.x += (meta - a.x) * Math.min(1, 1.1 * dt);
     if (a.f === 1) { a.y -= 3 * alto * dt; if (a.y < sup(a.x)) { a.f = 2; a.t = 0; } } if (a.f === 2) a.y = sup(a.x) + Math.sin(a.t * 2.4) * alto * 0.05;
     x.save(); x.translate(a.x, a.y + alto * 0.12); x.rotate(a.f === 2 ? Math.sin(a.t * 1.7) * 0.07 : 0);
-    if (n === "baliza") baliza(x, alto * 0.75, a.f === 2 ? a.t : null);
+    const u = Math.max(7, alto * 0.36); if (n === "baliza") baliza(x, u, a.f === 2 ? a.t : null);
     else if (a.f === 1 || a.t < 0.5) capsula(x, alto * 0.85, alto * 0.4);
-    else { const k = Math.min(1, (a.t - 0.5) / 0.7), g = k < 1 ? k * (1 + 0.5 * Math.sin(k * Math.PI)) : 1; x.scale(0.3 + 0.7 * g, Math.max(0.15, g)); balsa(x, alto * 0.72); } x.restore();
+    else { const k = Math.min(1, (a.t - 0.5) / 0.7), g = k < 1 ? k * (1 + 0.5 * Math.sin(k * Math.PI)) : 1; x.scale(0.3 + 0.7 * g, Math.max(0.15, g)); balsa(x, Math.max(9, alto * 0.48)); } x.restore();
     if (a.f === 2 && a.t < 0.9) salpica(x, a.x, sup(a.x), alto, a.t, sup);
-    if (a.f === 2 && a.t > 1.2 && a.t < 6) { x.textAlign = "left"; n === "balsa" ? grito(x, w, a.x, a.y - alto * 1.5, "¡La balsa!") : grito(x, w, a.x, a.y - alto * 1.5 - 28, "Radiobaliza"); }
+    if (a.f === 2 && n === "baliza") emite(x, a.x, a.y - u * 1.4, a.t);
+    if (a.f === 2 && a.t > 1.2) { x.textAlign = "left"; if (n === "baliza") grito(x, w, a.x - lado * (u + 44), a.y - u, "406 MHz"); else if (a.t < 6) grito(x, w, a.x, a.y - alto, "¡La balsa!"); }
   }
 }
 function salpica(x, px0, py0, alto, u, sup) {
@@ -142,7 +149,7 @@ function alAgua(x, w, h, n, alto, sup) {
   x.save(); x.beginPath(); x.rect(0, 0, w, y + 3); x.clip(); persona(x, n, a.x, y + alto * 0.42, alto, g); x.restore();
   const rx = alto * 0.42, ry = alto * 0.13; x.lineWidth = Math.max(4, alto * 0.13); x.strokeStyle = "#FFF"; x.beginPath(); x.ellipse(a.x, y + 2, rx, ry, g, 0, 7); x.stroke(); x.strokeStyle = "#EA580C"; for (let i = 0; i < 4; i++) { x.beginPath(); x.ellipse(a.x, y + 2, rx, ry, g, i * Math.PI / 2 + 0.35, i * Math.PI / 2 + 1.2); x.stroke(); }
   if (a.t < 0.9) salpica(x, a.x, y, alto, a.t, () => y);
-  if (a.t < 4 && !Object.values(agua).some(b => b !== a && b.f === 2 && b.t < a.t && b.s === a.s)) { x.textAlign = "left"; grito(x, w, a.x, y - alto * 0.8, "¡Hombre al agua!"); }
+  if (a.t < 4 && !(zafa && zafa[a.cos ? "cos" : "pro"].baliza) && !Object.values(agua).some(b => b !== a && b.f === 2 && b.t < a.t && b.s === a.s)) { x.textAlign = "left"; grito(x, w, a.x, y - alto * 0.8, "¡Hombre al agua!"); }
 }
 function proa() {
   const [x, w, h] = lienzo("v-pro", 0.47 * 1.5, 190), b = d.b, M = b.manga, Z = b.puntal, e = w / (M * 2.9), y0 = h * 0.63; mar(x, w, h, e, y0, d.sen, -1);
