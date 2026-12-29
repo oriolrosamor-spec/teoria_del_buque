@@ -89,7 +89,7 @@ def titulo(texto):
 @lru_cache(maxsize=8)
 def imagen(ruta):
     """Una imagen de assets/ lista para el src de un <img>."""
-    return f"data:image/{'png' if ruta.endswith('.png') else 'jpeg'};base64," + base64.b64encode(Path(ruta).read_bytes()).decode()
+    return f"data:image/{Path(ruta).suffix[1:].replace('jpg', 'jpeg')};base64," + base64.b64encode(Path(ruta).read_bytes()).decode()
 
 
 def cabecera(subtitulo, portada, nota):

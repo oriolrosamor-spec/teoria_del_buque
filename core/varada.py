@@ -17,7 +17,7 @@ class Buque:
     def __init__(self, nombre, epp, manga, puntal, df_ch, df_kn):
         self.nombre, self.epp, self.manga, self.puntal, self.df_kn = nombre, epp, manga, puntal, df_kn
         self.cm = df_ch["Cm"].values
-        self._curvas = {c: (df_ch[c].values, PchipInterpolator(self.cm, df_ch[c].values)) for c in ("Despl", "Tc", "Mu", "XF", "KMT")}
+        self._curvas = {c: (df_ch[c].values, PchipInterpolator(self.cm, df_ch[c].values)) for c in ("Despl", "Vol", "Tc", "Mu", "XF", "XC", "KC", "KMT", "KML")}
 
     def h(self, curva, cm):
         """Valor hidrostático para un calado medio; fuera de la tabla sigue recto."""
@@ -26,6 +26,14 @@ class Buque:
             return float(f(cm))
         a, b = (0, 1) if cm < self.cm[0] else (-2, -1)
         return float(y[a] + (y[b] - y[a]) * (cm - self.cm[a]) / (self.cm[b] - self.cm[a]))
+
+    def calado(self, despl):
+        """Calado medio para un desplazamiento."""
+        a, b = 0.0, 2 * self.puntal
+        for _ in range(50):
+            m = (a + b) / 2
+            a, b = (m, b) if self.h("Despl", m) < despl else (a, m)
+        return (a + b) / 2
 
 
 class Varada:

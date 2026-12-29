@@ -1,3 +1,4 @@
+from core.inundacion_vista import render_inundacion
 from core.libros.modulo import render_modulo
 from core.varada_vista import render_varada
 
@@ -6,9 +7,9 @@ LIBRO = {
     "titulo": "Estabilidad, varada e inundación",
     "portada": "assets/portada_varada.jpg",
     "resumen": "Curvas hidrostáticas, estabilidad a grandes escoras y dinámica, varada, compartimentado e inundación.",
-    "datos": "Simulador de varada · 10 capítulos",
+    "datos": "Simuladores de varada e inundación · 10 capítulos",
     "listo": False,
-    "boton": "Abrir el simulador",
+    "boton": "Abrir los simuladores",
     "edicion": "Edicions UPC, Politext 52. Primera edición, 1996.",
 }
 
@@ -76,4 +77,4 @@ APENDICES = [("Apéndice A. Buque Echo", 309), ("Apéndice B. Buque Sirius", 323
 
 
 def render():
-    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada})
+    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion})
