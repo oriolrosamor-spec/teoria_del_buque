@@ -13,13 +13,13 @@ def render_modulo(libro, indice, apendices, herramientas=None):
             with pestana:
                 render()
         with pestanas[-1]:
-            _indice(indice, apendices)
+            _indice(indice, apendices, libro.get("nota"))
     else:
-        _indice(indice, apendices)
+        _indice(indice, apendices, libro.get("nota"))
 
 
-def _indice(indice, apendices):
-    st.info("Libro en preparación. De momento está el índice; los capítulos se irán abriendo aquí.")
+def _indice(indice, apendices, nota=None):
+    st.info(nota or "Libro en preparación. De momento está el índice; los capítulos se irán abriendo aquí.")
     for n, (titulo, pagina, apartados) in enumerate(indice, 1):
         with st.expander(f"**{n}. {titulo}** · pág. {pagina}"):
             st.markdown("\n".join(f"- {n}.{i} {t} · pág. {p}" for i, (t, p) in enumerate(apartados, 1)))

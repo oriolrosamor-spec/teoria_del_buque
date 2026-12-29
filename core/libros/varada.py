@@ -1,4 +1,7 @@
+import streamlit as st
+
 from core.inundacion_vista import render_inundacion
+from core.libro.paginas_libro import CAPITULOS_VARADA, render_pagina_varada
 from core.libros.modulo import render_modulo
 from core.varada_vista import render_varada
 
@@ -7,9 +10,10 @@ LIBRO = {
     "titulo": "Estabilidad, varada e inundación",
     "portada": "assets/portada_varada.jpg",
     "resumen": "Curvas hidrostáticas, estabilidad a grandes escoras y dinámica, varada, compartimentado e inundación.",
-    "datos": "Simuladores de varada e inundación · 10 capítulos",
+    "datos": "Simuladores de varada e inundación · 10 capítulos, el primero ya abierto",
     "listo": False,
-    "boton": "Abrir los simuladores",
+    "nota": "Libro en preparación. El capítulo 1 ya se puede leer en la pestaña «Capítulos»; los demás se irán abriendo allí.",
+    "boton": "Abrir el libro y los simuladores",
     "edicion": "Edicions UPC, Politext 52. Primera edición, 1996.",
 }
 
@@ -76,5 +80,18 @@ INDICE = [
 APENDICES = [("Apéndice A. Buque Echo", 309), ("Apéndice B. Buque Sirius", 323)]
 
 
+def _render_capitulos():
+    opciones = {}
+    for n in CAPITULOS_VARADA:
+        ultima = INDICE[n][1] - 1 if n < len(INDICE) else APENDICES[0][1] - 1
+        opciones[f"Capítulo {n}: {INDICE[n - 1][0]} (Págs. {INDICE[n - 1][1]}–{ultima})"] = n
+    seleccion = st.selectbox("Selecciona el capítulo del libro (Joan Olivella Puig):", opciones, key="varada_cap")
+    if len(opciones) < len(INDICE):
+        st.caption(f"Capítulos abiertos: {len(opciones)} de {len(INDICE)}.")
+    st.markdown("---")
+    render_pagina_varada(opciones[seleccion])
+
+
 def render():
-    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion})
+    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion,
+                                             "Capítulos": _render_capitulos})

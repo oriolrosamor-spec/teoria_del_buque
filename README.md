@@ -19,7 +19,7 @@ La app se abre con una tarjeta por libro (`core/biblioteca.py`), y cada uno tien
 | Libro | Dirección | Estado |
 |---|---|---|
 | *Flotabilidad y estabilidad* | `?libro=flotabilidad` | Completo: es todo lo descrito arriba |
-| *Estabilidad, varada e inundación* | `?libro=varada` | Simuladores de varada (`core/varada.py`) e inundación (`core/inundacion.py`), e índice |
+| *Estabilidad, varada e inundación* | `?libro=varada` | Simuladores de varada (`core/varada.py`) e inundación (`core/inundacion.py`), capítulo 1 (`core/libro/paginas_varada`) e índice |
 | *Ola trocoidal, movimientos y esfuerzo* | `?libro=ola` | Simulador de olas (`core/olas`) e índice |
 
 ## Instalación y Ejecución Local
