@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image
 
 from core.buque_svg import LAMINA
+from core.contornos import ECHO_PERFIL, ECHO_PLANTA, SIRIUS_PERFIL, SIRIUS_PLANTA
+from core.tanques_svg import COLORES_TIPO, _color
 
 AZUL, AGUA, TINTA, GRIS, LINEA = (0, 134, 195), (3, 105, 161), (15, 23, 42), (71, 85, 105), (203, 213, 225)
 VERDE, ROJO, CARENA = (21, 128, 61), (185, 28, 28), (15, 118, 110)
@@ -34,6 +36,34 @@ def _perfil(nombre):
     return salida.getvalue()
 
 
+# Planta con las mismas medidas que los contornos: imagen y alto para 1.400 de ancho
+PLANTA = {"echo": ("echo-planta.webp", 457), "sirius": ("sirius-planta.webp", 362)}
+CONTORNOS = {"echo": (ECHO_PERFIL, ECHO_PLANTA), "sirius": (SIRIUS_PERFIL, SIRIUS_PLANTA)}
+
+
+@lru_cache(maxsize=2)
+def _planta(nombre):
+    im = Image.open(Path(__file__).parent / "simulador" / PLANTA[nombre][0]).convert("L")
+    salida = io.BytesIO()
+    im.save(salida, "PNG", optimize=True)
+    return salida.getvalue()
+
+
+def _bajo(puntos, nivel):
+    """La parte de un contorno que queda por debajo de un nivel (y crece hacia abajo)."""
+    salida = []
+    for (x1, y1), (x2, y2) in zip(puntos, puntos[1:] + puntos[:1]):
+        if y1 >= nivel:
+            salida.append((x1, y1))
+        if (y1 >= nivel) != (y2 >= nivel):
+            salida.append((x1 + (x2 - x1) * (nivel - y1) / (y2 - y1), nivel))
+    return salida
+
+
+def _hex(color):
+    return tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+
+
 def generar_pdf(buque, fecha, medidas, res, curva, criterio, df, kg, ggv, gm, xg, yg, escora, avisos):
     """Devuelve los bytes del PDF. `medidas` son eslora, manga, puntal y calado de verano."""
     from fpdf import FPDF
@@ -51,7 +81,7 @@ def generar_pdf(buque, fecha, medidas, res, curva, criterio, df, kg, ggv, gm, xg
 
     p = Informe(format="A4")
     p.set_margins(M, 14, M)
-    p.set_auto_page_break(True, 20)
+    p.set_auto_page_break(False)
     p.set_title(f"Informe del {buque}")
     p.set_lang("es")
     p.add_page()
@@ -90,7 +120,6 @@ def generar_pdf(buque, fecha, medidas, res, curva, criterio, df, kg, ggv, gm, xg
     k, y0 = ANCHO / 1400, 35
     fin = y0 + (y_q + 26 - y_sup) * k
     px_m = (y_q - y_cub) / pun
-    p.image(io.BytesIO(_perfil(nombre)), M, y0, ANCHO, (y_q + 4 - y_sup) * k)
 
     def agua(x):
         y = y_q - (res["Cpp"] + (res["Cpr"] - res["Cpp"]) * (x - x_pp) / (x_pr - x_pp)) * px_m
@@ -100,13 +129,56 @@ def generar_pdf(buque, fecha, medidas, res, curva, criterio, df, kg, ggv, gm, xg
     with p.local_context(fill_opacity=0.26):
         p.set_fill_color(*AZUL)
         p.polygon([(M, a), (M + ANCHO, b), (M + ANCHO, fin), (M, fin)], style="F")
+
+    def pinta(puntos, color, x0, arriba, escala, y_ini=0.0, opacidad=1.0):
+        if len(puntos) > 2:
+            with p.local_context(fill_opacity=opacidad):
+                p.set_fill_color(*color)
+                p.polygon([(x0 + x * escala, arriba + (y - y_ini) * escala) for x, y in puntos], style="F")
+
+    # Cada tanque con su color y su nivel; en el perfil, babor y estribor comparten contorno
+    tanques = {r["Compartimento"]: {"nombre": r["Compartimento"], "tipo": r["Tipo"], "act": r["Peso_Actual_Tm"], "max": r["Peso_Max_Tm"]}
+               for _, r in df.iterrows()}
+    de_perfil, de_planta = CONTORNOS[nombre]
+    grupos = {}
+    for n, puntos in de_perfil.items():
+        if n in tanques:
+            grupos.setdefault(tuple(puntos), []).append(tanques[n])
+    for puntos, grupo in grupos.items():
+        puntos, maximo = list(puntos), sum(t["max"] for t in grupo)
+        alto_t, suelo = max(y for _, y in puntos) - min(y for _, y in puntos), max(y for _, y in puntos)
+        pinta(puntos, (255, 255, 255), M, y0, k, y_sup)
+        franjas = []
+        for color in dict.fromkeys(_color(t) for t in grupo):
+            h = alto_t * sum(t["act"] for t in grupo if _color(t) == color) / maximo
+            if h > 0:
+                franjas.append((suelo - h, color))
+                suelo -= h
+        # De arriba abajo: cada franja tapa con blanco lo que hay debajo antes de pintar la suya
+        for nivel, color in reversed(franjas):
+            pinta(_bajo(puntos, nivel), (255, 255, 255), M, y0, k, y_sup)
+            pinta(_bajo(puntos, nivel), _hex(color), M, y0, k, y_sup, 0.62)
+    with p.local_context(blend_mode="Multiply"):
+        p.image(io.BytesIO(_perfil(nombre)), M, y0, ANCHO, (y_q + 4 - y_sup) * k)
     p.set_draw_color(*AGUA)
     p.set_line_width(0.4)
     p.line(M, a, M + ANCHO, b)
     texto(M, fin + 1.5, f"Popa {_n(res['Cpp'])} m", 10, AGUA, "B")
     texto(M, fin + 1.5, f"Medio {_n(res['Cm'])} m", 10, AGUA, "B", ANCHO, "C")
     texto(M, fin + 1.5, f"Proa {_n(res['Cpr'])} m", 10, AGUA, "B", ANCHO, "R")
-    y = fin + 9
+    y = fin + 8.5
+
+    # Leyenda de los tanques
+    p.set_font("helvetica", "", 8)
+    ancho_l = sum(p.get_string_width(t) + 8 for t in COLORES_TIPO)
+    x = M + (ANCHO - ancho_l) / 2
+    for t, color in COLORES_TIPO.items():
+        with p.local_context(fill_opacity=0.62):
+            p.set_fill_color(*_hex(color))
+            p.rect(x, y + 0.3, 3, 3, style="F")
+        texto(x + 3.2, y, t, 8, GRIS)
+        x += p.get_string_width(t) + 8
+    y += 6
 
     for aviso in avisos:
         p.set_xy(M, y)
@@ -176,7 +248,21 @@ def generar_pdf(buque, fecha, medidas, res, curva, criterio, df, kg, ggv, gm, xg
     cumple = all(f[2] for f in filas)
     texto(x2, yi + 3, "CUMPLE todos los puntos" if cumple else "NO CUMPLE: los puntos en rojo", 10, VERDE if cumple else ROJO, "B")
 
+    # Planta, en lo que queda de página
+    imagen, alto_p = PLANTA[nombre]
+    y = max(ini + 57, yi + 9)
+    texto(M, y, "Planta de los tanques: babor arriba, proa a la derecha", 8, GRIS, "", ANCHO, "C")
+    y += 4.5
+    kp = min(k, (279 - y) / alto_p)
+    xp = M + (ANCHO - 1400 * kp) / 2
+    for n, puntos in de_planta.items():
+        if n in tanques and tanques[n]["act"] > 0:
+            pinta(puntos, _hex(_color(tanques[n])), xp, y, kp, opacidad=0.2 + 0.45 * min(1.0, tanques[n]["act"] / tanques[n]["max"]))
+    with p.local_context(blend_mode="Multiply"):
+        p.image(io.BytesIO(_planta(nombre)), xp, y, 1400 * kp, alto_p * kp)
+
     # Pesos a bordo
+    p.set_auto_page_break(True, 20)
     p.add_page()
     y = apartado(M, 14, "Pesos a bordo", ANCHO)
     p.set_xy(M, y)
