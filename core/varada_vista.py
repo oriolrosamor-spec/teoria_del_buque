@@ -163,7 +163,7 @@ def _marea(b, nombre):
         st.dataframe(pd.DataFrame([{"ΔI (cm)": str(q["marea"]), "R (t)": num(q["R"], 1), "Cm (m)": num(q["Cm"], 3), "D (t)": num(q["D"], 1), "Cpp (m)": num(q["Cpp"], 3),
                                     "Cpr (m)": num(q["Cpr"], 3), "KM (m)": num(q["KM"], 3), "KG (m)": num(q["KG"], 3), "GM (m)": num(q["GM"], 3)} for q in filas]), hide_index=True, width="stretch")
     with st.expander("El cálculo, paso a paso"):
-        dv, n = xv - e["XF"], lambda x, d=2: num(x, d).replace(".", r"\,").replace(",", "{,}").replace("−", "-")
+        dv, n = xv - e["XF"], lambda x, d=2: num(x, d).replace(",", "{,}").replace(".", r"\,").replace("−", "-")
         st.markdown(f"Distancia del punto de varada al centro de flotación: ⊗V − ⊗F = {num(xv)} − ({num(e['XF'])}) = {num(dv)} m")
         for f in (rf"(-R)=\frac{{\Delta I\cdot Tc\cdot E\cdot Mu}}{{E\cdot Mu+Tc\cdot d_v^2}}=\frac{{-{marea}\cdot {n(e['Tc'])}\cdot {n(b.epp)}\cdot {n(e['Mu'])}}}{{{n(b.epp)}\cdot {n(e['Mu'])}+{n(e['Tc'])}\cdot ({n(dv)})^2}}={n(-e['R'], 1)}\ t\qquad(8.12)",
                   rf"I=\frac{{(-R)}}{{Tc}}={n(e['I'], 1)}\ cm\qquad(8.8)",
