@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Streamlit Cloud actualiza los archivos sin reiniciar: si core/ ha cambiado, se olvidan los módulos viejos
+_version = max(f.stat().st_mtime_ns for f in (Path(__file__).parent / "core").rglob("*.py"))
+if getattr(sys, "_version_core", None) != _version:
+    for _nombre in [n for n in sys.modules if n == "core" or n.startswith("core.")]:
+        sys.modules.pop(_nombre, None)
+    sys._version_core = _version
+
 from core.marco import MAESTRA
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
