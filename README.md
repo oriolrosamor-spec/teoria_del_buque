@@ -18,9 +18,11 @@ La app se abre con una tarjeta por libro (`core/biblioteca.py`), y cada uno tien
 
 | Libro | Dirección | Estado |
 |---|---|---|
-| *Flotabilidad y estabilidad* | `?libro=flotabilidad` | Completo: es todo lo descrito arriba |
+| *Flotabilidad y estabilidad* | `?libro=flotabilidad` | Completo: es todo lo descrito arriba. Se entra por una portada con una tarjeta por capítulo y por herramienta (`core/portada_flotabilidad.py`), y cada una tiene su dirección: `&ver=cap6`, `&ver=curvas`... |
 | *Estabilidad, varada e inundación* | `?libro=varada` | Simuladores de varada (`core/varada.py`) e inundación (`core/inundacion.py`), capítulo 1 (`core/libro/paginas_varada`) e índice |
 | *Ola trocoidal, movimientos y esfuerzo* | `?libro=ola` | Simulador de olas (`core/olas`) e índice |
+
+«Sobre el autor» (`core/autor.py`) se abre desde la barra lateral de la entrada. El correo de contacto es opcional y va en los secretos de Streamlit (`CONTACTO_EMAIL`), nunca en el repositorio.
 
 ## Instalación y Ejecución Local
 

@@ -63,6 +63,11 @@ _COMA = r"""
     pon.call(q, limpia(q.value));
     q.setSelectionRange(antes, antes);
   }, true);
+  // En el móvil la barra lateral tapa la página: se pliega al elegir en ella adónde ir
+  addEventListener("click", e => {
+    if (innerWidth < 768 && e.target.closest('[data-testid="stSidebar"] [data-testid="stButton"] button'))
+      setTimeout(() => { const q = document.querySelector('[data-testid="stSidebarCollapseButton"] button'); if (q) q.click(); }, 60);
+  }, true);
   new MutationObserver(prepara).observe(document.body, {childList: true, subtree: true});
   prepara();
 })();

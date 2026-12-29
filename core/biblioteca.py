@@ -24,6 +24,8 @@ def render_biblioteca():
 [class*="st-key-tarjeta_"] { position: relative; height: 100%; border: 1px solid #D5DCE0; border-radius: 6px; padding: 1.4rem 1.2rem 1.2rem; background: #FFFFFF; transition: border-color .15s, box-shadow .15s; }
 [class*="st-key-tarjeta_"]:hover { border-color: #0086C3; box-shadow: 0 4px 14px rgba(65,75,80,.16); }
 [data-testid="stColumn"]:has([class*="st-key-tarjeta_"]) > div, [data-testid="stColumn"]:has([class*="st-key-tarjeta_"]) [data-testid="stLayoutWrapper"] { height: 100%; }
+[data-testid="stHorizontalBlock"]:has([class*="st-key-tarjeta_"]) { flex-wrap: wrap; }
+[data-testid="stColumn"]:has([class*="st-key-tarjeta_"]) { flex: 1 1 215px; min-width: 215px; }
 [class*="st-key-tarjeta_"] [data-testid="stElementContainer"]:has(button) { margin-top: auto; }
 /* toda la tarjeta abre el libro */
 [class*="st-key-tarjeta_"] * { position: static !important; }
@@ -46,5 +48,5 @@ def render_biblioteca():
             st.markdown(f"""<div class="tarjeta"><img src="{imagen(libro['portada'])}" alt="">
 <h3>{libro['titulo']}</h3><p>{libro['resumen']}</p>
 <p class="datos{'' if libro['listo'] else ' espera'}">{libro['datos']}{estado}</p></div>""", unsafe_allow_html=True)
-            st.button("Abrir el libro" if libro["listo"] else libro.get("boton", "Ver el índice"), key=f"abrir_{clave}", on_click=_abrir, args=(clave,),
+            st.button(libro.get("boton", "Ver el índice"), key=f"abrir_{clave}", on_click=_abrir, args=(clave,),
                       type="primary" if libro["listo"] else "secondary", width="stretch")

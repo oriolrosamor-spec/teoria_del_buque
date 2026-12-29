@@ -1,4 +1,3 @@
-import streamlit as st
 from core.libro.cap1 import render_capitulo_1
 from core.libro.cap2 import render_capitulo_2
 from core.libro.paginas_libro import render_pagina
@@ -19,14 +18,10 @@ CAPITULOS_LIBRO = [
     ("Capítulo 13", "Carga, Descarga, Puntos Indiferentes, Toneladas en Cabeza y Grano", "Págs. 243–263"),
 ]
 
-def renderizar_libro_online():
-    opciones = [f"{cap}: {titulo} ({ref})" for cap, titulo, ref in CAPITULOS_LIBRO]
-    seleccion = st.selectbox("Selecciona el Capítulo del Manual (Joan Olivella Puig):", opciones, key="libro_cap_top")
-    idx_sel = opciones.index(seleccion)
-    st.markdown("---")
-    if idx_sel == 0:
+def renderizar_capitulo(n):
+    if n == 1:
         render_capitulo_1()
-    elif idx_sel == 1:
+    elif n == 2:
         render_capitulo_2()
     else:
-        render_pagina(idx_sel + 1)
+        render_pagina(n)
