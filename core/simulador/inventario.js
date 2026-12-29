@@ -8,6 +8,7 @@ const INV=[
 ['Simulador de calados y asientos','De los calados de popa y proa, asiento, corrección, calado medio y desplazamiento.','Calados, y manda sobre todo lo demás si lo eliges','calados'],
 ['Condición de carga y calados finales','Tabla de tanques, momentos, superficies libres, calados y GM.','Carga','carga'],
 ['Plano de tanques en colores','Nivel de cada tanque sobre el perfil y la planta.','Arriba, siempre a la vista, y en Carga','carga'],
+['Tanques según la sonda','Nuevo. De la altura de líquido, volumen, centro de gravedad e inercia de los tanques 2 y 6 del Sirius.','Planos, y se usa en la carga','planos'],
 ['Vista de la escora','La sección con el buque escorado.','Estabilidad, con cursor de escora','estabilidad'],
 ['Curva GZ y criterio IMO','Curva con KN y tabla de cumple o no cumple.','Estabilidad, con el criterio de Rahola al lado','estabilidad'],
 ['Disco de Plimsoll','Marcas de verano, tropical, invierno, dulce y Atlántico Norte.','Río y mar, con la flotación actual','rio'],
@@ -21,6 +22,7 @@ const FUENTES=[
 ['Escoras de inundación del Sirius','p. 288','Se lee perfectamente','Definitivo'],
 ['Curvas hidrostáticas del Echo','escaneo A3 de la app','Se lee bien','Provisional: leído con el ordenador, con unos 30 t de margen en el desplazamiento'],
 ['Curvas KN e inundación del Echo','p. 283','Se lee, con poca resolución','Provisional: margen de 1 a 2 cm. Pendiente de escaneo'],
+['Tanques 2 y 6 del Sirius según la sonda','p. 289, escaneada','Se lee bien','Medidas sobre el escaneo. A tanque lleno se ajustan a la tabla del libro, que se desvía menos de un 2 %'],
 ['Curvas KN del Sirius','p. 280, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],
 ['Curvas hidrostáticas del Sirius','p. 279, escaneada','Se lee bien','Medidas sobre el escaneo. ⊗C y ⊗F van a 0,1 m por cm'],
 ['Plano de formas del Echo','escaneo A3 de la app','Se lee bien','El rótulo pone 6,15 m de puntal a la cubierta superior; las demás láminas, 8,90. Por comprobar en el original']];

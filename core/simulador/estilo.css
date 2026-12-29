@@ -62,3 +62,5 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 .zoom{flex-wrap:wrap}.zoom button{flex:0 0 auto;white-space:nowrap}
 .pasos{margin:10px 0;padding-left:26px;max-width:680px}.pasos li{padding:4px 0}.pasos .co-d{font-size:1.25rem;color:#0F766E}.pasos .mas,.pasos .menos{display:inline-block;border-radius:6px;padding:1px 9px;font-weight:600}.pasos .mas{background:#DCFCE7;color:#14532D}.pasos .menos{background:#FEE2E2;color:#7F1D1D}.pasos i{font-style:normal;font-weight:800;margin-right:6px}
 #co-p{border:1px solid #CBD5E1;border-top:4px solid #92400E;border-radius:8px;padding:0 16px 8px;margin:14px 0}#co-p[hidden]{display:none}
+#v-so{width:100%;max-width:760px;height:auto;touch-action:pan-y;cursor:ns-resize}#v-so text{font:600 13px Maestra,system-ui,sans-serif;fill:#334155;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#sondas .rango{max-width:760px}
