@@ -8,7 +8,9 @@ if getattr(sys, "_version_core", None) != _version:
         sys.modules.pop(_nombre, None)
     sys._version_core = _version
 
-from core.marco import MAESTRA, coma_decimal, titulo
+from core.biblioteca import boton_volver, libro_abierto, render_biblioteca
+from core.libros import LIBROS
+from core.marco import MAESTRA, cabecera, coma_decimal, imagen, titulo
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
 from core.simulador_web import renderizar_lamina_curvas, renderizar_simulador
@@ -18,7 +20,6 @@ from core.densidad_rio import renderizar_tab_densidad_rio
 from core.escora_svg import renderizar_vista_frontal_svg
 from core.tanques_svg import renderizar_tanques_svg
 from core.buque_svg import renderizar_buque_svg
-import base64
 import math
 from core.tanques_vis import dibujar_perfil_y_planta_tanques
 import os
@@ -49,8 +50,8 @@ st.markdown("""
 <style>
     [data-testid="stSidebar"] { background-color: #414B50; }
     [data-testid="stSidebar"] * { color: #FFFFFF !important; }
-    [data-testid="stSidebar"] [data-testid="stDownloadButton"] button { background-color: transparent; border: 1px solid #A9B4BA; }
-    [data-testid="stSidebar"] [data-testid="stDownloadButton"] button:hover { background-color: #0086C3; border-color: #0086C3; }
+    [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button { background-color: transparent; border: 1px solid #A9B4BA; }
+    [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button:hover { background-color: #0086C3; border-color: #0086C3; }
     [data-testid="stSidebar"] input, [data-testid="stSidebar"] div[data-baseweb="select"] * { color: #2C3539 !important; }
     header[data-testid="stHeader"] { border-top: 5px solid #0086C3; }
     [data-testid="stMetricValue"] {
@@ -73,10 +74,19 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Portada del libro: en la barra lateral y, en el móvil, sobre el título
-PORTADA = "data:image/jpeg;base64," + base64.b64encode(open("assets/portada_libro.jpg", "rb").read()).decode()
-ALT_PORTADA = "Portada de Teoría del buque. Flotabilidad y estabilidad, de Joan Olivella Puig"
-st.sidebar.markdown(f'<img src="{PORTADA}" alt="{ALT_PORTADA}" style="display:block;width:180px;margin:0 auto;border:1px solid #7B868C;">', unsafe_allow_html=True)
+# Entrada: una tarjeta por libro. Los que están en preparación tienen su propio módulo en core/libros
+libro = libro_abierto()
+if libro is None:
+    render_biblioteca()
+    st.stop()
+boton_volver()
+if libro != "flotabilidad":
+    LIBROS[libro].render()
+    st.stop()
+
+# Desde aquí, Flotabilidad y estabilidad
+PORTADA = "assets/portada_libro.jpg"
+st.sidebar.markdown(f'<img src="{imagen(PORTADA)}" alt="Portada de Teoría del buque. Flotabilidad y estabilidad, de Joan Olivella Puig" style="display:block;width:180px;margin:0 auto;border:1px solid #7B868C;">', unsafe_allow_html=True)
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("Buque de Referencia (Apéndice I)")
@@ -115,15 +125,7 @@ st.sidebar.markdown(f"""
 * **Calado Verano:** {c_verano:.2f} m
 """)
 
-st.markdown(f"""
-<style>.portada-movil {{ display: none; }} @media (max-width: 767px) {{ .portada-movil {{ display: block; width: 150px; margin: 0 auto 1rem; }} }}</style>
-<div style="text-align: center; margin-bottom: 0.4rem;">
-  <img class="portada-movil" src="{PORTADA}" alt="{ALT_PORTADA}">
-  <h1 style="margin: 0; font-size: 2.45rem; font-weight: 800; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; color: #1E2428;">TEORÍA DEL BUQUE</h1>
-  <h2 style="margin: 0.2rem 0 0 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0086C3;">FLOTABILIDAD Y ESTABILIDAD</h2>
-</div>
-""", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center; color: #64748B; font-size: 0.9rem; margin-bottom: 1.2rem;'>Basado en la obra de Joan Olivella Puig (Edicions UPC) | Apéndice I</p>", unsafe_allow_html=True)
+cabecera("Flotabilidad y estabilidad", PORTADA, "Basado en la obra de Joan Olivella Puig (Edicions UPC) | Apéndice I")
 
 if modo_vista == "Libro Online (Manual Teórico)":
     renderizar_libro_online()

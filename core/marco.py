@@ -1,6 +1,8 @@
 """El marco de cada dibujo toma la altura de su contenido, sin cortes ni huecos en blanco."""
+import base64
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import streamlit as st
@@ -82,3 +84,21 @@ def titulo(texto):
     """Título de pantalla, centrado y en mayúsculas, a juego con la portada. Mu y GZ conservan su grafía."""
     texto = re.sub(r"\bMu\b", '<span style="text-transform:none">Mu</span>', texto)
     st.markdown(f'<h3 style="text-align:center;text-transform:uppercase;letter-spacing:.04em;">{texto}</h3>', unsafe_allow_html=True)
+
+
+@lru_cache(maxsize=8)
+def imagen(ruta):
+    """Una imagen de assets/ lista para el src de un <img>."""
+    return "data:image/jpeg;base64," + base64.b64encode(Path(ruta).read_bytes()).decode()
+
+
+def cabecera(subtitulo, portada, nota):
+    """Título de un libro; en el móvil, donde la barra lateral está plegada, también su portada."""
+    st.markdown(f"""
+<style>.portada-movil {{ display: none; }} @media (max-width: 767px) {{ .portada-movil {{ display: block; width: 150px; margin: 0 auto 1rem; }} }}</style>
+<div style="text-align: center; margin-bottom: 0.4rem;">
+  <img class="portada-movil" src="{imagen(portada)}" alt="Portada de Teoría del buque. {subtitulo}, de Joan Olivella Puig">
+  <h1 style="margin: 0; font-size: 2.45rem; font-weight: 800; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; color: #1E2428;">TEORÍA DEL BUQUE</h1>
+  <h2 style="margin: 0.2rem 0 0 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0086C3;">{subtitulo}</h2>
+</div>
+<p style='text-align: center; color: #64748B; font-size: 0.9rem; margin-bottom: 1.2rem;'>{nota}</p>""", unsafe_allow_html=True)

@@ -1,0 +1,17 @@
+import streamlit as st
+
+from core.marco import cabecera, imagen
+
+
+def render_modulo(libro, indice, apendices):
+    """Módulo de un libro que aún no tiene capítulos en la app: portada, título e índice."""
+    st.sidebar.markdown(f'<img src="{imagen(libro["portada"])}" alt="Portada de Teoría del buque. {libro["titulo"]}, de Joan Olivella Puig" style="display:block;width:180px;margin:0 auto;border:1px solid #7B868C;">', unsafe_allow_html=True)
+    cabecera(libro["titulo"], libro["portada"], f"Joan Olivella Puig. {libro['edicion']}")
+    st.info("Libro en preparación. De momento está el índice; los capítulos se irán abriendo aquí.")
+    for n, (titulo, pagina, apartados) in enumerate(indice, 1):
+        with st.expander(f"**{n}. {titulo}** · pág. {pagina}"):
+            st.markdown("\n".join(f"- {n}.{i} {t} · pág. {p}" for i, (t, p) in enumerate(apartados, 1)))
+    for titulo, pagina in apendices:
+        st.markdown(f"{titulo} · pág. {pagina}")
+    st.caption("Índice de la obra de Joan Olivella Puig, en acceso abierto en UPCommons (Universitat Politècnica de Catalunya) con licencia "
+               "[Creative Commons Reconocimiento-NoComercial-SinObraDerivada 3.0 España](https://creativecommons.org/licenses/by-nc-nd/3.0/es/).")

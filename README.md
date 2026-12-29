@@ -12,6 +12,16 @@ Aplicación web interactiva desarrollada en **Python y Streamlit** basada en la 
 6. **Exportación de Memoria de Cálculo:** Descarga directa en **Excel (`.xlsx`)** y **Ficha Técnica imprimible en PDF**.
 7. **Simulador de Calados:** una sola pantalla con el buque a flote, carga, calados, estabilidad, tablas, planos, río y formulario, para los dos buques (`core/simulador`).
 
+## Los tres libros
+
+La app se abre con una tarjeta por libro (`core/biblioteca.py`), y cada uno tiene su módulo en `core/libros`:
+
+| Libro | Dirección | Estado |
+|---|---|---|
+| *Flotabilidad y estabilidad* | `?libro=flotabilidad` | Completo: es todo lo descrito arriba |
+| *Estabilidad, varada e inundación* | `?libro=varada` | Índice |
+| *Ola trocoidal, movimientos y esfuerzo* | `?libro=ola` | Índice |
+
 ## Instalación y Ejecución Local
 
 ```bash
@@ -25,3 +35,5 @@ streamlit run app.py
 
 ## Referencia Académica
 * Olivella Puig, J. (1994). *Teoría del buque. Flotabilidad y estabilidad*. Edicions UPC (Politext 34).
+* Olivella Puig, J. (1996). *Teoría del buque. Estabilidad, varada e inundación*. Edicions UPC (Politext 52).
+* Olivella Puig, J. (1998). *Teoría del buque. Ola trocoidal, movimientos y esfuerzo*. Edicions UPC (Politext 71).
