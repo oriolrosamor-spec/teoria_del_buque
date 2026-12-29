@@ -5,7 +5,7 @@
 const mm=v=>v*8200/1000; // Echo: el libro da mm de pérdida de GM a 8.200 t; aquí se pasa a momento
 const BUQUES={
 echo:{n:'Echo',tipo:'Buque tipo «E»',E:110,M:17.3,P:8.9,Cv:5.8,Dv:8200,perfil:{f:'echo-perfil.webp',w:1400,h:441,y0:48,y1:346,pp:90,pr:1336,q:343},planta:{f:'echo-planta.webp',h:457},
- curvas:{f:'echo-curvas.webp',r:2400/1204},kn:{f:'echo-kn.webp',r:2048/960},
+ curvas:{f:'echo-curvas.webp',r:2400/1204},kn:{f:'echo-kn.webp',r:1520/840},
  rosca:[3050,6.45,9.5],
  t:[
  ['Tanque 11, babor','G',70,60,.6,20.7,-3.5,mm(40),[426,327,560,343]],

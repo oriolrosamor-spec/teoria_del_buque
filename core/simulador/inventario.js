@@ -21,7 +21,7 @@ const FUENTES=[
 ['Capacidades y superficies libres del Sirius','pp. 285 a 287','Se lee perfectamente','Definitivo'],
 ['Escoras de inundación del Sirius','p. 288','Se lee perfectamente','Definitivo'],
 ['Curvas hidrostáticas del Echo','escaneo A3 de la app','Se lee bien','Provisional: leído con el ordenador, con unos 30 t de margen en el desplazamiento'],
-['Curvas KN e inundación del Echo','p. 283','Se lee, con poca resolución','Provisional: margen de 1 a 2 cm. Pendiente de escaneo'],
+['Curvas KN e inundación del Echo','p. 283, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],
 ['Tanques 2 y 6 del Sirius según la sonda','p. 289, escaneada','Se lee bien','Medidas sobre el escaneo. A tanque lleno se ajustan a la tabla del libro, que se desvía menos de un 2 %'],
 ['Curvas KN del Sirius','p. 280, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],
 ['Curvas hidrostáticas del Sirius','p. 279, escaneada','Se lee bien','Medidas sobre el escaneo. ⊗C y ⊗F van a 0,1 m por cm'],
