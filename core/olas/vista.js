@@ -8,11 +8,11 @@ for (const k in GENTE) { const i = new Image(); i.src = "data:image/svg+xml," + 
 /* Siluetas de los perfiles del libro, en píxeles de la lámina: [punto medio, quilla, píxeles por metro a lo largo y en alto] */
 const SILUETA = {
  "Buque Echo": { m: [1011.5, 487, 16.08, 16.9], casco: "18,264 30,320 45,355 75,378 150,405 168,415 172,440 170,470 160,484 122,487 1862,487 1880,478 1890,420 1905,360 1930,305 1956,262 1672,278 1672,318 1410,330 1000,338 638,334 638,292 585,288",
-  blanco: ["138,268 138,225 578,244 586,290", "265,231 265,187 571,200 578,244", "391,192 391,150 545,150 560,158 568,175 571,200"], chim: "408,150 423,86 497,77 510,150", caja: ["710,335 710,320 928,322 928,337", "1086,336 1086,320 1366,316 1366,331", "1446,328 1446,316 1642,310 1642,321"], puente: "470,164 552,164 559,178 470,178", capitan: [555, 150], marinero: [1780, 272], palo: [620, 292, 200] },
+  blanco: ["138,268 138,225 578,244 586,290", "265,231 265,187 571,200 578,244", "391,192 391,150 545,150 560,158 568,175 571,200"], chim: "408,150 423,86 497,77 510,150", caja: ["710,335 710,320 928,322 928,337", "1086,336 1086,320 1366,316 1366,331", "1446,328 1446,316 1642,310 1642,321"], puente: "470,164 552,164 559,178 470,178", capitan: [555, 150], marinero: [1780, 272], palo: [620, 292, 200], balsa: [330, 189], baliza: [530, 150] },
  "Buque Sirius": { m: [1050.5, 477, 35.42, 33.2], casco: "18,228 40,282 65,328 95,360 130,380 160,392 178,415 175,450 165,468 150,472 110,466 110,477 1830,477 1870,460 1900,425 1978,250 2012,170 2006,150 1915,156 1800,177 1710,187 1690,215 1600,240 1450,255 1200,270 900,271 650,266 650,255 665,232 683,232 683,216 575,210 157,221",
-  blanco: ["140,222 140,192 450,187 575,205 683,216 683,232 600,232", "260,191 260,126 493,126 450,188", "440,186 440,126 440,70 535,45 590,45 606,80 600,100 605,214"], chim: "305,126 341,44 436,34 452,66 440,72 440,126", caja: ["868,285 868,274 1683,250 1683,262"], puente: "520,58 588,58 598,80 520,84", capitan: [560, 45], marinero: [1870, 166], palo: [735, 266, 120] } };
+  blanco: ["140,222 140,192 450,187 575,205 683,216 683,232 600,232", "260,191 260,126 493,126 450,188", "440,186 440,126 440,70 535,45 590,45 606,80 600,100 605,214"], chim: "305,126 341,44 436,34 452,66 440,72 440,126", caja: ["868,285 868,274 1683,250 1683,262"], puente: "520,58 588,58 598,80 520,84", capitan: [560, 45], marinero: [1870, 166], palo: [735, 266, 120], balsa: [225, 192], baliza: [480, 58] } };
 for (const s of Object.values(SILUETA)) { const [m, q, a, b] = s.m, f = t => t.split(" ").map(p => { const [x, y] = p.split(","); return [(x - m) / a, (q - y) / b]; });
-  for (const k of ["casco", "chim", "puente"]) s[k] = f(s[k]); for (const k of ["blanco", "caja"]) s[k] = s[k].map(f); for (const k of ["capitan", "marinero"]) s[k] = f(s[k].join())[0]; s.palo = [...f(s.palo[0] + "," + s.palo[1])[0], (s.palo[1] - s.palo[2]) / b]; }
+  for (const k of ["casco", "chim", "puente"]) s[k] = f(s[k]); for (const k of ["blanco", "caja"]) s[k] = s[k].map(f); for (const k of ["capitan", "marinero", "balsa", "baliza"]) s[k] = f(s[k].join())[0]; s.palo = [...f(s.palo[0] + "," + s.palo[1])[0], (s.palo[1] - s.palo[2]) / b]; }
 
 const num = (v, d = 1) => { let t = Math.abs(v).toFixed(d); if (+t && v < 0) t = "−" + t; return t.replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
 const p = { buque: "Buque Sirius", cm: 3.6, gm: 0.6, f: 0.78, L: 90, H: 2.5, a: 90, vb: 0, l1: 0.5 };
@@ -21,7 +21,7 @@ const MANDOS = [["L", "Longitud de la ola, L", 20, 400, 1, v => num(v, 0) + " m"
  ["gm", "Altura metacéntrica, GM", 0.15, 3, 0.05, v => num(v, 2) + " m"], ["cm", "Calado medio", 1, 7, 0.1, v => num(v) + " m"],
  ["f", "Factor f del período", 0.7, 0.9, 0.01, v => num(v, 2)], ["l1", "Amortiguamiento, λ₁", 0, 1.5, 0.05, v => v ? num(v, 2) : "sin resistencia"]];
 const PARTIDA = { "Buque Sirius": { cm: 3.6, gm: 0.6 }, "Buque Echo": { cm: 5.4, gm: 1.1 } };
-let o, d, rol, cab, fase, reg, reloj, marcha = !matchMedia("(prefers-reduced-motion: reduce)").matches, ritmo = 2, volcado = false, quieto = "", caso = "", agua = {}, dtAgua = 0;
+let o, d, rol, cab, fase, reg, reloj, marcha = !matchMedia("(prefers-reduced-motion: reduce)").matches, ritmo = 2, volcado = false, quieto = "", caso = "", agua = {}, dtAgua = 0, zafa = null;
 
 const tabla = (b, k, c) => { const x = b.cm, y = b[k]; let i = 1; while (i < x.length - 1 && x[i] < c) i++; return y[i - 1] + (y[i] - y[i - 1]) * (c - x[i - 1]) / (x[i] - x[i - 1]); };
 function calcula() {
@@ -30,14 +30,14 @@ function calcula() {
   const libro = o.pend * Math.abs(cos) * Olas.relacion(Tp, Te, p.l1), red = Olas.eslora(b.epp, p.L, cos);
   d = { b, Td, Tp, Te, sen, cos, red, TH: Olas.vertical(tabla(b, "D", p.cm), tabla(b, "SF", p.cm)), rol: o.pend * sen * Olas.relacion(Td, Te, p.l1), cab: libro * Math.abs(red), cabLibro: libro };
 }
-function cero() { rol = [0, 0]; cab = [0, 0]; fase = 0; reloj = 0; reg = []; volcado = false; quieto = ""; agua = {}; }
+function cero() { rol = [0, 0]; cab = [0, 0]; fase = 0; reloj = 0; reg = []; volcado = false; quieto = ""; agua = {}; zafa = null; }
 
 function avanza(dt) {
   for (let q = dt; q > 1e-9; q -= 0.02) { const h = Math.min(q, 0.02);
     rol = Olas.paso(rol, d.Td, p.l1, -o.pend * d.sen, fase, o.we, h); cab = Olas.paso(cab, d.Tp, p.l1, o.pend * d.cos * d.red, fase, o.we, h);
     fase += o.we * h; reloj += h;
     if (!reg.length || reloj - reg[reg.length - 1][0] > 0.15) { reg.push([reloj, rol[0] * G, -o.pend * d.sen * Math.sin(fase) * G]); while (reg[0][0] < reloj - 120) reg.shift(); }
-    if (Math.abs(rol[0]) * G > 50 || Math.abs(cab[0]) * G > 35) { volcado = Math.abs(rol[0]) * G > 50 ? "vuelco" : "ojo"; marcha = false; botones(); estado(); return; }
+    if (Math.abs(rol[0]) * G > 50 || Math.abs(cab[0]) * G > 35) { volcado = Math.abs(rol[0]) * G > 50 ? "vuelco" : "ojo"; marcha = false; zafa = { t: 0, dt: 0, cos: {}, pro: {} }; botones(); estado(); return; }
   }
 }
 
@@ -70,40 +70,85 @@ const altura = () => { let s = 0; for (let i = -4; i <= 4; i++) for (const j of 
 
 function costado() {
   const [x, w, h] = lienzo("v-cos", 0.47, 190), b = d.b, s = SILUETA[p.buque], e = w / (b.epp * 1.42), y0 = h * 0.63; mar(x, w, h, e, y0, d.cos, 1);
-  const sube = altura();
+  const alto = Math.max(15, 2.6 * e), sup = i => y0 - e * Olas.perfil(o, (i - w / 2) / e * d.cos / o.R + fase), alza = altura(), sitios = {};
+  for (const n of ["balsa", "baliza"]) { const i = s[n][0] * e, j = -(s[n][1] - p.cm) * e, c = Math.cos(cab[0]), q = Math.sin(cab[0]); sitios[n] = [w / 2 + i * c + j * q, y0 - alza * e - i * q + j * c]; }
+  const prof = hundido(sitios, sup, e), sube = alza - prof / e; salvamento(x, w, "cos", sitios, -cab[0], prof, alto, sup, e);
   x.save(); x.translate(w / 2, y0 - sube * e); x.rotate(-cab[0]);
   const P = q => [q[0] * e, -(q[1] - p.cm) * e], pinta = (pts, c) => { traza(x, pts.map(P)); x.fillStyle = c; x.fill(); x.strokeStyle = "#1B2631"; x.lineWidth = 1; x.stroke(); };
   const [px, pz, pa] = s.palo; x.strokeStyle = "#1B2631"; x.lineWidth = Math.max(1.4, e * 0.25); traza(x, [P([px, pz]), P([px, pz + pa])], false); x.stroke(); traza(x, [P([px + pa * 0.12, pz + pa * 0.95]), P([px + pa * 0.75, pz + pa * 0.62])], false); x.stroke();
   pinta(s.chim, "#2C3539"); { x.save(); traza(x, s.chim.map(P)); x.clip(); const y = P([0, Math.max(...s.chim.map(q => q[1]))])[1]; x.fillStyle = C.azul; x.fillRect(-w, y + (P([0, s.chim[0][1]])[1] - y) * 0.3, 2 * w, (P([0, s.chim[0][1]])[1] - y) * 0.3); x.restore(); }
   s.blanco.forEach(q => pinta(q, "#F4F7F8")); s.caja.forEach(q => pinta(q, "#AAB7BD")); pinta(s.puente, "#7FB9D6"); pinta(s.casco, C.casco);
   x.save(); traza(x, s.casco.map(P)); x.clip(); x.fillStyle = "#8E2F26"; x.fillRect(-w, P([0, p.cm * 0.86])[1], 2 * w, h); x.strokeStyle = "#FFF"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(-w, P([0, p.cm * 0.86])[1]); x.lineTo(w, P([0, p.cm * 0.86])[1]); x.stroke(); x.restore();
-  const alto = Math.max(15, 2.6 * e); let q = P(s.capitan); if (!agua.capitan) persona(x, "capitan", q[0], q[1] + 1, alto); q = P(s.marinero); if (!agua.marinero) persona(x, "marinero", q[0], q[1] + 1, alto);
-  x.restore(); mar(x, w, h, e, y0, d.cos, 1, true);
-  if (Math.abs(cab[0]) * G > 7) grito(x, w, w / 2 + s.marinero[0] * e, y0 - (s.marinero[1] - p.cm) * e - alto - 6);
+  for (const n in PUESTO) { const q = P(s[n]); if (!agua[n]) barre(n, w / 2 + q[0] * Math.cos(cab[0]) + q[1] * Math.sin(cab[0]), y0 - sube * e - q[0] * Math.sin(cab[0]) + q[1] * Math.cos(cab[0]), alto, sup); if (!agua[n]) persona(x, n, q[0], q[1] + 1, alto); }
+  x.restore(); mar(x, w, h, e, y0, d.cos, 1, true); for (const n in agua) if (agua[n].cos) alAgua(x, w, h, n, alto, sup); salvamento(x, w, "cos", sitios, 0, prof, alto, sup, e, true);
+  if (Math.abs(cab[0]) * G > 7 && !(agua.capitan && agua.marinero)) { const q = s[agua.marinero ? "capitan" : "marinero"]; grito(x, w, w / 2 + q[0] * e, y0 - (q[1] - p.cm) * e - alto - (agua.marinero ? 26 : 6)); }
   x.fillStyle = "#17313F"; x.fillText("Popa", 8, h - 9); x.textAlign = "right"; x.fillText("Proa", w - 8, h - 9); x.textAlign = "center"; x.font = "600 13px -apple-system,Roboto,sans-serif";
   x.fillText(quieto === "q" ? "Cresta en el centro: quebranto" : quieto === "a" ? "Seno en el centro: arrufo" : Math.abs(cab[0]) * G < 0.05 ? "" : `${num(Math.abs(cab[0]) * G)}° ${cab[0] > 0 ? "aproando arriba" : "hincando la proa"}`, w / 2, h - 9); x.textAlign = "left";
 }
 // Hombre al agua: con el balance fuerte resbalan hacia la banda baja, caen y se quedan flotando con su aro
 const PUESTO = { marinero: { u: -0.86, z: 0, borde: 1, tope: 17, orilla: 26 }, capitan: { u: 0.75, z: 3, borde: 0.88, tope: 22, orilla: 74 } };
+/** Mar de proa o de popa: si la ola les llega al cuello, los barre y salen volando en el sentido en que corre la ola. */
+function barre(n, px, py, alto, sup) {
+  if (!dtAgua || Math.abs(d.cos) < 0.05 || sup(px) > py - 0.76 * alto) return; const s = d.cos > 0 ? -1 : 1;
+  agua[n] = { cos: 1, f: 1, s, t: 0, g: 0, x: px, y: py - alto * 0.4, x0: px, y0: py - alto * 0.7, v: 9 * alto, vy: -(n === "capitan" ? 13 : 16) * alto, grav: 22 * alto };
+}
+/** Zozobra: el buque se hunde y, a menos de 4 m de profundidad, la zafa hidrostática suelta la balsa y la radiobaliza, que suben a flote. */
+function hundido(sitios, sup, e) {
+  if (!zafa) return 0; const k = Math.min(1, zafa.t / 3.5); return k * k * (3 - 2 * k) * Math.max(...Object.values(sitios).map(([i, j]) => sup(i) - j + 2.4 * e), 0);
+}
+function capsula(x, a, b) { x.fillStyle = "#FFF"; x.strokeStyle = "#1B2631"; x.lineWidth = 1.1; x.beginPath(); x.roundRect(-a / 2, -b, a, b, b / 2); x.fill(); x.stroke(); if (a > b * 1.3) { x.lineWidth = 1; for (const i of [-0.18, 0.18]) { x.beginPath(); x.moveTo(i * a, -b); x.lineTo(i * a, 0); x.stroke(); } } }
+function balsa(x, u) {
+  x.fillStyle = "#EA580C"; x.strokeStyle = "#1B2631"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(-1.35 * u, -0.5 * u); x.quadraticCurveTo(-1.05 * u, -1.75 * u, 0, -1.8 * u); x.quadraticCurveTo(1.05 * u, -1.75 * u, 1.35 * u, -0.5 * u); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle = "#3B1D0E"; x.beginPath(); x.moveTo(-0.42 * u, -0.5 * u); x.quadraticCurveTo(-0.4 * u, -1.35 * u, 0, -1.4 * u); x.quadraticCurveTo(0.4 * u, -1.35 * u, 0.42 * u, -0.5 * u); x.fill();
+  for (const j of [-0.62, -0.24]) { x.fillStyle = "#1F2933"; x.beginPath(); x.roundRect(-1.55 * u, j * u, 3.1 * u, 0.4 * u, 0.2 * u); x.fill(); x.stroke(); } x.fillStyle = "#FFF"; for (const i of [-1.1, -0.1, 0.9]) x.fillRect(i * u, -0.5 * u, 0.22 * u, 0.14 * u);
+}
+function baliza(x, u, luz) {
+  x.strokeStyle = "#1B2631"; x.lineWidth = 1.3; x.beginPath(); x.moveTo(0.12 * u, -0.7 * u); x.lineTo(0.2 * u, -1.5 * u); x.stroke(); x.fillStyle = "#FACC15"; x.lineWidth = 1.1; x.beginPath(); x.roundRect(-0.24 * u, -0.8 * u, 0.48 * u, 0.85 * u, 0.16 * u); x.fill(); x.stroke(); x.fillStyle = "#EA580C"; x.fillRect(-0.24 * u, -0.42 * u, 0.48 * u, 0.14 * u);
+  if (luz == null) return; const c = luz % 1.4; if (c < 0.25) { x.fillStyle = "#FFF"; x.strokeStyle = "#D97706"; x.lineWidth = 1; x.beginPath(); for (let i = 0; i < 16; i++) { const g = i * Math.PI / 8, q = (i % 2 ? 0.2 : 0.62) * u; x.lineTo(Math.cos(g) * q, -0.95 * u + Math.sin(g) * q); } x.closePath(); x.fill(); x.stroke(); }
+  x.strokeStyle = C.rojo; x.lineWidth = 1.5; for (const q of [0, 0.7]) { const g = (luz + q) % 1.4 / 1.4; x.globalAlpha = 1 - g; for (const s of [-1, 1]) { x.beginPath(); x.arc(0.2 * u, -1.5 * u, (0.3 + 1.3 * g) * u, (s < 0 ? Math.PI : 0) - 0.6, (s < 0 ? Math.PI : 0) + 0.6); x.stroke(); } } x.globalAlpha = 1;
+}
+function salvamento(x, w, v, sitios, giro, prof, alto, sup, e, delante) {
+  const quien = agua.capitan || agua.marinero, lado = quien ? -quien.s : 1;
+  for (const n in sitios) {
+    const [i, j] = sitios[n], a = zafa && zafa[v][n], dt = zafa ? zafa.dt : 0;
+    if (!a) { if (delante) { if (zafa && j + prof > sup(i) + 1.6 * e) zafa[v][n] = { f: 1, x: i, y: j + prof, t: 0 }; continue; }
+      x.save(); x.translate(i, j + prof); x.rotate(giro); n === "balsa" ? capsula(x, alto * (v === "pro" ? 0.42 : 0.85), alto * 0.4) : baliza(x, alto * 0.6); x.restore(); continue; }
+    if (!delante) continue;
+    const meta = w * (0.5 + lado * (n === "balsa" ? 0.27 : 0.08)); a.t += dt; a.x += (meta - a.x) * Math.min(1, 1.1 * dt);
+    if (a.f === 1) { a.y -= 3 * alto * dt; if (a.y < sup(a.x)) { a.f = 2; a.t = 0; } } if (a.f === 2) a.y = sup(a.x) + Math.sin(a.t * 2.4) * alto * 0.05;
+    x.save(); x.translate(a.x, a.y + alto * 0.12); x.rotate(a.f === 2 ? Math.sin(a.t * 1.7) * 0.07 : 0);
+    if (n === "baliza") baliza(x, alto * 0.75, a.f === 2 ? a.t : null);
+    else if (a.f === 1 || a.t < 0.5) capsula(x, alto * 0.85, alto * 0.4);
+    else { const k = Math.min(1, (a.t - 0.5) / 0.7), g = k < 1 ? k * (1 + 0.5 * Math.sin(k * Math.PI)) : 1; x.scale(0.3 + 0.7 * g, Math.max(0.15, g)); balsa(x, alto * 0.72); } x.restore();
+    if (a.f === 2 && a.t < 0.9) salpica(x, a.x, sup(a.x), alto, a.t, sup);
+    if (a.f === 2 && a.t > 1.2 && a.t < 6) { x.textAlign = "left"; n === "balsa" ? grito(x, w, a.x, a.y - alto * 1.5, "¡La balsa!") : grito(x, w, a.x, a.y - alto * 1.5 - 28, "Radiobaliza"); }
+  }
+}
+function salpica(x, px0, py0, alto, u, sup) {
+  x.fillStyle = "#FFF"; x.strokeStyle = C.azul; x.lineWidth = 1;
+  for (let i = -4; i <= 4; i++) { const px = px0 + i * alto * 0.5 * u, py = py0 - (alto * (2.6 - Math.abs(i) * 0.35) * u - alto * 3 * u * u); if (py < sup(px)) { x.beginPath(); x.arc(px, py, Math.max(1.5, alto * 0.08), 0, 7); x.fill(); x.stroke(); } }
+}
 function aBordo(x, n, m, y, alto, cx, cy) {
   const q = PUESTO[n]; let a = agua[n]; if (!a && dtAgua && Math.abs(rol[0]) * G > q.tope) a = agua[n] = { f: 0, u: q.u * m, v: 0.4 * m, s: rol[0] > 0 ? -1 : 1, t: 0, g: 0 };
-  if (!a) return persona(x, n, q.u * m, y, alto); if (a.f) return;
+  if (!a) return persona(x, n, q.u * m, y, alto); if (a.f || a.cos) return;
   a.v += 3 * m * dtAgua; a.u += a.s * a.v * dtAgua; persona(x, n, a.u, y, alto, -a.s * 0.35);
-  if (a.s * a.u > q.borde * m) { const c = Math.cos(rol[0]), s = -Math.sin(rol[0]); Object.assign(a, { f: 1, x: cx + a.u * c - y * s, y: cy + a.u * s + y * c, v: 0.9 * m, vy: -1.2 * m }); }
+  if (a.s * a.u > q.borde * m) { const c = Math.cos(rol[0]), s = -Math.sin(rol[0]); Object.assign(a, { f: 1, x: cx + a.u * c - y * s, y: cy + a.u * s + y * c, v: 0.9 * m, vy: -1.2 * m, grav: 30 * m / (d.b.manga / 2) }); }
 }
-function alAgua(x, w, h, n, alto, sup, e) {
+function alAgua(x, w, h, n, alto, sup) {
   const a = agua[n]; if (!a.f) return; const orilla = PUESTO[n].orilla;
-  if (a.f === 1) { a.vy += 30 * e * dtAgua; a.y += a.vy * dtAgua; a.x = Math.min(w - 14, Math.max(14, a.x + a.s * a.v * dtAgua)); a.g += a.s * 7 * dtAgua;
+  if (a.f === 1) { a.t += dtAgua; if (a.cos && a.t < 0.9) salpica(x, a.x0, a.y0, alto * 1.6, a.t, () => h); a.vy += a.grav * dtAgua; a.y += a.vy * dtAgua; a.x = Math.min(w - 14, Math.max(14, a.x + a.s * a.v * dtAgua)); a.g += a.s * 7 * dtAgua;
     x.save(); x.translate(a.x, a.y - alto / 2); x.rotate(a.g); persona(x, n, 0, alto / 2, alto); x.restore(); if (a.y - alto * 0.3 > sup(a.x) && a.vy > 0) { a.f = 2; a.t = 0; } return; }
   a.t += dtAgua; const meta = a.s < 0 ? orilla : w - orilla; a.x += (meta - a.x) * Math.min(1, 0.9 * dtAgua); const y = sup(a.x), g = Math.sin(a.t * 3) * 0.12;
   x.save(); x.beginPath(); x.rect(0, 0, w, y + 3); x.clip(); persona(x, n, a.x, y + alto * 0.42, alto, g); x.restore();
   const rx = alto * 0.42, ry = alto * 0.13; x.lineWidth = Math.max(4, alto * 0.13); x.strokeStyle = "#FFF"; x.beginPath(); x.ellipse(a.x, y + 2, rx, ry, g, 0, 7); x.stroke(); x.strokeStyle = "#EA580C"; for (let i = 0; i < 4; i++) { x.beginPath(); x.ellipse(a.x, y + 2, rx, ry, g, i * Math.PI / 2 + 0.35, i * Math.PI / 2 + 1.2); x.stroke(); }
-  if (a.t < 0.9) { x.fillStyle = "#FFF"; x.strokeStyle = C.azul; x.lineWidth = 1; for (let i = -4; i <= 4; i++) { const u = a.t, px = a.x + i * alto * 0.5 * u, py = y - (alto * (2.6 - Math.abs(i) * 0.35) * u - alto * 3 * u * u); if (py < y) { x.beginPath(); x.arc(px, py, Math.max(1.5, alto * 0.08), 0, 7); x.fill(); x.stroke(); } } }
-  if (a.t < 4) { x.textAlign = "left"; grito(x, w, a.x, y - alto * 0.8, "¡Hombre al agua!"); }
+  if (a.t < 0.9) salpica(x, a.x, y, alto, a.t, () => y);
+  if (a.t < 4 && !Object.values(agua).some(b => b !== a && b.f === 2 && b.t < a.t && b.s === a.s)) { x.textAlign = "left"; grito(x, w, a.x, y - alto * 0.8, "¡Hombre al agua!"); }
 }
 function proa() {
   const [x, w, h] = lienzo("v-pro", 0.47 * 1.5, 190), b = d.b, M = b.manga, Z = b.puntal, e = w / (M * 2.9), y0 = h * 0.63; mar(x, w, h, e, y0, d.sen, -1);
-  const sube = altura();
+  const kk = M / 9.5, alto = Math.max(17, 2.4 * kk * e), sup = i => y0 - e * Olas.perfil(o, (w / 2 - i) / e * d.sen / o.R + fase), alza = altura(), sitios = {};
+  for (const [n, u, z] of [["balsa", -0.75, 3], ["baliza", 0.48, 5]]) { const i = u * M / 2 * e, j = -(Z + (1 + z) * kk - p.cm) * e, c = Math.cos(rol[0]), q = Math.sin(rol[0]); sitios[n] = [w / 2 + i * c + j * q, y0 - alza * e - i * q + j * c]; }
+  const prof = hundido(sitios, sup, e), sube = alza - prof / e;
   x.save(); x.translate(w / 2, y0 - sube * e);
   x.save(); x.rotate(-rol[0]); const Y = z => -(z - p.cm) * e, m = M / 2 * e, RS = Math.min(0.55 * h, y0 - o.r * e - 22), caja = (a, z0, z1, c) => { x.fillStyle = c; x.strokeStyle = "#1B2631"; x.lineWidth = 1.1; x.beginPath(); x.rect(-a * m, Y(z1), 2 * a * m, Y(z0) - Y(z1)); x.fill(); x.stroke(); };
   const k = M / 9.5, t = Z + 1.0 * k; x.lineWidth = Math.max(1.5, 0.16 * k * e); x.strokeStyle = "#1B2631"; traza(x, [[0, Y(t + 5 * k)], [0, Y(t + 9 * k)]], false); x.stroke(); traza(x, [[-0.22 * m, Y(t + 8 * k)], [0.22 * m, Y(t + 8 * k)]], false); x.stroke();
@@ -112,7 +157,7 @@ function proa() {
   const r = Math.min(0.35 * m, p.cm * e * 0.6), cas = () => { x.beginPath(); x.moveTo(-m, Y(t)); x.lineTo(m, Y(t)); x.lineTo(m, Y(0) - r); x.quadraticCurveTo(m, Y(0), m - r, Y(0)); x.lineTo(-m + r, Y(0)); x.quadraticCurveTo(-m, Y(0), -m, Y(0) - r); x.closePath(); };
   cas(); x.fillStyle = C.casco; x.fill(); x.save(); cas(); x.clip(); x.fillStyle = "#8E2F26"; x.fillRect(-w, Y(p.cm * 0.86), 2 * w, h); x.fillStyle = "#FFF"; x.fillRect(-w, Y(p.cm * 0.86) - 1, 2 * w, 1.6); x.restore(); cas(); x.strokeStyle = "#1B2631"; x.lineWidth = 1.4; x.stroke();
   x.strokeStyle = "#1B2631"; x.lineWidth = 1.3; traza(x, [[0, Y(0) + 6], [0, -RS - 7]], false); x.stroke();
-  const alto = Math.max(17, 2.4 * k * e); for (const n in PUESTO) aBordo(x, n, m, Y(t + PUESTO[n].z * k) + 1, alto, w / 2, y0 - sube * e); x.restore();
+  for (const n in PUESTO) aBordo(x, n, m, Y(t + PUESTO[n].z * k) + 1, alto, w / 2, y0 - sube * e); x.restore(); x.save(); x.translate(-w / 2, sube * e - y0); salvamento(x, w, "pro", sitios, -rol[0], prof, alto, sup, e); x.restore();
   // Sector de escora entre la LC, que no se mueve, y la crujía del buque: verde a Er y rojo a Br, como las luces de navegación
   for (const [s, c] of [[-1, C.er], [1, C.br]]) { x.strokeStyle = c; x.lineWidth = 1.6; x.beginPath(); x.arc(0, 0, RS, s < 0 ? -Math.PI / 2 - 0.7 : -Math.PI / 2, s < 0 ? -Math.PI / 2 : -Math.PI / 2 + 0.7); x.stroke();
     for (let v = 10; v <= 40; v += 10) { const a = s * v / G, n = v === 20 || v === 40 ? 9 : 5; traza(x, [[Math.sin(a) * RS, -Math.cos(a) * RS], [Math.sin(a) * (RS - n), -Math.cos(a) * (RS - n)]], false); x.stroke(); } }
@@ -121,10 +166,10 @@ function proa() {
   const n = -o.pend * d.sen * Math.sin(fase), l = 0.44 * h; x.strokeStyle = C.ola; x.lineWidth = 2.4; traza(x, [[0, 0], [-Math.sin(n) * l, -Math.cos(n) * l]], false); x.stroke(); x.restore();
   mar(x, w, h, e, y0, d.sen, -1, true);
   x.strokeStyle = C.rojo; x.lineWidth = 1.8; x.setLineDash([8, 4, 2, 4]); traza(x, [[w / 2, 0], [w / 2, h - 27]], false); x.stroke(); x.setLineDash([]);
-  for (const n in agua) alAgua(x, w, h, n, alto, i => y0 - e * Olas.perfil(o, (w / 2 - i) / e * d.sen / o.R + fase), e);
+  x.textAlign = "left"; x.font = "12px -apple-system,Roboto,sans-serif"; x.fillStyle = "#8A5A00"; x.fillText("Normal a la ola", 8, 17); x.fillStyle = C.rojo; x.fillText("LC", 8, 33); x.fillStyle = "#1B2631"; x.fillText("Crujía", 8, 49);
+  for (const n in agua) if (!agua[n].cos) alAgua(x, w, h, n, alto, sup); salvamento(x, w, "pro", sitios, 0, prof, alto, sup, e, true);
   dtAgua = 0; if (Math.abs(rol[0]) * G > 14 && !(agua.capitan && agua.marinero)) grito(x, w, w / 2, 30);
   x.font = "12px -apple-system,Roboto,sans-serif"; x.fillStyle = "#17313F"; x.fillText("Estribor", 8, h - 9); x.textAlign = "right"; x.fillText("Babor", w - 8, h - 9); x.textAlign = "center"; x.font = "600 13px -apple-system,Roboto,sans-serif"; const v = rol[0] * G; x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; x.strokeText(Math.abs(v) < 0.05 ? "" : `${num(Math.abs(v))}° a ${v > 0 ? "Er" : "Br"}`, w / 2, h - 9); x.fillStyle = v > 0 ? "#0B6B36" : "#A31B12"; x.fillText(Math.abs(v) < 0.05 ? "" : `${num(Math.abs(v))}° a ${v > 0 ? "Er" : "Br"}`, w / 2, h - 9);
-  x.textAlign = "left"; x.font = "12px -apple-system,Roboto,sans-serif"; x.fillStyle = "#8A5A00"; x.fillText("Normal a la ola", 8, 17); x.fillStyle = C.rojo; x.fillText("LC", 8, 33); x.fillStyle = "#1B2631"; x.fillText("Crujía", 8, 49);
 }
 function registro() {
   const [x, w, h] = lienzo("v-reg", 0.24, 170), i = 40, y0 = h / 2 - 6, max = Math.max(5, ...reg.map(q => Math.max(Math.abs(q[1]), Math.abs(q[2])))), tope = [5, 10, 20, 30, 50].find(v => v >= max) || 50, Y = v => y0 - v / tope * (y0 - 12), t0 = Math.max(0, reloj - 120), X = t => i + (t - t0) / 120 * (w - i - 6);
@@ -157,10 +202,11 @@ function rumbos() {
 }
 
 /* ---------- Textos ---------- */
+const ZAFA = "Al hundirse, la zafa hidrostática suelta la balsa salvavidas y la radiobaliza, que suben solas a la superficie.";
 function estado() {
   const r = d.Td / d.Te, rp = d.Tp / d.Te, rg = d.rol * G, cg = d.cab * G, b = $("estado"); let c = "", t;
   const sinc = r > 0.85 && r < 1.15 && d.sen > 0.05, sincP = rp > 0.85 && rp < 1.15 && Math.abs(d.cos) > 0.05;
-  if (volcado) { c = "mal"; t = volcado === "vuelco" ? "<b>El buque da la vuelta.</b> El balance ha pasado de 50°. Cambia el rumbo o la velocidad y empieza de nuevo." : "<b>El buque pasa por ojo:</b> clava la proa en la mar. Cambia el rumbo o la velocidad y empieza de nuevo."; }
+  if (volcado) { c = "mal"; t = volcado === "vuelco" ? `<b>El buque da la vuelta.</b> El balance ha pasado de 50°. ${ZAFA} Cambia el rumbo o la velocidad y empieza de nuevo.` : `<b>El buque pasa por ojo:</b> clava la proa en la mar. ${ZAFA} Cambia el rumbo o la velocidad y empieza de nuevo.`; }
   else if (quieto) t = quieto === "q" ? "<b>Quebranto.</b> Con una ola tan larga como el buque y la cresta en el centro, el empuje domina en el centro y los pesos en los extremos. La cubierta trabaja a tracción y el fondo a compresión." : "<b>Arrufo.</b> Con el seno en el centro, el peso domina en el centro y el empuje en los extremos. La cubierta trabaja a compresión y el fondo a tracción.";
   else if (!p.H) t = "<b>Mar en calma.</b> Sin olas no hay balance.";
   else if (Math.abs(o.ve) < 0.25) t = "<b>El buque va a la velocidad de la ola.</b> Casi no se mueve respecto a ella: avanza cabalgando sobre la ola.";
@@ -218,8 +264,8 @@ $("olas").addEventListener("click", e => { const q = e.target.closest("button");
 const toca = e => { const r = $("v-rum").getBoundingClientRect(), x = Math.max(0, e.clientX - r.left - mapa.cx), y = mapa.cy - (e.clientY - r.top), v = Math.hypot(x, y) / mapa.R * VMAX; if (v > VMAX * 1.1) return; p.vb = Math.min(VMAX, Math.round(v * 2) / 2); if (v > 0.4) p.a = Math.round(Math.atan2(x, y) * G / 5) * 5; caso = ""; if (volcado || quieto) cero(); refresca(); };
 $("v-rum").addEventListener("pointerdown", toca); $("v-rum").addEventListener("pointermove", e => { if (e.buttons && e.pointerType === "mouse") toca(e); });
 $("ley-rum").innerHTML = FRANJAS.map(f => `<span><i style="background:${f[1]}"></i>${f[2]}</span>`).join("");
-let antes = 0, cuenta = 0; function cuadro(t) { const dt = Math.min(0.05, (t - antes) / 1000); antes = t; if (marcha && $("v-cos").clientWidth) { avanza(dt * ritmo); dtAgua = dt; pinta(); if (++cuenta % 20 === 0) estado(); } else if (volcado === "vuelco" && Object.values(agua).some(a => a.f < 2 || a.t < 5)) { dtAgua = dt; proa(); } requestAnimationFrame(cuadro); }
+let antes = 0, cuenta = 0; function cuadro(t) { const dt = Math.min(0.05, (t - antes) / 1000); antes = t; if (marcha && $("v-cos").clientWidth) { avanza(dt * ritmo); dtAgua = dt; pinta(); if (++cuenta % 20 === 0) estado(); } else if (volcado && zafa && $("v-cos").clientWidth) { dtAgua = zafa.dt = dt; zafa.t += dt; costado(); proa(); } requestAnimationFrame(cuadro); }
 cero(); caso = "traves"; CASOS.traves[1](); refresca(); requestAnimationFrame(cuadro);
 new ResizeObserver(() => { if ($("v-cos").clientWidth) refresca(); window.ajustaMarco && ajustaMarco(); }).observe($("olas"));
-window.__olas = () => ({ agua, p, d, o, rol: rol[0] * G, cab: cab[0] * G, reloj, volcado, max: Math.max(...reg.slice(-250).map(q => Math.abs(q[1]))) });
+window.__olas = () => ({ zafa, agua, p, d, o, rol: rol[0] * G, cab: cab[0] * G, reloj, volcado, max: Math.max(...reg.slice(-250).map(q => Math.abs(q[1]))) });
 })();
