@@ -1,8 +1,7 @@
 import base64, os
 from html import escape
-import streamlit.components.v1 as components
 from core.contornos import ECHO_PERFIL, ECHO_PLANTA, SIRIUS_PERFIL, SIRIUS_PLANTA
-from core.marco import AJUSTE
+from core.marco import AJUSTE, incrusta
 
 # Carga en tonos cálidos, aguas en azules y aceites en grises
 COLORES_TIPO = {
@@ -75,7 +74,7 @@ def renderizar_tanques_svg(buque, df_editado):
 
     vistas = "".join(_vista(i, *v, tanques) for i, v in enumerate(VISTAS["echo" if "Echo" in buque else "sirius"]))
     leyenda = "".join(f'<span style="white-space:nowrap;"><b style="color:{c};">■</b> {t}</span>' for t, c in COLORES_TIPO.items())
-    components.html(f"""<div style="font-family:Maestra,sans-serif;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:8px;padding:12px;">
+    incrusta(f"""<div style="font-family:Maestra,sans-serif;background:#F7F9FA;border:1px solid #DCE4E8;border-radius:8px;padding:12px;">
     <style>.tq{{fill:transparent;stroke:transparent;cursor:pointer;}}.tq:hover{{stroke:#0086C3;stroke-width:3;fill:rgba(0,134,195,0.12);}}</style>
     <div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px;font-size:13px;font-weight:700;color:#414B50;">
       <span style="margin-right:auto;">Tanques y bodegas: {buque}</span>{leyenda}

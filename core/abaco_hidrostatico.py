@@ -1,10 +1,11 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+from core.marco import titulo
 from core.calados import interpolar_ch
 
 def renderizar_abaco_hidrostatico(buque, df_ch, c_verano):
-    st.subheader(f"Ábaco Interactivo de Curvas Hidrostáticas (Apéndice I) — {buque}")
+    titulo(f"Ábaco Interactivo de Curvas Hidrostáticas (Apéndice I) — {buque}")
     st.caption("Mueve el puntero del ratón sobre el ábaco para leer al instante cualquier calado medio (Cm) o fija un valor exacto con el deslizador.")
 
     c_min, c_max = float(df_ch["Cm"].min()), float(df_ch["Cm"].max())
@@ -95,7 +96,7 @@ def renderizar_abaco_hidrostatico(buque, df_ch, c_verano):
         legend=dict(orientation="v", yanchor="top", y=0.99, xanchor="left", x=1.01, font=dict(size=11))
     )
 
-    st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': True})
+    st.plotly_chart(fig, width='stretch', config={'displayModeBar': True})
 
     # Panel completo de lectura instantánea (11 parámetros + PAD)
     st.markdown(f"#### Lectura Completa del Ábaco a Cm = {cm_sel:.2f} m")

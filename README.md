@@ -15,8 +15,8 @@ Aplicación web interactiva desarrollada en **Python y Streamlit** basada en la 
 ## Instalación y Ejecución Local
 
 ```bash
-git clone https://github.com
-cd teoria-del-buque-app
+git clone https://github.com/oriolrosamor-spec/teoria_del_buque.git
+cd teoria_del_buque
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt

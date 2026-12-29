@@ -1,7 +1,6 @@
 import streamlit as st
-import streamlit.components.v1 as components
 from core.calados import interpolar_ch
-from core.marco import AJUSTE
+from core.marco import AJUSTE, incrusta, titulo
 
 
 def _render_disco_plimsoll(buque, c_verano, pad_cm, lleva_ani):
@@ -50,7 +49,7 @@ def _render_disco_plimsoll(buque, c_verano, pad_cm, lleva_ani):
       </svg>
     </div>
     """
-    components.html(html + AJUSTE, height=295)
+    incrusta(html + AJUSTE, height=295)
 
 
 def _casco_svg(x_off, y_agua, y_marca_v=None):
@@ -93,7 +92,7 @@ def _render_rio_mar(c_muelle, c_mar, dens_rio, sobrecarga_tm, permiso_cm):
       </svg>
     </div>
     """
-    components.html(html + AJUSTE, height=205)
+    incrusta(html + AJUSTE, height=205)
 
 
 def _render_mar_rio(c_sal_mar, c_fin_rio, c_lim_puerto, dens_rio, margen_m):
@@ -123,11 +122,14 @@ def _render_mar_rio(c_sal_mar, c_fin_rio, c_lim_puerto, dens_rio, margen_m):
       </svg>
     </div>
     """
-    components.html(html + AJUSTE, height=205)
+    incrusta(html + AJUSTE, height=205)
+
+
+AVISO_TABLAS = "Ese calado se sale de las tablas, que van de {:.2f} a {:.2f} m: el resultado usa el límite de la tabla y no es fiable."
 
 
 def renderizar_tab_densidad_rio(buque, df_ch, c_verano):
-    st.subheader(f"Permiso de Río, Consumos y Corrección por Densidad — {buque}")
+    titulo(f"Permiso de Río, Consumos y Corrección por Densidad — {buque}")
     hidro_v = interpolar_ch(df_ch, c_verano)
     despl_v, tc_v = float(hidro_v["Despl"]), float(hidro_v["Tc"])
     pad_cm = despl_v / (40.0 * tc_v) if tc_v > 0 else 0.0
@@ -155,6 +157,8 @@ def renderizar_tab_densidad_rio(buque, df_ch, c_verano):
         sobrecarga_tm = tm_dens + cons_rio
         c_muelle = c_lim_mar + (sobrecarga_tm / tc_l) / 100.0
 
+        if h_lim["fuera_de_rango"]:
+            st.warning(AVISO_TABLAS.format(df_ch["Cm"].min(), df_ch["Cm"].max()))
         r1, r2 = st.columns(2)
         r1.metric("Permiso de Río", f"{permiso_rio_cm:.2f} cm", f"+{permiso_rio_cm/100:.3f} m")
         r2.metric("Sobrecarga Admitida", f"{sobrecarga_tm:,.1f} Tm", f"Densidad: {tm_dens:.1f} Tm")
@@ -175,6 +179,8 @@ def renderizar_tab_densidad_rio(buque, df_ch, c_verano):
         c_fin_rio = c_sal_mar + ((inmer_cm - emer_cm) / 100.0)
         margen_m = sonda_max - c_fin_rio
 
+        if h_sal["fuera_de_rango"]:
+            st.warning(AVISO_TABLAS.format(df_ch["Cm"].min(), df_ch["Cm"].max()))
         m1, m2 = st.columns(2)
         m1.metric("Variación Neta", f"{(inmer_cm - emer_cm):+.2f} cm", f"Cons: -{emer_cm:.1f} | Río: +{inmer_cm:.1f}")
         m2.metric("Calado Final en Río", f"{c_fin_rio:.3f} m", f"Margen: {margen_m:+.3f} m")

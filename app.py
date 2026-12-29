@@ -8,7 +8,7 @@ if getattr(sys, "_version_core", None) != _version:
         sys.modules.pop(_nombre, None)
     sys._version_core = _version
 
-from core.marco import MAESTRA
+from core.marco import MAESTRA, coma_decimal, titulo
 from core.libro_online import renderizar_libro_online
 from core.abaco_hidrostatico import renderizar_abaco_hidrostatico
 from core.simulador_web import renderizar_lamina_curvas, renderizar_simulador
@@ -30,8 +30,6 @@ from core.graficos import dibujar_buque_flotando, dibujar_curvas_hidrostaticas, 
 
 st.markdown("""
 <style>
-@import url('https://googleapis.com');
-
 html, body, [class*="css"], .stApp, button, input, select, textarea, label, p, h1, h2, h3, h4, span, div {
     font-family: Maestra,'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
@@ -44,6 +42,7 @@ html, body, [class*="css"], .stApp, button, input, select, textarea, label, p, h
 st.markdown(MAESTRA, unsafe_allow_html=True)
 
 st.set_page_config(page_title="Teoría del Buque - Joan Olivella Puig", layout="wide")
+coma_decimal()
 
 st.markdown("""
 <style>
@@ -155,7 +154,7 @@ else:
         renderizar_abaco_hidrostatico(buque, df_ch, c_verano)
 
     with tab2:
-        st.subheader(f"Simulación de Flotación por Calados Leídos — {buque}")
+        titulo(f"Simulación de Flotación por Calados Leídos — {buque}")
         c_in1, c_in2, m1, m2, m3, m4 = st.columns((1.1, 1.1, 1, 1, 1, 1.1))
         with c_in1:
             cpp = st.number_input("Calado Popa (Cpp) [m]:", min_value=1.0, max_value=puntal, value=round(c_verano + 0.25, 2), step=0.05)
@@ -182,7 +181,7 @@ else:
         )
 
     with tab3:
-        st.subheader(f"Cuadro de Momentos, Calados Finales (Mu) y Estabilidad GZ — {buque}")
+        titulo(f"Cuadro de Momentos, Calados Finales (Mu) y Estabilidad GZ — {buque}")
         st.markdown("Edita los pesos en **Peso_Actual_Tm** para calcular automáticamente los calados finales y la curva GZ:")
 
         df_sim = df_tanques.copy()
@@ -193,8 +192,15 @@ else:
             disabled=["Compartimento", "Tipo", "Peso_Max_Tm", "KG_m", "XG_m", "YG_m", "FSM_max"],
             width='stretch',
             hide_index=True,
-            height=260
+            height=260,
+            column_config={"Peso_Actual_Tm": st.column_config.NumberColumn(min_value=0.0)}
         )
+        # Ningún compartimento lleva más de lo que cabe, y el buque en rosca pesa siempre lo mismo
+        escrito, tope = df_editado["Peso_Actual_Tm"].fillna(0.0), df_editado["Peso_Max_Tm"]
+        df_editado["Peso_Actual_Tm"] = escrito.clip(0.0, tope).where(df_editado["Tipo"] != "Fijo", tope)
+        cambiados = df_editado.loc[(df_editado["Peso_Actual_Tm"] - escrito).abs() > 1e-6]
+        if len(cambiados):
+            st.warning("Peso fuera de lo posible. Se calcula con: " + "; ".join(f"{c}, {p:,.2f} Tm" for c, p in zip(cambiados["Compartimento"], cambiados["Peso_Actual_Tm"])) + ".")
 
         # 1. Cuadro de Momentos
         despl_total = df_editado["Peso_Actual_Tm"].sum()
@@ -270,7 +276,7 @@ else:
         col_gz_graf, col_gz_imo = st.columns([1.4, 1])
         with col_gz_graf:
             fig_gz = dibujar_curva_gz(curva_gz.tabla(1), buque, gm_corr, curva_gz.inundacion)
-            st.plotly_chart(fig_gz, use_container_width=True, config={'displayModeBar': True})
+            st.plotly_chart(fig_gz, width='stretch', config={'displayModeBar': True})
 
         with col_gz_imo:
             st.markdown("**Verificación Criterios IMO (Buques < 100 m / General):**")

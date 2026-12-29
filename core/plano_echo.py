@@ -1,6 +1,5 @@
 import base64, os
-import streamlit.components.v1 as components
-from core.marco import AJUSTE
+from core.marco import AJUSTE, incrusta
 
 def _img_b64(rel_path):
     p = os.path.join(os.path.dirname(os.path.dirname(__file__)), rel_path)
@@ -106,7 +105,7 @@ def render_plano_echo():
   });
 </script>
 </div>"""
-    components.html(html.replace("__B64__", b64).replace("__B64_P__", b64_p) + AJUSTE, height=845)
+    incrusta(html.replace("__B64__", b64).replace("__B64_P__", b64_p) + AJUSTE, height=845)
     render_tabla_echo()
 
 import streamlit as st
@@ -149,7 +148,6 @@ DATOS_ECHO = [
 
 def render_tabla_echo():
     st.markdown("""<style>
-@import url('https://googleapis.com');
 .upc-card { font-family:Maestra,'STIX Two Text',Georgia,serif !important; margin-top:16px; margin-bottom:12px; padding:16px 20px; background:#FAFAFA; border:1px solid #CBD5E1; border-radius:10px; color:#1E293B; }
 .upc-card * { font-family:Maestra,'STIX Two Text',Georgia,serif !important; }
 .upc-tbl-wrap { width:100%; overflow-x:visible; margin-top:8px; border:1px solid #CBD5E1; border-radius:8px; background:#FFFFFF; }

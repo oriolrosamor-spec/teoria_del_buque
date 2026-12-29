@@ -6,7 +6,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:150px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Maestra,system-ui,sans-serif;overflow-x:clip}
 header,main,footer{max-width:1280px;margin:auto;padding-inline:20px}
-header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-block:18px 8px}
+header{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding-block:18px 8px}h1{text-transform:uppercase;letter-spacing:.04em}
 h1,h2,h3{font-family:Maestra,'STIX Two Text',Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(2rem,5vw,2.8rem)}h2{font-size:1.55rem;margin-top:8px}h3{font-size:1.2rem;margin-top:28px}
 header p{margin:4px 0 0;color:var(--s);max-width:62ch}
 .nota,figcaption{color:var(--s);font-size:15px;margin:6px 0 12px;max-width:65ch}figure{margin:12px 0}figcaption{font-size:14px}

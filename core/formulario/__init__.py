@@ -1,5 +1,6 @@
 from core.formulario.despejes_inversos import render_despejes_inversos
 import streamlit as st
+from core.marco import titulo
 from core.formulario.tema1 import render_tema_1
 from core.formulario.tema3_4_5 import render_tema_3_4_5
 from core.formulario.tema6_7 import render_tema_6_7
@@ -9,7 +10,7 @@ from core.formulario.tema11_12 import render_tema_11_12
 from core.formulario.tema13 import render_tema_13
 
 def renderizar_tab_formulario():
-    st.subheader("Formulario Completo con Resolución — Joan Olivella Puig")
+    titulo("Formulario Completo con Resolución — Joan Olivella Puig")
     st.caption("Selecciona el tema del manual para desplegar todas sus fórmulas numeradas y resolverlas al instante.")
 
     temas = {

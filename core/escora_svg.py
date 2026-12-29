@@ -1,5 +1,5 @@
+from core.marco import incrusta
 import math
-import streamlit.components.v1 as components
 
 def renderizar_vista_frontal_svg(buque: str, escora_deg: float, gm_corr: float, yg_final: float):
     """Dibuja la vista frontal desde proa (Er a la izquierda, Br a la derecha) con LC fija y sector de escora."""
@@ -37,7 +37,7 @@ def renderizar_vista_frontal_svg(buque: str, escora_deg: float, gm_corr: float, 
           <b style="color:#27AE60;">■</b> Sector Er &nbsp; <b style="color:#D9534F;">■</b> Sector Br
         </span>
       </div>
-      <svg viewBox="0 0 520 265" width="100%" height="auto" style="display:block; background:#F2F0EC;">
+      <svg viewBox="0 0 520 265" width="100%" style="display:block; background:#F2F0EC;">
         <defs><clipPath id="clip-mar-frente"><rect x="25" y="{y_mar}" width="470" height="80"/></clipPath></defs>
 
         <!-- Etiquetas de Banda (Visto desde Proa) -->
@@ -91,4 +91,4 @@ def renderizar_vista_frontal_svg(buque: str, escora_deg: float, gm_corr: float, 
         <line x1="{cx}" y1="18" x2="{cx}" y2="245" stroke="#1B2631" stroke-width="1.3" stroke-dasharray="2,4" opacity="0.75"/>
       </svg>
     </div>"""
-    components.html(html_svg, height=315)
+    incrusta(html_svg, height=315)

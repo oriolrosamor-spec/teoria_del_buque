@@ -1,7 +1,6 @@
 import base64, os
 import streamlit as st
-from core.marco import MAESTRA
-import streamlit.components.v1 as components
+from core.marco import MAESTRA, incrusta
 
 def _img_b64(rel_path):
     p = os.path.join(os.path.dirname(os.path.dirname(__file__)), rel_path)
@@ -139,4 +138,4 @@ def render_plano_formas_completo(buque="Buque Echo"):
 </script>
 </div>"""
     html = html.replace("__B64__", b64).replace("__ZONAS__", zonas_svg).replace("__WL__", "\n  ".join(wl_lines)).replace("__ST__", "\n  ".join(st_lines))
-    components.html(html + MAESTRA, height=655)
+    incrusta(html + MAESTRA, height=655)

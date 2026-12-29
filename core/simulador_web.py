@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
+
+from core.marco import incrusta
 
 CARPETA = Path(__file__).parent / "simulador"
 
@@ -54,7 +55,7 @@ def _version():
 
 def renderizar_lamina_curvas(buque):
     """Buscador de curvas y lámina hidrostática del simulador, sin el resto de la página."""
-    components.html(_pagina(_version(), "echo" if "Echo" in buque else "sirius"), height=1150)
+    incrusta(_pagina(_version(), "echo" if "Echo" in buque else "sirius"), height=1150)
 
 
 def renderizar_simulador():
@@ -64,4 +65,4 @@ def renderizar_simulador():
       [data-testid="stMainBlockContainer"] iframe { display: block; }
       [data-testid="stElementContainer"]:has(iframe) { height: auto !important; flex: 0 0 auto !important; }
     </style>""", unsafe_allow_html=True)
-    components.html(_pagina(_version()), height=800, scrolling=True)
+    incrusta(_pagina(_version()), height=800)

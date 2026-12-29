@@ -42,8 +42,10 @@ def render_tema_3_4_5():
         k2 = 0.2 + 0.02 * math.log10(max(v_c, 1.0))
         k3 = 1.25 * ((gt + 10000.0) / 10000.0)
         factor_d = min((4.0 * d_cal) / (3.0 * D_pun), 1.0) ** 2
-        nt_raw = k2 * v_c * factor_d + k3 * (n1 + n2 / 10.0)
-        nt = max(nt_raw, 0.25 * gt)
+        # Límites de la p. 87: el término de la carga no baja de 0,25 GT, NT no baja de 0,30 GT
+        # y con menos de 13 pasajeros no se cuentan
+        pasaje = k3 * (n1 + n2 / 10.0) if n1 + n2 >= 13 else 0.0
+        nt = max(max(k2 * v_c * factor_d, 0.25 * gt) + pasaje, 0.30 * gt)
         r1, r2 = st.columns(2)
         r1.metric("Arqueo Bruto (GT)", f"{int(gt):,}", f"K1 = {k1:.5f}")
         r2.metric("Arqueo Neto (NT)", f"{int(nt):,}", f"K2 = {k2:.5f} | K3 = {k3:.4f}")

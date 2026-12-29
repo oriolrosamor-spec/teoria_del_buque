@@ -1,6 +1,5 @@
 import base64, os
-import streamlit.components.v1 as components
-from core.marco import AJUSTE
+from core.marco import AJUSTE, incrusta
 
 # Medidas sobre la lámina, en píxeles de 1.400 de ancho: alto, perpendiculares, quilla,
 # cubierta, metros de quilla a cubierta y borde superior del dibujo, sin el título
@@ -46,4 +45,4 @@ def renderizar_buque_svg(buque, cpp, cpr, epp, xf, xc, kc):
         <text x="1384" y="{fondo + 29:.0f}" text-anchor="end">Cpr: {cpr:.2f} m</text>
       </g>
     </svg></div>{AJUSTE}"""
-    components.html(html, height=370)
+    incrusta(html, height=370)

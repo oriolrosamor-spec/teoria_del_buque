@@ -24,7 +24,7 @@ document.addEventListener('input',e=>{const q=e.target,f=alEscribir[q.id];if(!f)
 
 /* ---- el buque a flote ---- */
 function mar(){
-  const B=c.B,P=B.perfil,w=$('mar').clientWidth,k=1440/Math.min(w,1400),fs=Math.min(40,13.5*k),pie=fs*3.1,y0=P.y0,H=P.y1-y0+pie,sc=(P.pr-P.pp)/B.E,xm=(P.pp+P.pr)/2,Y=z=>P.q-z*sc;
+  const B=c.B,P=B.perfil,w=$('mar').clientWidth||1400,k=1440/Math.min(w,1400),fs=Math.min(40,13.5*k),pie=fs*3.1,y0=P.y0,H=P.y1-y0+pie,sc=(P.pr-P.pp)/B.E,xm=(P.pp+P.pr)/2,Y=z=>P.q-z*sc;
   const yb=x=>Y(c.Cpp+(c.Cpr-c.Cpp)*(x-P.pp)/(P.pr-P.pp)),L=[],R=[];
   const T={};B.t.forEach((t,i)=>{if(t[8])(T[t[8].join()]??=[]).push(i)});let n=0;
   for(const q in T){const ii=T[q],p=B.t[ii[0]][8],ys=p.length==4?[p[1],p[3]]:p.filter((_,i)=>i%2),a=Math.min(...ys),z=Math.max(...ys),M=ii.reduce((s,i)=>s+B.t[i][3],0),niv={};ii.forEach(i=>{const q=colT(B.t[i]);niv[q]=(niv[q]||0)+S.p[c.b][i]/M});
