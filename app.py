@@ -25,6 +25,7 @@ import os
 import pandas as pd
 import streamlit as st
 from core.calados import cargar_hidrostaticas, interpolar_ch, calcular_asiento_y_cm
+from core.sonda import aplicar_sonda
 from core.estabilidad import calcular_calados_desde_carga, CurvaGZ, evaluar_criterio_imo
 from core.graficos import dibujar_buque_flotando, dibujar_curvas_hidrostaticas, dibujar_curvas_kn_apendice, dibujar_curva_gz
 
@@ -201,6 +202,18 @@ else:
         cambiados = df_editado.loc[(df_editado["Peso_Actual_Tm"] - escrito).abs() > 1e-6]
         if len(cambiados):
             st.warning("Peso fuera de lo posible. Se calcula con: " + "; ".join(f"{c}, {p:,.2f} Tm" for c, p in zip(cambiados["Compartimento"], cambiados["Peso_Actual_Tm"])) + ".")
+
+        # Los tanques 2, 6, 10 y 11 del Sirius a medio llenar, con sus curvas de sonda
+        if "Sirius" in buque:
+            df_editado = aplicar_sonda(df_editado)
+            por_sonda = df_editado[df_editado["Sonda_m"].notna()]
+            if len(por_sonda):
+                st.caption("A medio llenar, según las curvas de sonda del libro (pp. 289 y 290). La tabla de arriba da los valores del tanque lleno; el cálculo usa estos:")
+                st.dataframe(
+                    por_sonda[["Compartimento", "Peso_Actual_Tm", "Sonda_m", "KG_m", "XG_m", "YG_m"]],
+                    width='stretch', hide_index=True,
+                    column_config={c: st.column_config.NumberColumn(format="%.3f") for c in ("Sonda_m", "KG_m", "XG_m", "YG_m")}
+                )
 
         # 1. Cuadro de Momentos
         despl_total = df_editado["Peso_Actual_Tm"].sum()
