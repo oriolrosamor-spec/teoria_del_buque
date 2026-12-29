@@ -39,7 +39,7 @@ echo:{n:'Echo',tipo:'Buque tipo «E»',E:110,M:17.3,P:8.9,Cv:5.8,Dv:8200,perfil:
  ['Tanque 5, babor','L',60,61.56,.6,-3.3,-3.9,mm(50),[710,327,798,343]],
  ['Tanque 6, estribor','L',60,61.56,.6,-3.3,3.9,mm(50),[710,327,798,343]]]},
 sirius:{n:'Sirius',tipo:'Buque de carga «Sirius»',E:50.9,M:9.5,P:5.35,Cv:4.2,Dv:1485.845,perfil:{f:'sirius-perfil.webp',w:1400,h:347,y0:12,y1:347,pp:103,pr:1350,q:330},planta:{f:'sirius-planta.webp',h:362},
- curvas:{f:'sirius-curvas.webp',r:1822/922},kn:{f:'sirius-kn.webp',r:1570/1109},
+ curvas:{f:'sirius-curvas.webp',r:1720/834},kn:{f:'sirius-kn.webp',r:1555/874},
  rosca:[528.61,4.25,3.692],
  t:[
  ['Tanque 5, central','G',20.4,17.325,.4,9.5,0,20.91,[390,308,592,330],[401,151,609,239]],
@@ -84,8 +84,8 @@ const MAG={ // clave: [símbolo, nombre, unidad, decimales, color, escala en la 
  KC:['KC','Altura del centro de carena','m',3,COL.carena,{echo:.25,sirius:.1}],
  KM:['KM','Altura del metacentro transversal','m',3,COL.m,{echo:.25,sirius:.4}],
  KML:['KM<sub>L</sub>','Altura del metacentro longitudinal','m',1,COL.m,{echo:6,sirius:10}],
- XC:['⊗C','Centro de carena desde la maestra','m',2,COL.carena,{echo:.25,sirius:.2},{echo:35,sirius:90}],
- XF:['⊗F','Centro de flotación desde la maestra','m',2,COL.agua,{echo:.25,sirius:.2},{echo:35,sirius:90}],
+ XC:['⊗C','Centro de carena desde la maestra','m',2,COL.carena,{echo:.25,sirius:.1},{echo:35,sirius:90}],
+ XF:['⊗F','Centro de flotación desde la maestra','m',2,COL.agua,{echo:.25,sirius:.1},{echo:35,sirius:90}],
  SF:['Sf','Superficie de flotación','m²',0,COL.agua,{echo:100,sirius:15}],
  Sm:['Sm','Superficie sumergida de la maestra','m²',1,COL.agua,{echo:5,sirius:2.5}]};
 const colT=t=>t[0].startsWith('Entrepuente')?'#F2B84B':GRUPOS[t[1]][1]; // los entrepuentes, aparte de las bodegas

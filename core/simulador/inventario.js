@@ -21,6 +21,6 @@ const FUENTES=[
 ['Escoras de inundación del Sirius','p. 288','Se lee perfectamente','Definitivo'],
 ['Curvas hidrostáticas del Echo','escaneo A3 de la app','Se lee bien','Provisional: leído con el ordenador, con unos 30 t de margen en el desplazamiento'],
 ['Curvas KN e inundación del Echo','p. 283','Se lee, con poca resolución','Provisional: margen de 1 a 2 cm. Pendiente de escaneo'],
-['Curvas KN del Sirius','p. 280','Se lee, con poca resolución','Provisional. Pendiente de escaneo'],
-['Curvas hidrostáticas del Sirius','p. 279','Casi ilegible','Provisional. Pendiente de escaneo: las escalas de ⊗C y ⊗F (0,2 m por cm) no se leen y el KM longitudinal por encima de 4 m está estimado'],
+['Curvas KN del Sirius','p. 280, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],
+['Curvas hidrostáticas del Sirius','p. 279, escaneada','Se lee bien','Medidas sobre el escaneo. ⊗C y ⊗F van a 0,1 m por cm'],
 ['Plano de formas del Echo','escaneo A3 de la app','Se lee bien','El rótulo pone 6,15 m de puntal a la cubierta superior; las demás láminas, 8,90. Por comprobar en el original']];
