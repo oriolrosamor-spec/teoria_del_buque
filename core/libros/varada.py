@@ -11,9 +11,9 @@ LIBRO = {
     "titulo": "Estabilidad, varada e inundación",
     "portada": "assets/portada_varada.jpg",
     "resumen": "Curvas hidrostáticas, estabilidad a grandes escoras y dinámica, varada, compartimentado e inundación.",
-    "datos": f"Simuladores de varada e inundación · {len(CAPITULOS_VARADA)} de 10 capítulos ya abiertos",
-    "listo": False,
-    "nota": f"Libro en preparación. Ya se pueden leer {len(CAPITULOS_VARADA)} de los 10 capítulos en la pestaña «Capítulos»; los demás se irán abriendo allí.",
+    "datos": "Los 10 capítulos, los buques Echo y Sirius y los simuladores de varada e inundación",
+    "listo": True,
+    "nota": "El libro entero se lee en la pestaña «Capítulos»: los 10 capítulos, la bibliografía y los dos apéndices.",
     "boton": "Abrir el libro y los simuladores",
     "edicion": "Edicions UPC, Politext 52. Primera edición, 1996.",
 }
@@ -82,34 +82,40 @@ APENDICES = [("Apéndice A. Buque Echo", 309), ("Apéndice B. Buque Sirius", 323
 
 
 def _ultima(n):
-    return INDICE[n][1] - 1 if n < len(INDICE) else APENDICES[0][1] - 1
+    return INDICE[n][1] - 1 if n < len(INDICE) else 301
 
 
-def _pasos(n, zona):
-    """Capítulo anterior, todos y siguiente, entre los abiertos."""
-    i = CAPITULOS_VARADA.index(n)
+# Todo lo que se lee en la pestaña, por orden: clave, antetítulo, título, páginas y nombre corto para los botones
+PAGINAS = [(f"cap{c}", f"Capítulo {c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", f"Capítulo {c}") for c in CAPITULOS_VARADA] + [
+    ("bib", "Fuentes", "Bibliografía", "Págs. 303–304", "Bibliografía"),
+    ("apA", "Apéndice A", "Buque Echo", "Págs. 309–321", "Apéndice A"),
+    ("apB", "Apéndice B", "Buque Sirius", "Págs. 323–337", "Apéndice B"),
+]
+CLAVES = [p[0] for p in PAGINAS]
+
+
+def _pasos(clave, zona):
+    """Página anterior, todas y siguiente."""
+    i = CLAVES.index(clave)
     a, centro, b = st.columns([1, 2, 1], vertical_alignment="bottom")
     if i:
-        a.button(f"← Capítulo {CAPITULOS_VARADA[i - 1]}", key=f"varada_antes_{zona}", on_click=ir, args=(f"cap{CAPITULOS_VARADA[i - 1]}",), width="stretch")
+        a.button(f"← {PAGINAS[i - 1][4]}", key=f"varada_antes_{zona}", on_click=ir, args=(CLAVES[i - 1],), width="stretch")
     centro.button("Todos los capítulos", key=f"varada_todos_{zona}", on_click=ir, args=("capitulos",), width="stretch")
-    if i < len(CAPITULOS_VARADA) - 1:
-        b.button(f"Capítulo {CAPITULOS_VARADA[i + 1]} →", key=f"varada_sigue_{zona}", on_click=ir, args=(f"cap{CAPITULOS_VARADA[i + 1]}",), width="stretch")
+    if i < len(PAGINAS) - 1:
+        b.button(f"{PAGINAS[i + 1][4]} →", key=f"varada_sigue_{zona}", on_click=ir, args=(CLAVES[i + 1],), width="stretch")
 
 
 def _render_capitulos():
     ver = st.query_params.get("ver", "")
-    n = next((c for c in CAPITULOS_VARADA if ver == f"cap{c}"), None)
-    if n is None:
-        tarjetas([(f"cap{c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", None, f"Capítulo {c}") for c in CAPITULOS_VARADA], "libro")
-        if len(CAPITULOS_VARADA) < len(INDICE):
-            st.caption(f"Capítulos abiertos: {len(CAPITULOS_VARADA)} de {len(INDICE)}. Los demás se irán abriendo aquí.")
+    if ver not in CLAVES:
+        tarjetas([(clave, titulo, paginas, None, ante) for clave, ante, titulo, paginas, _ in PAGINAS], "libro")
         return
-    _pasos(n, "arriba")
-    render_pagina_varada(n)
-    _pasos(n, "abajo")
+    _pasos(ver, "arriba")
+    render_pagina_varada(ver)
+    _pasos(ver, "abajo")
 
 
 def render():
     render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion,
                                              "Capítulos": _render_capitulos},
-                  "Capítulos" if st.query_params.get("ver", "").startswith("cap") else None)
+                  "Capítulos" if st.query_params.get("ver", "") in [*CLAVES, "capitulos"] else None)
