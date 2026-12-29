@@ -28,12 +28,12 @@ function curvaKN(b,D,KM){
     return m[i]*a**3/(6*H)+m[i+1]*c**3/(6*H)+(y[i]/H-m[i]*H/6)*a+(y[i+1]/H-m[i+1]*H/6)*c};
   f.max=k.a.at(-1);f.fuera=D<k.D[0]-60||D>k.D.at(-1)+60;return f}
 /* Un tanque a medio llenar. Los que tienen curvas de sonda en el libro usan su centro de gravedad y su inercia reales; los demás, los del tanque lleno */
-const sonda=(b,i)=>{const m=/^Tanque (\d+), (babor|estribor)$/.exec(BUQUES[b].t[i]?.[0]||'');return m&&TABLAS[b].son?.[m[1]]||null};
-const alturaSonda=(s,v)=>{const{h,V}=s;if(v<=0)return 0;if(v>=V.at(-1))return h.at(-1);let i=1;while(V[i]<v)i++;return raiz(q=>suave(h,V,q)-v,h[i-1],h[i])};
+const sonda=(b,i)=>{const m=/^Tanque (\d+), (babor|estribor|popa)$/.exec(BUQUES[b].t[i]?.[0]||'');return m&&TABLAS[b].son?.[m[1]]||null};
+const alturaSonda=(s,v)=>{const{h,V}=s;if(v<=0)return h[0];if(v>=V.at(-1))return h.at(-1);let i=1;while(V[i]<v)i++;return raiz(q=>suave(h,V,q)-v,h[i-1],h[i])};
 /* Tanques exceptuados de la corrección por superficies libres, porque su momento a 30° no llega a D mínimo/100 (pp. 286 y 287). El libro solo da la tabla del Sirius */
 const exceptuado=(b,i)=>b=='sirius'&&/^Tanque ((0|6|7|8|9|10|11),|5, (babor|estribor))/.test(BUQUES[b].t[i][0]);
 function tanque(b,i,p){const t=BUQUES[b].t[i],s=sonda(b,i),l=exceptuado(b,i)?0:p/t[3];if(!s)return{KG:t[4],XG:t[5],YG:t[6],SL:l>.02&&l<.98?t[7]:0};
-  const g=t[3]/t[2],h=alturaSonda(s,p/g),f=k=>suave(s.h,s[k],h);return{h,V:p/g,g,I:f('I'),KG:f('KG'),XG:Math.sign(t[5])*f('XG'),YG:Math.sign(t[6])*f('YG'),SL:l>.02&&l<.98?f('I')*g:0}}
+  const g=t[3]/t[2],h=alturaSonda(s,p/g),f=k=>suave(s.h,s[k],h);return{h,V:p/g,g,I:f('I'),KG:f('KG'),XG:Math.sign(t[5])*f('XG'),YG:s.YG?Math.sign(t[6])*f('YG'):t[6],SL:l>.02&&l<.98?f('I')*g:0}}
 /* Suma de pesos */
 function carga(b,pesos,extra){
   const B=BUQUES[b],f=[[B.rosca[0],B.rosca[1],B.rosca[2],0,0],...B.t.map((t,i)=>{const p=pesos[i]||0,q=tanque(b,i,p);return[p,q.KG,q.XG,q.YG,q.SL]})];
