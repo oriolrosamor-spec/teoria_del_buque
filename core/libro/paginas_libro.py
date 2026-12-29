@@ -12,7 +12,7 @@ def _paginas(prefijo, carpeta, capitulos):
 # Texto literal del libro y figuras interactivas: paginas/capN/index.html (primer libro)
 # y paginas_varada/capN/index.html (Estabilidad, varada e inundación)
 _PAGINAS = _paginas("libro_cap", "paginas", range(3, 14))
-CAPITULOS_VARADA = [1]
+CAPITULOS_VARADA = [1, 2]
 _PAGINAS_VARADA = _paginas("varada_cap", "paginas_varada", CAPITULOS_VARADA)
 
 

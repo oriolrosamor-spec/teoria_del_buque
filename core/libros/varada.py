@@ -3,6 +3,7 @@ import streamlit as st
 from core.inundacion_vista import render_inundacion
 from core.libro.paginas_libro import CAPITULOS_VARADA, render_pagina_varada
 from core.libros.modulo import render_modulo
+from core.tarjetas import ir, tarjetas
 from core.varada_vista import render_varada
 
 LIBRO = {
@@ -10,9 +11,9 @@ LIBRO = {
     "titulo": "Estabilidad, varada e inundación",
     "portada": "assets/portada_varada.jpg",
     "resumen": "Curvas hidrostáticas, estabilidad a grandes escoras y dinámica, varada, compartimentado e inundación.",
-    "datos": "Simuladores de varada e inundación · 10 capítulos, el primero ya abierto",
+    "datos": f"Simuladores de varada e inundación · {len(CAPITULOS_VARADA)} de 10 capítulos ya abiertos",
     "listo": False,
-    "nota": "Libro en preparación. El capítulo 1 ya se puede leer en la pestaña «Capítulos»; los demás se irán abriendo allí.",
+    "nota": f"Libro en preparación. Ya se pueden leer {len(CAPITULOS_VARADA)} de los 10 capítulos en la pestaña «Capítulos»; los demás se irán abriendo allí.",
     "boton": "Abrir el libro y los simuladores",
     "edicion": "Edicions UPC, Politext 52. Primera edición, 1996.",
 }
@@ -80,18 +81,35 @@ INDICE = [
 APENDICES = [("Apéndice A. Buque Echo", 309), ("Apéndice B. Buque Sirius", 323)]
 
 
+def _ultima(n):
+    return INDICE[n][1] - 1 if n < len(INDICE) else APENDICES[0][1] - 1
+
+
+def _pasos(n, zona):
+    """Capítulo anterior, todos y siguiente, entre los abiertos."""
+    i = CAPITULOS_VARADA.index(n)
+    a, centro, b = st.columns([1, 2, 1], vertical_alignment="bottom")
+    if i:
+        a.button(f"← Capítulo {CAPITULOS_VARADA[i - 1]}", key=f"varada_antes_{zona}", on_click=ir, args=(f"cap{CAPITULOS_VARADA[i - 1]}",), width="stretch")
+    centro.button("Todos los capítulos", key=f"varada_todos_{zona}", on_click=ir, args=("capitulos",), width="stretch")
+    if i < len(CAPITULOS_VARADA) - 1:
+        b.button(f"Capítulo {CAPITULOS_VARADA[i + 1]} →", key=f"varada_sigue_{zona}", on_click=ir, args=(f"cap{CAPITULOS_VARADA[i + 1]}",), width="stretch")
+
+
 def _render_capitulos():
-    opciones = {}
-    for n in CAPITULOS_VARADA:
-        ultima = INDICE[n][1] - 1 if n < len(INDICE) else APENDICES[0][1] - 1
-        opciones[f"Capítulo {n}: {INDICE[n - 1][0]} (Págs. {INDICE[n - 1][1]}–{ultima})"] = n
-    seleccion = st.selectbox("Selecciona el capítulo del libro (Joan Olivella Puig):", opciones, key="varada_cap")
-    if len(opciones) < len(INDICE):
-        st.caption(f"Capítulos abiertos: {len(opciones)} de {len(INDICE)}.")
-    st.markdown("---")
-    render_pagina_varada(opciones[seleccion])
+    ver = st.query_params.get("ver", "")
+    n = next((c for c in CAPITULOS_VARADA if ver == f"cap{c}"), None)
+    if n is None:
+        tarjetas([(f"cap{c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", None, f"Capítulo {c}") for c in CAPITULOS_VARADA], "libro")
+        if len(CAPITULOS_VARADA) < len(INDICE):
+            st.caption(f"Capítulos abiertos: {len(CAPITULOS_VARADA)} de {len(INDICE)}. Los demás se irán abriendo aquí.")
+        return
+    _pasos(n, "arriba")
+    render_pagina_varada(n)
+    _pasos(n, "abajo")
 
 
 def render():
     render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion,
-                                             "Capítulos": _render_capitulos})
+                                             "Capítulos": _render_capitulos},
+                  "Capítulos" if st.query_params.get("ver", "").startswith("cap") else None)
