@@ -20,7 +20,7 @@ const FUENTES=[
 ['Capacidades y centros de gravedad del Echo','p. 278','Se lee perfectamente','Definitivo, salvo ℄G de los deep tanks centrales (±3,20 m), que la lámina deja en blanco'],
 ['Capacidades y superficies libres del Sirius','pp. 285 a 287','Se lee perfectamente','Definitivo'],
 ['Escoras de inundación del Sirius','p. 288','Se lee perfectamente','Definitivo'],
-['Curvas hidrostáticas del Echo','escaneo A3 de la app','Se lee bien','Provisional: leído con el ordenador, con unos 30 t de margen en el desplazamiento'],
+['Curvas hidrostáticas del Echo','lámina A3 escaneada','Se lee bien','Medidas sobre el escaneo. El desplazamiento se ajusta a las 8.200 t que el libro da para 5,80 m; en la lámina se leen hasta 37 t menos'],
 ['Curvas KN e inundación del Echo','p. 283, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],
 ['Tanques 2 y 6 del Sirius según la sonda','p. 289, escaneada','Se lee bien','Medidas sobre el escaneo. A tanque lleno se ajustan a la tabla del libro, que se desvía menos de un 2 %'],
 ['Curvas KN del Sirius','p. 280, escaneada','Se lee bien','Medidas sobre el escaneo, con menos de 1 cm de margen'],

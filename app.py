@@ -203,6 +203,12 @@ else:
 
         # Superficies libres (solo tanques parcialmente llenos: 0 < Peso < Peso_Max)
         parciales = df_editado[(df_editado["Peso_Actual_Tm"] > 0) & (df_editado["Peso_Actual_Tm"] < df_editado["Peso_Max_Tm"])]
+        # El libro exceptúa en el Sirius los tanques cuyo momento a 30° no llega a D mínimo/100 (pp. 286 y 287)
+        if "Sirius" in buque:
+            exceptuados = parciales["Compartimento"].str.match(r"Tanque (?:(?:0|6|7|8|9|10|11),|5, (?:babor|estribor))")
+            if exceptuados.any():
+                st.caption("Sin superficie libre, por estar exceptuados de la corrección (Msl < D mínimo/100): " + "; ".join(parciales.loc[exceptuados, "Compartimento"]) + ".")
+            parciales = parciales[~exceptuados]
         suma_fsm = parciales["FSM_max"].sum()
         ggv = suma_fsm / despl_total if despl_total > 0 else 0.0
 

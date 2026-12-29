@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="estilo.css"></head><body>
-<header><div><h1>Simulador de calados</h1><p>Buques del libro <i>Teoría del buque</i>, de Joan Olivella Puig. Curvas medidas sobre el libro escaneado, salvo las hidrostáticas del Echo, que son provisionales.</p></div>
+<header><div><h1>Simulador de calados</h1><p>Buques del libro <i>Teoría del buque</i>, de Joan Olivella Puig. Curvas medidas sobre el libro escaneado.</p></div>
 <div class="seg" id="s-buque" role="group" aria-label="Buque"></div></header>
 <section id="mar" aria-label="El buque a flote"><svg id="v-mar" role="img" aria-label="Perfil del buque con su flotación"></svg></section>
 <div class="barra"><div class="scroll cifras" id="cifras" aria-live="polite"></div><nav class="scroll" id="nav" aria-label="Secciones"></nav></div>
@@ -13,7 +13,7 @@
 <label>Densidad del agua <input id="dens" inputmode="decimal" autocomplete="off"> t/m³</label></div>
 
 <section class="p" id="p-carga"><div class="dos"><div>
-<h2>Carga</h2><p class="nota">Toca un tanque o una bodega en el dibujo, o muévelo aquí. Un tanque a medio llenar cuenta su superficie libre.</p>
+<h2>Carga</h2><p class="nota">Toca un tanque o una bodega en el dibujo, o muévelo aquí. Un tanque a medio llenar cuenta su superficie libre.</p><p class="nota" id="exc" hidden>No se incluyen los momentos de superficies libres de los tanques números 6 al 11, por estar exceptuados de la corrección al ser M<sub>sl</sub> &lt; D<sub>mín</sub>/100 (p. 287). Por la misma regla, la tabla del libro deja fuera también el 0 y los laterales del 5.</p>
 <div class="chips" id="pre"></div><div id="sel" class="sel" hidden></div><div id="lista"></div>
 <h3>Un peso más</h3><p class="nota">Para probar un bulto, un traslado o una grúa: ponle peso y posición.</p><div class="ent" id="extra"></div>
 </div><div class="fijo"><h2>Calados que salen</h2><div id="r-carga"></div><figure><svg id="v-planta" role="img" aria-label="Planta con los tanques llenos"></svg><figcaption>Babor arriba, proa a la derecha.</figcaption></figure></div></div></section>
@@ -38,7 +38,7 @@
 <div><h3>Buscador: del valor al calado</h3><div class="ent" id="busca"></div><div id="r-busca"></div>
 <h3>Tabla</h3><div class="chips" id="paso"></div><div class="scroll alto" id="r-larga"></div><button class="copia" data-c="larga">Copiar la tabla entera</button></div></div></section>
 
-<section class="p" id="p-planos"><h2>Capacidades y centros de gravedad</h2><div class="chips" id="cap-k"></div><div class="scroll" id="r-cap"></div>
+<section class="p" id="p-planos"><h2>Capacidades y centros de gravedad</h2><div class="chips" id="cap-k"></div><div class="scroll" id="r-cap"></div><p class="nota" id="exc2" hidden>* No se incluyen los momentos de superficies libres de los tanques números 6 al 11, por estar exceptuados de la corrección al ser M<sub>sl</sub> &lt; D<sub>mín</sub>/100 (p. 287). Por la misma regla, la tabla del libro deja fuera también el 0 y los laterales del 5.</p>
 <div id="formas"><h2>Plano de formas del Echo</h2><div class="dos"><label class="rango">Cuaderna <output id="o-cu"></output><input type="range" id="cu" min="0" max="20" step="1"></label><label class="rango">Línea de agua <output id="o-la"></output><input type="range" id="la" min="0" max="9" step="1"></label></div><div class="zoom" data-z="fo"></div><div class="scroll lamina" id="l-fo"></div></div>
 <div id="sondas"><h2>Tanques según la sonda</h2><p class="nota">Mide la altura de líquido y las curvas del libro dan el volumen, el centro de gravedad y la inercia. De momento, para los tanques 2 y 6 (p. 289). Mueve la sonda aquí o arrastra sobre la lámina.</p><div class="chips" id="so-k"></div><label class="rango">Sonda <output id="o-so"></output><input type="range" id="so" min="0" step="0.01"></label><div class="chips"><button id="so-b">Poner esta sonda en la condición</button></div><div id="r-so" class="fichas" aria-live="polite"></div><figure><svg id="v-so" role="img" aria-label="Curvas del tanque según la sonda"></svg></figure></div>
 <p class="nota" id="sinformas">El libro no trae plano de formas del Sirius.</p></section>
