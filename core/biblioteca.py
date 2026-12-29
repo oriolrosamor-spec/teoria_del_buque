@@ -46,5 +46,5 @@ def render_biblioteca():
             st.markdown(f"""<div class="tarjeta"><img src="{imagen(libro['portada'])}" alt="">
 <h3>{libro['titulo']}</h3><p>{libro['resumen']}</p>
 <p class="datos{'' if libro['listo'] else ' espera'}">{libro['datos']}{estado}</p></div>""", unsafe_allow_html=True)
-            st.button("Abrir el libro" if libro["listo"] else "Ver el índice", key=f"abrir_{clave}", on_click=_abrir, args=(clave,),
+            st.button("Abrir el libro" if libro["listo"] else libro.get("boton", "Ver el índice"), key=f"abrir_{clave}", on_click=_abrir, args=(clave,),
                       type="primary" if libro["listo"] else "secondary", width="stretch")

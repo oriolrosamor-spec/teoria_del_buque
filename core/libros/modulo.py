@@ -3,10 +3,22 @@ import streamlit as st
 from core.marco import cabecera, imagen
 
 
-def render_modulo(libro, indice, apendices):
-    """Módulo de un libro que aún no tiene capítulos en la app: portada, título e índice."""
+def render_modulo(libro, indice, apendices, herramientas=None):
+    """Módulo de un libro que aún no tiene capítulos en la app: portada, título, índice y, si las hay, sus herramientas."""
     st.sidebar.markdown(f'<img src="{imagen(libro["portada"])}" alt="Portada de Teoría del buque. {libro["titulo"]}, de Joan Olivella Puig" style="display:block;width:180px;margin:0 auto;border:1px solid #7B868C;">', unsafe_allow_html=True)
     cabecera(libro["titulo"], libro["portada"], f"Joan Olivella Puig. {libro['edicion']}")
+    if herramientas:
+        pestanas = st.tabs([*herramientas, "Índice del libro"])
+        for pestana, render in zip(pestanas, herramientas.values()):
+            with pestana:
+                render()
+        with pestanas[-1]:
+            _indice(indice, apendices)
+    else:
+        _indice(indice, apendices)
+
+
+def _indice(indice, apendices):
     st.info("Libro en preparación. De momento está el índice; los capítulos se irán abriendo aquí.")
     for n, (titulo, pagina, apartados) in enumerate(indice, 1):
         with st.expander(f"**{n}. {titulo}** · pág. {pagina}"):
