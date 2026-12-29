@@ -1,11 +1,13 @@
 from core.libros.modulo import render_modulo
+from core.olas_vista import render_olas
 
 LIBRO = {
     "id": "ola",
     "titulo": "Ola trocoidal, movimientos y esfuerzo",
     "portada": "assets/portada_ola.jpg",
     "resumen": "La ola trocoidal, el balance y el cabeceo entre olas, y los esfuerzos del casco.",
-    "datos": "4 capítulos",
+    "datos": "Simulador de olas · 4 capítulos",
+    "boton": "Abrir el simulador",
     "listo": False,
     "edicion": "Iniciativa Digital Politècnica (UPC), Politext 71. Primera edición, 1998.",
 }
@@ -46,4 +48,4 @@ APENDICES = [("Apéndice. Aplicación de los ordenadores: curvas de esfuerzos lo
 
 
 def render():
-    render_modulo(LIBRO, INDICE, APENDICES)
+    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de olas": render_olas})

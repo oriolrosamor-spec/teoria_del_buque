@@ -1,0 +1,42 @@
+<main id="olas">
+<style>
+#olas{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#2C3539;padding:1px}
+#olas *{box-sizing:border-box}
+#olas h3{font-size:16px;margin:22px 0 4px}#olas p{margin:4px 0}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#olas button{font:inherit;font-size:14px;min-height:38px;padding:6px 13px;border:1px solid #B9C6CC;border-radius:8px;background:#FFF;color:#2C3539;cursor:pointer}
+#olas button:hover{border-color:#0086C3;color:#00699A}#olas button[aria-pressed=true]{background:#00699A;border-color:#00699A;color:#FFF}
+#olas :focus-visible{outline:3px solid #7CC4E4;outline-offset:2px}
+.mandos{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px 26px;margin:10px 0 6px}
+.mandos label{display:block;font-size:14px}.mandos output{float:right;font-weight:600;color:#00699A;font-variant-numeric:tabular-nums}
+.mandos input{width:100%;height:24px;margin:2px 0 0;accent-color:#0086C3}
+.vistas{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.vista{border:1px solid #DCE4E8;border-radius:8px;overflow:hidden;background:#F7F9FA}.vista b{display:block;padding:7px 11px 5px;font-size:14px}
+canvas{display:block;width:100%}
+#estado{border-radius:8px;padding:11px 14px;margin:10px 0;background:#EAF4F9;color:#0B4A66;min-height:68px}#estado.aviso{background:#FFF6DC;color:#7A4B00}#estado.mal{background:#FDECEA;color:#8E1B12}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px 16px;margin:12px 0}.cifras div{font-size:13px;color:#5B676D}.cifras strong{display:block;font-size:21px;font-weight:600;color:#00699A;font-variant-numeric:tabular-nums}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}.nota{font-size:13px;color:#5B676D}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#5B676D}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#pasos{font-family:Georgia,serif;font-size:15px;overflow-x:auto}#pasos p{margin:7px 0;white-space:nowrap}#pasos em{color:#5B676D;font-style:normal;margin-left:14px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+@media(max-width:640px){.vistas,.dos{grid-template-columns:1fr}}
+</style>
+<div class="fila" id="buques" role="group" aria-label="Embarcación"></div>
+<div class="fila" id="casos" role="group" aria-label="Situaciones para probar"></div>
+<div class="vistas">
+<div class="vista"><b>De costado: cabeceo</b><canvas id="v-cos" role="img" aria-label="El buque visto por estribor, cabeceando sobre la ola"></canvas></div>
+<div class="vista"><b>Desde proa: balance</b><canvas id="v-pro" role="img" aria-label="El buque visto desde proa, balanceándose sobre la ola"></canvas></div>
+</div>
+<div class="fila"><button id="pausa"></button><button id="cero">Empezar de nuevo</button><span class="fila" style="margin:0" id="ritmo" role="group" aria-label="Velocidad de la animación"></span></div>
+<div id="estado" role="status"></div>
+<div class="mandos" id="mandos"></div>
+<div class="cifras" id="cifras"></div>
+<h3>El balance, segundo a segundo</h3>
+<div class="ley"><span><i style="background:#00699A"></i>Escora del buque</span><span><i style="background:#D08700"></i>Pendiente de la ola (3.21)</span></div>
+<canvas id="v-reg" role="img" aria-label="Escora del buque y pendiente de la ola en los últimos dos minutos"></canvas>
+<div class="dos"><div><h3>Cuánto amplifica el buque la ola</h3><p class="nota">Escora forzada máxima entre pendiente máxima de la ola (3.98). El pico es el sincronismo.</p><canvas id="v-amp" role="img" aria-label="Curva de amplificación del balance según la relación de períodos"></canvas></div>
+<div><h3>Rumbo y velocidad</h3><p class="nota">El balance que daría con cada rumbo y velocidad. La proa mira hacia arriba y el punto indica de dónde vienen las olas. Tócalo para cambiarlos.</p><canvas id="v-rum" role="img" aria-label="Mapa del balance según el ángulo de las olas y la velocidad del buque"></canvas><div class="ley" id="ley-rum"></div></div></div>
+<details><summary>El cálculo, paso a paso</summary><div id="pasos"></div></details>
+</main>
+<script>/*CALCULO*/</script>
+<script>/*VISTA*/</script>
