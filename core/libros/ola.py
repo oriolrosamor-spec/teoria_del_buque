@@ -1,3 +1,5 @@
+from core.libro.paginas_libro import CAPITULOS_OLA, render_pagina_ola
+from core.libros.lectura import abierta, render_capitulos
 from core.libros.modulo import render_modulo
 from core.olas_vista import render_olas
 
@@ -6,9 +8,10 @@ LIBRO = {
     "titulo": "Ola trocoidal, movimientos y esfuerzo",
     "portada": "assets/portada_ola.jpg",
     "resumen": "La ola trocoidal, el balance y el cabeceo entre olas, y los esfuerzos del casco.",
-    "datos": "Simulador de olas · 4 capítulos",
-    "boton": "Abrir el simulador",
+    "datos": "Los capítulos en línea, con figuras que se animan, y el simulador de olas",
+    "boton": "Abrir el libro y el simulador",
     "listo": False,
+    "nota": f"Libro en preparación. Ya se pueden leer {len(CAPITULOS_OLA)} de los 4 capítulos en la pestaña «Capítulos»; el resto se irá abriendo allí.",
     "edicion": "Iniciativa Digital Politècnica (UPC), Politext 71. Primera edición, 1998.",
 }
 
@@ -47,5 +50,17 @@ INDICE = [
 APENDICES = [("Apéndice. Aplicación de los ordenadores: curvas de esfuerzos longitudinales y momento de torsión", 201)]
 
 
+def _ultima(n):
+    return INDICE[n][1] - 1 if n < len(INDICE) else 200
+
+
+# Clave, antetítulo, título, páginas y nombre corto para los botones
+PAGINAS = [(f"cap{c}", f"Capítulo {c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", f"Capítulo {c}") for c in CAPITULOS_OLA]
+
+
+def _render_capitulos():
+    render_capitulos("ola", PAGINAS, render_pagina_ola)
+
+
 def render():
-    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de olas": render_olas})
+    render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de olas": render_olas, "Capítulos": _render_capitulos}, abierta(PAGINAS))

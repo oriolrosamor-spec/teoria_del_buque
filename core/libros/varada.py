@@ -1,9 +1,7 @@
-import streamlit as st
-
 from core.inundacion_vista import render_inundacion
 from core.libro.paginas_libro import CAPITULOS_VARADA, render_pagina_varada
+from core.libros.lectura import abierta, render_capitulos
 from core.libros.modulo import render_modulo
-from core.tarjetas import ir, tarjetas
 from core.varada_vista import render_varada
 
 LIBRO = {
@@ -91,31 +89,12 @@ PAGINAS = [(f"cap{c}", f"Capítulo {c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 
     ("apA", "Apéndice A", "Buque Echo", "Págs. 309–321", "Apéndice A"),
     ("apB", "Apéndice B", "Buque Sirius", "Págs. 323–337", "Apéndice B"),
 ]
-CLAVES = [p[0] for p in PAGINAS]
-
-
-def _pasos(clave, zona):
-    """Página anterior, todas y siguiente."""
-    i = CLAVES.index(clave)
-    a, centro, b = st.columns([1, 2, 1], vertical_alignment="bottom")
-    if i:
-        a.button(f"← {PAGINAS[i - 1][4]}", key=f"varada_antes_{zona}", on_click=ir, args=(CLAVES[i - 1],), width="stretch")
-    centro.button("Todos los capítulos", key=f"varada_todos_{zona}", on_click=ir, args=("capitulos",), width="stretch")
-    if i < len(PAGINAS) - 1:
-        b.button(f"{PAGINAS[i + 1][4]} →", key=f"varada_sigue_{zona}", on_click=ir, args=(CLAVES[i + 1],), width="stretch")
 
 
 def _render_capitulos():
-    ver = st.query_params.get("ver", "")
-    if ver not in CLAVES:
-        tarjetas([(clave, titulo, paginas, None, ante) for clave, ante, titulo, paginas, _ in PAGINAS], "libro")
-        return
-    _pasos(ver, "arriba")
-    render_pagina_varada(ver)
-    _pasos(ver, "abajo")
+    render_capitulos("varada", PAGINAS, render_pagina_varada)
 
 
 def render():
     render_modulo(LIBRO, INDICE, APENDICES, {"Simulador de varada": render_varada, "Simulador de inundación": render_inundacion,
-                                             "Capítulos": _render_capitulos},
-                  "Capítulos" if st.query_params.get("ver", "") in [*CLAVES, "capitulos"] else None)
+                                             "Capítulos": _render_capitulos}, abierta(PAGINAS))

@@ -15,6 +15,9 @@ _PAGINAS = _paginas("libro_cap", "paginas", range(3, 14))
 CAPITULOS_VARADA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 _PAGINAS_VARADA = {c: components.declare_component(f"varada_{c}", path=str(_AQUI / "paginas_varada" / c))
                    for c in [*(f"cap{n}" for n in CAPITULOS_VARADA), "bib", "apA", "apB"]}
+# Ola trocoidal, movimientos y esfuerzo: paginas_ola/capN/index.html
+CAPITULOS_OLA = [1]
+_PAGINAS_OLA = {c: components.declare_component(f"ola_{c}", path=str(_AQUI / "paginas_ola" / c)) for c in [f"cap{n}" for n in CAPITULOS_OLA]}
 
 
 def render_pagina(n):
@@ -24,3 +27,8 @@ def render_pagina(n):
 def render_pagina_varada(clave):
     """clave: capN, bib (bibliografía), apA o apB (apéndices)."""
     _PAGINAS_VARADA[clave](key=f"varada_{clave}")
+
+
+def render_pagina_ola(clave):
+    """clave: capN."""
+    _PAGINAS_OLA[clave](key=f"ola_{clave}")

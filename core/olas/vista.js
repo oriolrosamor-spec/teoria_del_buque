@@ -242,7 +242,7 @@ function botones() {
 function refresca() {
   const tope = Math.min(15, Math.floor(p.L / 7 * 10) / 10); if (p.H > tope) p.H = tope;   // pendiente límite, 1/7 (p. 21)
   for (const [k, , , , , f] of MANDOS) { const e = $("m-" + k); if (k === "H") e.max = tope; if (k === "cm") { e.min = Math.max(1, d0().cm[0]); e.max = d0().cm.at(-1); } e.value = p[k]; $("o-" + k).textContent = f(p[k]); }
-  calcula(); cifras(); amplifica(); rumbos(); botones(); estado(); pinta();
+  calcula(); if (!$("v-cos").clientWidth) return; cifras(); amplifica(); rumbos(); botones(); estado(); pinta();   // oculto: se dibuja al abrir la pestaña
 }
 const d0 = () => BUQUES[p.buque];
 function pinta() { costado(); proa(); registro(); }
