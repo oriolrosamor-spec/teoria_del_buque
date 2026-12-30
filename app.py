@@ -8,7 +8,7 @@ if getattr(sys, "_version_core", None) != _version:
         sys.modules.pop(_nombre, None)
     sys._version_core = _version
 
-from core.autor import autor_abierto, render_autor, tarjeta_lateral
+from core.autor import autor_abierto, render_autor, tarjeta_lateral, tarjeta_pie
 from core.biblioteca import boton_volver, libro_abierto, render_biblioteca
 from core.libros import LIBROS
 from core.marco import MAESTRA, cabecera, coma_decimal, imagen, titulo
@@ -84,6 +84,7 @@ if libro is None:
     else:
         tarjeta_lateral()
         render_biblioteca()
+        tarjeta_pie()
     st.stop()
 boton_volver()
 if libro != "flotabilidad":
