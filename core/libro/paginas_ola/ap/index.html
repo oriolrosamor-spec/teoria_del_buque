@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Apéndice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>@font-face{font-family:Maestra;font-weight:100 500;font-style:normal;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR7ATYCJAMICwYABCAFYAcuGx4EII7DdHssA9VkXhwdjatZ3D2sDgPVjVHKUHqC2V0twrZI85cXs3yey+mNf3P6kZ/KbIxNa3OB9ALJE48CDS2yA0x1w000GERDGV9gCb8ASI6jZmCgqBgjjWYA8l04IrL/2kA8gWMUZYHHeGIjCASSRdq4pig0Sev/xOI6FpDTuESzgJqYJJzIi7W2tU0TJakKRSiT6hCHBKkBFSiRahBT2cVZZVaRFWXFWCVWhZGQk1VcDQ0JVtxWV1euKuwgi6roUTIAjw/1BC05RbqqqqKsmK2mppRSz810fXNmtl4YgibOiXm9XRNjy8tjE129eYnOJoKMl62ZHF9dDo5u6VSbqWQRkT62enbHLaWha+Xp7hoc7OruaaWrIcV9d7Y6lh5hocS0v7K+eGt5ZXasv4Os3PvTwWZltLcqG5uqd3Tl5sHTu5ysg39sdmV5q9b51dHu/mBJqLmm6N/pXH2AAReXQUD93OmfqKZ5aMng/u7R1Xk8HtZasQgsoeIrgZri2yAe/S9WQt4AAF7/kJX87H/f+BKfAgCBByb3IPc68Iq6gBzQjk8vosBIEWjTHRxTmlMYCEtU5QEHiSBXxQYIN24n8VzSISTi27HJw2PvwEGICGnSmRHC1YuSIf6FVBhvMUDJkhAS8Y9ZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:100 500;font-style:italic;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR7ATYCJAMICwYABCAFYAcuGx4EII7DdHssA9VkXhwdjatZ3D2sDgPVjVHKUHqC2V0twrZI85cXs3yey+mNf3P6kZ/KbIxNa3OB9ALJE48CDS2yA0x1w000GERDGV9gCb8ASI6jZmCgqBgjjWYA8l04IrL/2kA8gWMUZYHHeGIjCASSRdq4pig0Sev/xOI6FpDTuESzgJqYJJzIi7W2tU0TJakKRSiT6hCHBKkBFSiRahBT2cVZZVaRFWXFWCVWhZGQk1VcDQ0JVtxWV1euKuwgi6roUTIAjw/1BC05RbqqqqKsmK2mppRSz810fXNmtl4YgibOiXm9XRNjy8tjE129eYnOJoKMl62ZHF9dDo5u6VSbqWQRkT62enbHLaWha+Xp7hoc7OruaaWrIcV9d7Y6lh5hocS0v7K+eGt5ZXasv4Os3PvTwWZltLcqG5uqd3Tl5sHTu5ysg39sdmV5q9b51dHu/mBJqLmm6N/pXH2AAReXQUD93OmfqKZ5aMng/u7R1Xk8HtZasQgsoeIrgZri2yAe/S9WQt4AAF7/kJX87H/f+BKfAgCBByb3IPc68Iq6gBzQjk8vosBIEWjTHRxTmlMYCEtU5QEHiSBXxQYIN24n8VzSISTi27HJw2PvwEGICGnSmRHC1YuSIf6FVBhvMUDJkhAS8Y9ZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:600 900;font-style:normal;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR9ATYCJAMICwYABCAFYAcuGyAEIJ4Htq1ivWFQQJiGrS45+C+C7+v2dv822VEY3DRJIGlhJJmnGEnTD/uzNzJ91AE6gtVJFVRbKFs6OJ6znAAD/9XdbsDl9Mf9WoBP/CpjNsagtblA4u0B5lGghRRZgGme5CSNxdCo8w9W8Q0or+thIFA5kUcfWAaxUv+3QdyAFyh24A1fTCcoJFNpnISgScovhiqBYLTTyYJWYgvcgdy6wiMjmxCSMoggIRXAgJNKSCEm5UBVJsZKWBGLsCgrZqUMrtRLVSXOYopCkkvbQYQccpQQ4FkrQlRSRFRlCIsqcvGPehvkzOoZ9rxR18D8urHhpf3dra3d/aXhsbr8QBH1zTPck+Vksbp9EEkRm4qbZqcPDjgczGENDUqMj08MCrU6MJftfuz0bFOxSUyJ/2WjsKG7tTwzy0creLrZmx8oC5fS6dLwsoH5vZsngdYnK7O8tbuBHHF9euF1b3Y0JVuRr6u1/hpfLte3pn/t6guxJjd1bLq9F6fXlTiaHLFmCphW8dZnrKTl8Vyv9CI9Avzpk2HydfaJ9z4GCg8MbkJ8d+C11ZCBil4sRXC0RZCmA7AT9ikMMXpVHjuJqJ0wQDSakR7MMQUlH48Nnh57BjEKlGjSLBgFEs0yLarvaESE+waZVlNQ8pNZAAAA) format('woff2')}
+@font-face{font-family:Maestra;font-weight:600 900;font-style:italic;unicode-range:U+2297;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AAoAAAAABOQAAAHpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqFCIR9ATYCJAMICwYABCAFYAcuGyAEIJ4Htq1ivWFQQJiGrS45+C+C7+v2dv822VEY3DRJIGlhJJmnGEnTD/uzNzJ91AE6gtVJFVRbKFs6OJ6znAAD/9XdbsDl9Mf9WoBP/CpjNsagtblA4u0B5lGghRRZgGme5CSNxdCo8w9W8Q0or+thIFA5kUcfWAaxUv+3QdyAFyh24A1fTCcoJFNpnISgScovhiqBYLTTyYJWYgvcgdy6wiMjmxCSMoggIRXAgJNKSCEm5UBVJsZKWBGLsCgrZqUMrtRLVSXOYopCkkvbQYQccpQQ4FkrQlRSRFRlCIsqcvGPehvkzOoZ9rxR18D8urHhpf3dra3d/aXhsbr8QBH1zTPck+Vksbp9EEkRm4qbZqcPDjgczGENDUqMj08MCrU6MJftfuz0bFOxSUyJ/2WjsKG7tTwzy0creLrZmx8oC5fS6dLwsoH5vZsngdYnK7O8tbuBHHF9euF1b3Y0JVuRr6u1/hpfLte3pn/t6guxJjd1bLq9F6fXlTiaHLFmCphW8dZnrKTl8Vyv9CI9Avzpk2HydfaJ9z4GCg8MbkJ8d+C11ZCBil4sRXC0RZCmA7AT9ikMMXpVHjuJqJ0wQDSakR7MMQUlH48Nnh57BjEKlGjSLBgFEs0yLarvaESE+waZVlNQ8pNZAAAA) format('woff2')}
+
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1E293B;font:1.08rem/1.7 Maestra,'STIX Two Text',Georgia,serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:28px 20px 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1.5px solid #0F172A;padding-bottom:6px;font-style:italic;color:#475569}
+h1{font-size:clamp(2.1rem,6vw,3.1rem);line-height:1.05;color:#0F172A;margin:44px auto 10px;max-width:720px}
+.dedi{max-width:720px;margin:0 auto 22px;font-size:1.35rem;line-height:1.4;font-style:italic;color:#8B1E24}
+.upc-sec{font-size:1.35rem;font-weight:700;color:#0F172A;margin:38px auto 8px;max-width:720px}
+.upc-p{max-width:720px;margin:10px auto 14px}
+.eq{max-width:720px;margin:18px auto;display:flex;align-items:center;gap:16px;font-size:1.12rem}.eq>span:first-child{flex:1;text-align:center;line-height:3.2}.eq .fr{vertical-align:middle;margin:0 4px}.eq small{display:inline-block;vertical-align:middle;border-left:2px solid #0F172A;padding-left:10px;text-align:left;line-height:1.5}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-style:italic;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid #0F172A;padding:0 8px 2px}.fr>span:last-child{padding:2px 8px 0}
+sub{font-size:.72em;line-height:0}.ind{padding-left:clamp(16px,6vw,48px)}ol.lib{max-width:720px;margin:8px auto;padding-left:26px}
+table.lib{width:auto;max-width:720px;margin:12px auto 18px;font-size:1.02rem;font-family:inherit}table.lib td{border:0;text-align:left;padding:3px 20px 3px 0;white-space:normal;cursor:auto}
+.viejo{display:block;width:100%;min-width:600px;height:auto}.ed{margin:12px 0 0;padding-top:8px;border-top:1px solid #CBD5E1;color:#475569;font-size:14px}
+button[aria-pressed=true]{background:#0F172A;color:#fff}.chips{gap:8px}.tres>div{flex:1 1 200px;display:flex;flex-direction:column}.ctl.tres input{flex:none;width:100%}.viejo.corto{min-width:0;max-width:560px;margin:auto}
+.fig-link{color:#0369A1;font-weight:700;text-underline-offset:3px}
+figure{margin:30px auto 38px;padding:0;font:15px/1.5 Maestra,system-ui,sans-serif;max-width:860px}figure.ancha{max-width:none}
+canvas{display:block;width:100%;height:clamp(200px,38vw,330px);background:linear-gradient(#EAF3F9,#fff);border-radius:6px;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+svg{display:block;font:600 13px Maestra,system-ui,sans-serif}.full{width:100%}.plano{width:100%;min-width:860px;cursor:crosshair}
+.scroll{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}.ctl label{font-weight:600}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#0F172A;margin:0}
+button{min-height:44px;padding:0 16px;border:1px solid #94A3B8;border-radius:6px;background:#fff;color:#0F172A;font:600 15px Maestra,system-ui,sans-serif;cursor:pointer}button:hover{background:#F1F5F9}button[aria-pressed=true]:hover{background:#0F172A}
+:focus-visible{outline:3px solid #0284C7;outline-offset:2px}
+output{display:block;font-weight:700;font-size:1.05rem;color:#0F172A;font-variant-numeric:tabular-nums}
+.ay{margin:2px 0 12px;color:#475569}.cla{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0}
+figcaption{text-align:center;font:italic 1rem Maestra,'STIX Two Text',Georgia,serif;color:#0F172A;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid #CBD5E1;padding:5px 7px;text-align:right;white-space:nowrap}
+th{background:#F1F5F9;color:#0F172A}.name{text-align:left;position:sticky;left:0}td{cursor:pointer}td.fil{background:#E0F2FE}td.col{background:#FBE9EA}td.on{background:#0F172A;color:#fff;font-weight:700}
+#f5-2d{margin-top:18px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+math{font-family:'STIX Two Math','Cambria Math',math;font-size:1.06em}.eq{overflow-x:auto;overflow-y:hidden}.eq>span:first-child{line-height:normal}.eq math{display:inline-block}
+.eq+.eq{margin-top:8px}h3.sub{max-width:720px;margin:26px auto 4px;font-size:1.08rem;font-weight:700;color:#0F172A}h3.cur{font-weight:400;font-style:italic}
+.def{max-width:720px;margin:6px auto;display:grid;grid-template-columns:minmax(64px,max-content) 1fr;gap:2px 18px}.def dt{font-style:italic}.def dd{margin:0}
+ul.lib{max-width:720px;margin:8px auto;padding-left:26px}ul.lib li,ol.lib li{margin:4px 0}
+.tabla{max-width:860px;margin:26px auto;overflow-x:auto}.tabla p{margin:0 0 8px;font-style:italic}.tabla table{font:1rem Maestra,'STIX Two Text',Georgia,serif}.tabla th,.tabla td{text-align:center;cursor:auto;padding:6px 10px;border-color:#94A3B8;vertical-align:middle;white-space:normal}.tabla td.v{border:0}.tabla td.iz{text-align:left}
+.pie{max-width:720px;margin:40px auto 0;padding-top:12px;border-top:1px solid #CBD5E1;font-size:.88rem;color:#475569}.pie a{color:#0369A1}</style></head><body><main>
+<header><span>Teoría del buque. Ola trocoidal, movimientos y esfuerzo</span><span>Joan Olivella Puig, págs. 201–205</span></header>
+<h1>Apéndice</h1>
+<h2 class="upc-sec">Aplicación de los ordenadores: curvas de esfuerzos longitudinales y momento de torsión</h2>
+<p class="upc-p">En este apéndice se presenta la información de salida de un ordenador, elaborada por un programa personalizado. Esta información consta de las siguientes curvas de esfuerzos longitudinales y momento de torsión:</p>
+<ul class="lib"><li>CARGAS</li><li>&emsp;&emsp;- Curva de pesos por capas</li><li>&emsp;&emsp;&emsp;&emsp;- Desplazamiento en rosca</li><li>&emsp;&emsp;&emsp;&emsp;- Tanques de lastre y de servicios</li><li>&emsp;&emsp;&emsp;&emsp;- Containers</li><li>&emsp;&emsp;- Curva de empujes</li><li>ESFUERZOS CORTANTES</li><li>&emsp;&emsp;- Límites permisibles en puerto, (en aguas tranquilas)</li><li>&emsp;&emsp;- Límites permisibles en la mar, (entre olas)</li><li>MOMENTO FLECTOR</li><li>&emsp;&emsp;- Límites permisibles en puerto, (en aguas tranquilas)</li><li>&emsp;&emsp;- Límites permisibles en la mar, (entre olas)</li><li>MOMENTO DE TORSIÓN</li><li>&emsp;&emsp;- Empuje del agua sobre la viga-casco</li><li>&emsp;&emsp;- Tanques de lastre y de servicios</li><li>&emsp;&emsp;- Containers</li><li>&emsp;&emsp;- Límite permisible entre olas, (en puerto y en la mar)</li></ul>
+<p class="upc-p">En este caso, los valores máximos admisibles en aguas tranquilas, lo que denomina en puerto, son adecuadamente modificados, creando una segunda línea de valores más pequeños para los máximos admisibles entre olas, o navegando.</p>
+<div class="upc-p"><p class="ed"><b>Nota de esta edición.</b> Las cuatro gráficas del libro son salidas de ordenador impresas, sin tabla de valores. Las de aquí se han vuelto a dibujar midiendo esas curvas sobre la página, así que sus números son aproximados. En la de torsión, qué línea es de los tanques y cuál de los containers se ha deducido de hasta dónde llega cada una.</p></div>
+<h2 class="upc-sec">LOADING (Cargas)</h2>
+<figure class="ancha"><div id="p1-an" class="ctl chips"></div><div id="p1-b" class="ctl chips"></div><div class="ctl"><label for="p1-x">Sección, en % de la eslora desde Ppp</label><input type="range" id="p1-x" min="-4" max="103" step="1" value="62"></div><output id="p1-o"></output><svg id="p1-2d" class="full" role="img" aria-label="Pesos por capas y empujes a lo largo de la eslora, con la silueta del portacontenedores"></svg><figcaption>LOADING. Curvas de pesos por capas y de empujes, en ton/metro</figcaption></figure>
+<h2 class="upc-sec">SHEAR FORCE (Esfuerzos cortantes)</h2>
+<figure class="ancha"><div id="p2-an" class="ctl chips"></div><div class="ctl"><label for="p2-x">Sección, en % de la eslora desde Ppp</label><input type="range" id="p2-x" min="-4" max="103" step="1" value="20"></div><output id="p2-o"></output><svg id="p2-2d" class="full" role="img" aria-label="Esfuerzos cortantes con los límites en puerto y en la mar"></svg><figcaption>SHEAR FORCE. Curva de esfuerzos cortantes y límites permisibles, en ton</figcaption></figure>
+<h2 class="upc-sec">BENDING MOMENT (Momento flector)</h2>
+<figure class="ancha"><div id="p3-an" class="ctl chips"></div><div class="ctl"><label for="p3-x">Sección, en % de la eslora desde Ppp</label><input type="range" id="p3-x" min="-4" max="103" step="1" value="42"></div><output id="p3-o"></output><svg id="p3-2d" class="full" role="img" aria-label="Momento flector con los límites en puerto y en la mar"></svg><figcaption>BENDING MOMENT. Curva del momento flector y límites permisibles, en ton·metro</figcaption></figure>
+<h2 class="upc-sec">TORQUE MOMENT (Momento de torsión)</h2>
+<figure class="ancha"><div id="p4-an" class="ctl chips"></div><div class="ctl"><label for="p4-x">Sección, en % de la eslora desde Ppp</label><input type="range" id="p4-x" min="-4" max="103" step="1" value="15"></div><output id="p4-o"></output><svg id="p4-2d" class="full" role="img" aria-label="Momento de torsión, con la parte de tanques y containers y el límite"></svg><figcaption>TORQUE MOMENT. Curva del momento de torsión y límite permisible, en ton·metro</figcaption></figure>
+<footer class="pie">Texto de Joan Olivella Puig, <i>Teoría del buque. Ola trocoidal, movimientos y esfuerzo</i>, Iniciativa Digital Politècnica (UPC), disponible en <a href="https://upcommons.upc.edu/" target="_blank" rel="noopener">UPCommons</a> con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/es/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 España</a>. Las figuras se han vuelto a dibujar para esta aplicación.</footer>
+</main><style id="subtemas-css">
+.temas{max-width:860px;margin:26px auto 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,195px),1fr));gap:10px;font-family:Maestra,system-ui,sans-serif}
+.temas a{display:flex;flex-direction:column;gap:3px;padding:11px 13px 12px;border:1px solid #D5DCE0;border-radius:8px;background:#fff;color:#1E2428;text-decoration:none;font-size:.92rem;font-weight:600;line-height:1.35;overflow-wrap:break-word;transition:border-color .15s,box-shadow .15s}
+.temas a:hover{border-color:#0086C3;box-shadow:0 4px 14px rgba(65,75,80,.16)}
+.temas b{color:#0076AD;font-size:.86rem}.temas small{margin-top:auto;padding-top:3px;font-size:.8rem;font-weight:400;color:#4A565C}
+.upc-sec{scroll-margin-top:76px}.temas{scroll-margin-top:90px}
+.sube{float:right;margin:.2em 0 0 14px;font:600 .82rem Maestra,system-ui,sans-serif;color:#0369A1;text-decoration:none}.sube:hover{text-decoration:underline}
+</style><script id="subtemas">
+/* Una tarjeta por subtema del capítulo, sacada de los propios títulos */
+{const T=[...document.querySelectorAll('h2.upc-sec')],h1=document.querySelector('h1');
+if(T.length>1){const n=document.createElement('nav');n.className='temas';n.id='temas';n.setAttribute('aria-label','Subtemas del capítulo');
+T.forEach((h,i)=>{h.id=h.id||'tema-'+(i+1);const a=document.createElement('a'),c=h.cloneNode(true),t=c.firstChild,m=t&&t.nodeType===3&&t.data.match(/^\s*(\d+\.\d+)\.?\s+/);a.href='#'+h.id;
+if(m){t.data=t.data.slice(m[0].length);const b=document.createElement('b');b.textContent=m[1];a.append(b)}
+const s=document.createElement('span');s.append(...c.childNodes);a.append(s);
+let g=0;for(const f of document.querySelectorAll('figure'))if(h.compareDocumentPosition(f)&4&&!(T[i+1]&&T[i+1].compareDocumentPosition(f)&4))g++;
+if(g){const e=document.createElement('small');e.textContent=g===1?'1 gráfico':g+' gráficos';a.append(e)}n.append(a);
+const u=document.createElement('a');u.className='sube';u.href='#temas';u.textContent='↑ Subtemas';h.prepend(u)});
+const d=h1.nextElementSibling;(d&&d.classList.contains('dedi')?d:h1).after(n)}}
+</script>
+<script>
+{
+/* ===== Casco de ejemplo: una sola función de semimanga y(x,z) para todas las figuras ===== */
+const EPP=100, B=8, T=6, PUNTAL=9;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), sm=v=>{v=cl(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
+const xStem=z=>z<=T?94+6*Math.pow(Math.max(z,0)/T,.6):EPP+.6*(z-T)+.05*(z-T)**2;
+const xStern=z=>3.5-10.5*sm((z-4)/3);
+const DR=.3, RP=1.9;
+const maestra=z=>z>=DR+RP?B:z>=DR?B-RP+Math.sqrt(Math.max(0,RP*RP-(RP-(z-DR))**2)):.4+(B-RP-.4)*Math.max(z,0)/DR;
+function semi(x,z){
+  if(z<0)return 0;
+  const a=xStern(z), f=xStem(z); if(x<=a||x>=f)return 0;
+  const h=cl(z/PUNTAL), sa=40-18*Math.pow(h,.7), sf=60+16*Math.pow(h,.7);
+  const g=(s,w)=>{s=cl(s);return mix(s*s*(3-2*s),Math.sqrt(1-(1-s)**2),w)};
+  return maestra(z)*g((x-a)/(sa-a),sm(z/8.5)*.95)*g((f-x)/(f-sf),.12+.5*sm(z/11));
+}
+const cub=x=>PUNTAL+(x<50?.7*((50-x)/50)**2:1.5*((x-50)/50)**2);
+const TOLD=14, CAST=86, SUP=2.3;
+const alto=x=>cub(x)+(x<TOLD||x>CAST?SUP:0);
+const bis=(fn,a,b)=>{for(let i=0;i<34;i++){const m=(a+b)/2;fn(m)?b=m:a=m}return b};
+const quilla=x=>bis(z=>semi(x,z)>1e-4,0,14);
+const rango=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* Familias */
+const ROM=['I','II','III','IV','V'];
+const longs=ROM.map((n,i)=>({n,y:B*.75*(i+1)/5}));
+const aguas=rango(0,10,10).map(i=>({n:String(i),z:T*i/10}));
+const cuads=rango(0,20,20).map(i=>({n:String(i),x:EPP*i/20}));
+/* Curvas en verdadera forma */
+const zs=x=>{const q=quilla(x),t=alto(x);return rango(0,1,44).map(k=>q+(t-q)*k*k)};
+const cCuad=x=>zs(x).map(z=>[semi(x,z),z]);
+const cAgua=z=>{const a=xStern(z),f=xStem(z);return rango(0,1,90).map(k=>{const t=.5-.5*Math.cos(Math.PI*k),x=a+(f-a)*t;return[x,semi(x,z)]})};
+const cLong=y=>{const r=[];for(const x of rango(-7,108,460)){const t=alto(x);if(semi(x,t)>=y)r.push([x,bis(z=>semi(x,z)>=y,0,t),t])}return r};
+const cCub=s=>{const e=x=>cub(x)+s,r=[];const a=bis(x=>semi(x,e(x))>1e-3,-9,20),f=bis(x=>semi(x,e(x))<1e-3,60,112);
+  for(const k of rango(0,1,110)){const x=a+(f-a)*(.5-.5*Math.cos(Math.PI*k));r.push([x,semi(x,e(x)),e(x)])}return r};
+const popaPerfil=[...rango(0,PUNTAL+.75+SUP,60).map(z=>[xStern(z),z])], proaPerfil=rango(0,PUNTAL+1.9+SUP,60).map(z=>[xStem(z),z]);
+const corta=(p,s)=>p.filter(([x,z])=>z<=alto(x)+.02);
+
+const C={l:'#B45309',a:'#0284C7',c:'#8B1E24',t:'#0F172A',s:'#475569',g:'#CBD5E1',casco:'#1E293B',v:'#0F766E'};
+const F2=n=>n.toFixed(2).replace('.',','), F1=n=>n.toFixed(1).replace('.',',');
+const pl=(p,fx,fy)=>'M'+p.map(q=>fx(q).toFixed(1)+','+fy(q).toFixed(1)).join('L');
+const ruta=(d,c,w=1,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const lin=(a,b,c,d,col,w=1,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${col}" stroke-width="${w}" ${x}/>`;
+const txt=(x,y,s,c=C.t,an='middle',x2='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${an}" ${x2}>${s}</text>`;
+const $=i=>document.getElementById(i);
+
+/* ===== Malla 3D ===== */
+const zf=[0,.1,.2,.3,.5,.8,1.2,1.7,2.3,3,3.8,4.6,5.3,6], Nt=52, ts=rango(0,1,Nt).map(k=>.5-.5*Math.cos(Math.PI*k));
+const malla=[]; const filas=[];
+const pto=(z0,k,t)=>{let z=z0,x=0;for(let i=0;i<6;i++){x=xStern(z)+t*(xStem(z)-xStern(z));if(k!=null)z=T+(cub(x)-T)*k}return[x,semi(x,z),z]};
+for(const z of zf)filas.push(ts.map(t=>pto(z,null,t)));
+for(const k of[.25,.5,.75,1])filas.push(ts.map(t=>pto(T,k,t)));
+const esp=q=>q.map(([x,y,z])=>[x,-y,z]);
+const add=(q,c)=>{malla.push({q,c});malla.push({q:esp(q),c})};
+filas.forEach((f,j)=>{if(j)for(let i=0;i<Nt;i++)add([filas[j-1][i],filas[j-1][i+1],f[i+1],f[i]],j<zf.length?0:1)});
+const borde=filas[filas.length-1];
+for(let i=0;i<Nt;i++){const a=borde[i],b=borde[i+1];add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+for(const[ini,fin]of[[-7,TOLD],[CAST,108]]){
+  const p=cCub(SUP).filter(q=>q[0]>=ini&&q[0]<=fin), lim=ini<0?fin:ini, zt=cub(lim)+SUP, e=[lim,semi(lim,zt),zt]; ini<0?p.push(e):p.unshift(e);
+  const pp=p.filter((_,i)=>i%2==0||i==p.length-1), bj=q=>{const z=cub(q[0]);return[q[0],semi(q[0],z),z]};
+  for(let i=0;i<pp.length-1;i++){const a=pp[i],b=pp[i+1];add([bj(a),bj(b),b,a],1);add([[a[0],0,a[2]],[b[0],0,b[2]],b,a],2)}
+  add([[lim,0,cub(lim)],bj(e),e,[lim,0,zt]],3);
+}
+const COL=[[150,40,46],[38,52,76],[214,205,186],[232,236,240]];
+/* recorte de un polígono por el plano eje=v, conservando el lado sg */
+const recorta=(q,e,v,sg)=>{const o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],da=(a[e]-v)*sg,db=(b[e]-v)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push(a.map((n,k)=>n+(b[k]-n)*t))}}return o};
+
+/* marcos 2D */
+const marco=(svg,h)=>{const w=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);return w};
+const perfilD=(X,Z)=>{const s=corta(popaPerfil),f=corta(proaPerfil),rg=(a,b)=>rango(a,b,40).map(x=>[x,alto(x)]);
+  const p=[...f,...rg(f.at(-1)[0],CAST+.001),...rango(CAST,TOLD,60).map(x=>[x,cub(x)]),...rg(TOLD-.001,s.at(-1)[0]),...s.reverse()];
+  return pl(p,q=>X(q[0]),q=>Z(q[1]))+'Z'};
+
+
+const GENTE={"capitan": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#0F172A\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#0F172A\"/><path d=\"M4,-15L7,-20L3.5,-20.5M-4,-15L-6,-10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#FDBA74\"/><ellipse cx=\"0\" cy=\"-23.6\" rx=\"5\" ry=\"2\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".6\"/><rect x=\"-3.8\" y=\"-22.6\" width=\"7.6\" height=\"1.4\" fill=\"#0F172A\"/><circle cx=\"0\" cy=\"-23.4\" r=\".9\" fill=\"#FBBF24\"/><rect x=\"2\" y=\"-21.6\" width=\"5\" height=\"2.4\" rx=\"1\" fill=\"#1E293B\"/><path d=\"M-2,-14H-1M-2,-11H-1\" stroke=\"#FBBF24\" stroke-width=\"1.2\"/>", "marinero": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#1D4ED8\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#fff\"/><path d=\"M4,-15L8,-21M-4,-15L-6,-10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#C68642\"/><path d=\"M-3.4,-21.4A3.4,3.4 0 0 1 3.4,-21.4Z\" fill=\"#fff\" stroke=\"#0F172A\" stroke-width=\".7\"/><path d=\"M-4,-14.5H4M-4,-11.5H4\" stroke=\"#1D4ED8\" stroke-width=\"1.3\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\".6\"/>", "estibador": "<path d=\"M-2,-8V0M2,-8V0\" stroke=\"#334155\" stroke-width=\"2.6\"/><rect x=\"-4\" y=\"-17\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#EA580C\"/><path d=\"M4,-15L8,-13M-4,-15L-7,-19\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-20\" r=\"3.3\" fill=\"#8D5524\"/><path d=\"M-4,-21A4,4 0 0 1 4,-21Z\" fill=\"#FACC15\" stroke=\"#0F172A\" stroke-width=\".6\"/><path d=\"M-4,-12H4\" stroke=\"#FEF08A\" stroke-width=\"1.6\"/>"};
+/* hidrostáticas del casco de ejemplo */
+const hid=c=>{const n=160,dx=115/n,m=26;let V=0,Mx=0,Mz=0,S=0,Fx=0,Vp=0;for(let i=0;i<=n;i++){const x=-7+i*dx;let a=0,az=0;for(let j=0;j<=m;j++){const t=j/m,z=c*t*t,w=(j?z-c*((j-1)/m)**2:0)/2+(j<m?c*((j+1)/m)**2-z:0)/2,y=2*semi(x,z);a+=y*w;az+=y*z*w}const y=2*semi(x,c-1e-6);V+=a*dx;Mx+=a*x*dx;Mz+=az*dx;S+=y*dx;Fx+=y*x*dx;if(x<50)Vp+=a*dx;else if(x-dx<50)Vp+=a*(dx/2-(x-50))}
+  let Sm=0;for(let j=0;j<200;j++)Sm+=2*semi(50,c*(j+.5)/200)*c/200;return{V,S,xF:Fx/S,xC:Mx/V,KC:Mz/V,Sm,Vp,Vr:V-Vp}};
+const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}), sg2=n=>(n<0?'−':'+')+F2(Math.abs(n)), F3=n=>n.toFixed(3).replace('.',',');
+const M16=2*B;
+const fle=(x1,y1,x2,y2,c,w=1.6)=>{const l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,p=(x,y,s)=>`M${x+s*(u*8-v*3.6)},${y+s*(v*8+u*3.6)}L${x},${y}L${x+s*(u*8+v*3.6)},${y+s*(v*8-u*3.6)}`;return ruta(`M${x1},${y1}L${x2},${y2}${p(x1,y1,1)}${p(x2,y2,-1)}`,c,w)};
+const yo=(t,x,y,s=.8,v=1)=>`<g transform="translate(${x},${y}) scale(${s*v},${s})">${GENTE[t]}</g>`;
+const obs=(id,f)=>{const el=$(id);const o=new ResizeObserver(()=>el.clientWidth&&f(el));o.observe(el);return()=>el.clientWidth&&f(el)};
+
+/* ===== Escena 3D ===== */
+function escena(id,yaw0,pit0,dib){
+  const cv=$(id+'-3d');let yaw=yaw0,pit=pit0,W=0,H=0,cola=0;
+  function pinta(){if(!W)return;const g=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+    const cA=Math.cos(yaw),sA=Math.sin(yaw),cP=Math.cos(pit),sP=Math.sin(pit),ext=Math.abs(cA)*63+Math.abs(sA)*12,k=Math.min((W-28)/2/ext,H/2/(10+(Math.abs(sA)*57+Math.abs(cA)*10)*Math.abs(sP)));
+    let T0=null;const P=q=>{let[x,y,z]=T0?T0(q):q;x-=50.5;z-=5;const X=x*cA-y*sA,Y=x*sA+y*cA;return[W/2+X*k,H/2-(z*cP+Y*sP)*k,Y*cP-z*sP]},V=[-sA*cP,-cA*cP,sP],L=[-.25,-.55,.8];
+    const A={g,W,H,P,V,mov(t){T0=t},
+      poli(p,o={}){g.beginPath();p.forEach((q,n)=>{const s=P(q);n?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])});if(o.c!==0)g.closePath();if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.setLineDash(o.d||[]);g.strokeStyle=o.s;g.lineWidth=o.w||1;g.stroke();g.setLineDash([])}},
+      casco(e=2,v=99,sg=-1,alfa=1){const r=[];for(const m of malla){const q=recorta(m.q,e,v,sg);if(q.length<3)continue;const a=q[0],b=q[1],c=q[2],f=q[q.length-1],u=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[f[0]-b[0],f[1]-b[1],f[2]-b[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(t=>t/l);
+          if(alfa<1){const my=q.reduce((t,p)=>t+p[1],0),ok=m.c===2?n[2]>0:m.c===3?null:n[1]*my>0;if(ok===null)continue;if(!ok)n=n.map(t=>-t);if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<=0)continue}
+          else if(n[0]*V[0]+n[1]*V[1]+n[2]*V[2]<0)n=n.map(t=>-t);
+          const s=.62+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);r.push({q,z:q.reduce((t,p)=>t+P(p)[2],0)/q.length,c:COL[m.c].map(t=>Math.min(255,t*s|0))})}
+        r.sort((a,b)=>b.z-a.z);for(const f of r)A.poli(f.q,alfa<1?{f:`rgba(${f.c},${alfa})`}:{f:`rgb(${f.c})`,s:`rgb(${f.c})`,w:.7})},
+      txt(p,t,c=C.t,dx=0,dy=0,al='center'){const s=P(p);g.font='600 13px Maestra,system-ui,sans-serif';g.textAlign=al;const w=g.measureText(t).width,x=al==='center'?cl(s[0]+dx,w/2+4,W-w/2-4):s[0]+dx;g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.85)';g.lineJoin='round';g.strokeText(t,x,s[1]+dy);g.fillStyle=c;g.fillText(t,x,s[1]+dy)},
+      cota(a,b,t,c=C.t,dx=0,dy=-7){A.poli([a,b],{c:0,s:c,w:1.5});for(const q of[a,b]){const s=P(q);g.beginPath();g.arc(s[0],s[1],3,0,7);g.fillStyle=c;g.fill()}A.txt(a.map((n,i)=>(n+b[i])/2),t,c,dx,dy)},
+      punto(p,t,c){const s=P(p);g.beginPath();g.arc(s[0],s[1],5.5,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();A.txt(p,t,C.t,12,-8)}};
+    dib(A)}
+  const pide=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;pinta()})};
+  const ro=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;pide()});ro.observe(cv);
+  let ag=null;cv.addEventListener('pointerdown',e=>{ag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!ag)return;yaw+=(e.clientX-ag[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-ag[1])*.006,-.5,1.45);ag=[e.clientX,e.clientY];pide()});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ag=null);
+  cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();yaw+=m[0];pit=cl(pit+m[1],-.5,1.45);pide()}});
+  $(id+'-r').addEventListener('click',()=>{yaw=yaw0;pit=pit0;pide()});
+  const s=$(id+'-s');if(s)s.addEventListener('input',pide);return pide}
+const flot=z=>{const c=cAgua(z);return[...c.map(q=>[q[0],q[1],z]),...c.reverse().map(q=>[q[0],-q[1],z])]};
+const secc=(x,z)=>{const c=cCuad(50).filter(q=>q[1]<z);c.push([semi(50,z),z]);return[...c.map(q=>[x,q[0],q[1]]),...c.reverse().map(q=>[x,-q[0],q[1]])]};
+const perf=[...popaPerfil.filter(q=>q[1]<=cub(q[0])+SUP).reverse(),...proaPerfil.filter(q=>q[1]<=cub(q[0])+SUP)].map(q=>[q[0],0,q[1]]);
+
+
+/* gráfico cartesiano: devuelve X,Y y el dibujo de los ejes */
+const ejes=(s,h,x,y,o={})=>{const w=marco(s,h),l=o.l??46,r=o.r??26,t=o.t??26,b=o.b??44,X=v=>l+(v-x[0])/(x[1]-x[0])*(w-l-r),Y=v=>h-b-(v-y[0])/(y[1]-y[0])*(h-t-b);
+  let d=lin(X(x[0]),Y(o.y0??Math.max(0,y[0])),w-r+12,Y(o.y0??Math.max(0,y[0])),C.t,1.4)+lin(X(o.x0??x[0]),h-b,X(o.x0??x[0]),t-12,C.t,1.4);
+  const oy=Y(o.y0??Math.max(0,y[0])),ox=X(o.x0??x[0]);d+=ruta(`M${w-r+6},${oy-4}L${w-r+13},${oy}L${w-r+6},${oy+4}M${ox-4},${t-6}L${ox},${t-13}L${ox+4},${t-6}`,C.t,1.4);
+  if(o.nx)d+=txt(w-r+8,oy+20,o.nx,C.t,'end');if(o.ny)d+=txt(ox+8,t-6,o.ny,C.t,'start');
+  for(const v of o.tx||[])d+=lin(X(v),oy-3,X(v),oy+3,C.t)+txt(X(v),oy+17,(o.fx||String)(v),C.s);
+  for(const v of o.ty||[])d+=lin(X(x[0]),Y(v),w-r,Y(v),'#E2E8F0')+txt(ox-7,Y(v)+4,(o.fy||String)(v),C.s,'end');
+  return{w,h,X,Y,d}};
+const cur=(f,a,b,X,Y,n=80)=>pl(rango(a,b,n).map(v=>[v,f(v)]),q=>X(q[0]),q=>Y(q[1]));
+const area=(f,a,b,X,Y,col,op=.3,z=0,n=60)=>`<path d="${cur(f,a,b,X,Y,n)}L${X(b)},${Y(z)}L${X(a)},${Y(z)}Z" fill="${col}" fill-opacity="${op}"/>`;
+const sub=(a,b)=>`${a}<tspan dy="4" font-size="10">${b}</tspan>`;
+const pun=(x,y,n,c=C.t,dx=9,dy=-7,an='start')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`+(n?`<text x="${x+dx}" y="${y+dy}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text>`:'');
+const eti=(x,y,t,c=C.t,an='middle')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${an}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const val=i=>+$(i).value;
+/* une mandos y dibujo */
+const fig=(id,ms,f)=>{const p=obs(id+'-2d',f);for(const m of ms)$(m).addEventListener('input',p);return p};
+const botones=(id,ns,ini,f)=>{const b=$(id+'-b');b.innerHTML=ns.map((n,i)=>`<button type="button" aria-pressed="${i===ini}">${n}</button>`).join('');[...b.children].forEach((x,i)=>x.onclick=()=>{[...b.children].forEach((o,j)=>o.setAttribute('aria-pressed',i===j));f(i)})};
+/* perfil de buque: devuelve escalas y piezas */
+const nave=(s,h,o={})=>{const w=marco(s,h),l=o.l??16,r=o.r??16,k=(w-l-r)/118,kv=Math.max(k*(o.v||1.3),o.m||7),zb=o.zb??h-30,X=x=>l+(x+8.5)*k,Z=z=>zb-z*kv,g=w<560?.62:.85;
+ const cb=e=>{const c=cCub(e);return ruta(pl(c,q=>X(q[0]),q=>Z(q[2])),C.t,1.3)};
+ const casa=(x=2,y=TOLD)=>{const b=cub(8)+SUP,u=(a,c,z0,z1,f='#F8FAFC')=>`<rect x="${X(a)}" y="${Z(z1)}" width="${(c-a)*k}" height="${(z1-z0)*kv}" rx="2" fill="${f}" stroke="${C.t}" stroke-width="1.4"/>`;
+  let t=`<path d="M${X(2)},${Z(b)}V${Z(b+5.6)}Q${X(2)},${Z(b+6.8)} ${X(3.2)},${Z(b+6.8)}H${X(4.6)}Q${X(5.6)},${Z(b+6.8)} ${X(5.6)},${Z(b+5.6)}V${Z(b)}Z" fill="${C.c}" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(2)}" y="${Z(b+5.2)}" width="${3.6*k}" height="${.9*kv}" fill="#fff"/>`+u(4.6,12.8,b,b+2.4)+u(5.4,13,b+2.4,b+4.6)+u(5.6,14.6,b+4.6,b+4.95,'#CBD5E1')+u(6.4,13.4,b+4.95,b+6.9);
+  t+=`<rect x="${X(8.6)}" y="${Z(b+6.5)}" width="${4.8*k}" height="${.95*kv}" fill="${C.a}" fill-opacity=".55"/>`;for(let i=0;i<4;i++)t+=`<circle cx="${X(6+i*1.8)}" cy="${Z(b+1.3)}" r="${Math.min(3,k*.42)}" fill="${C.a}" fill-opacity=".6" stroke="${C.t}" stroke-width=".8"/>`;
+  return t+lin(X(9.6),Z(b+6.9),X(9.6),Z(b+10),C.t,1.6)+`<circle cx="${X(7)}" cy="${Z(b+3.5)}" r="${Math.min(4,k*.55)}" fill="none" stroke="#EA580C" stroke-width="2"/>`};
+ return{w,h,X,Z,k,kv,g,cb,casa,casco:(f='#fff')=>`<path d="${perfilD(X,Z)}" fill="${f}" stroke="${C.t}" stroke-width="2.2"/>`,quilla:Z(0),
+  timon:`<path d="M${X(-2)},${Z(4.6)}L${X(1.3)},${Z(4.6)}L${X(1.3)},${Z(.5)}L${X(-1.6)},${Z(.5)}Z" fill="${C.casco}"/>`+lin(X(0),Z(9.4),X(0),Z(.2),C.casco,2),
+  gente:(t,x,z,v=1)=>yo(t,X(x),Z(z),g,v),mar:(z,c=C.a)=>lin(X(-8.5),Z(z),X(109.5),Z(z),c,1.6)}};
+const cadena=(...p)=>p.map(q=>`${q[0]},${q[1]}`).join(' ');
+const pg=(p,f='none',c=C.t,w=1.6,x='')=>`<polygon points="${cadena(...p)}" fill="${f}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const vert=(x,y,t,c=C.t)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+const RAYAS=(i,c=C.a)=>`<defs><pattern id="${i}a" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${c}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${c}" stroke-width="1.6"/></pattern><pattern id="${i}b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="${C.l}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.l}" stroke-width="1.6"/></pattern></defs>`;
+const frac=(x,y,a,b,c=C.t)=>`<g fill="${c}" text-anchor="middle"><text x="${x}" y="${y-3}">${a}</text><line x1="${x-7}" x2="${x+7}" y1="${y}" y2="${y}" stroke="${c}"/><text x="${x}" y="${y+13}">${b}</text></g>`;
+/* tabla hidrostática del buque de ejemplo e interpolación */
+const TH=(()=>{let t;return()=>t||(t=rango(.5,8.75,33).map(c=>{const h=hid(c);return{c,...h,D:h.V*1.025,Tc:h.S*.01025}}))})();
+const itp=(k,v)=>{const t=TH();let i=1;while(i<t.length-1&&t[i][k]<v)i++;const a=t[i-1],b=t[i],q=(v-a[k])/(b[k]-a[k]),o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*q;return o};
+const porC=c=>itp('c',c),porD=D=>itp('D',D);
+const guia=(x1,y1,x2,y2,c=C.s)=>lin(x1,y1,x2,y2,c,1,'stroke-dasharray="4 3"');
+const eje2=(x,a,b,t,c=C.s)=>lin(x,a,x,b,c,1.1,'stroke-dasharray="7 3 1 3"')+(t?eti(x,a-5,t,c):'');
+/* grúa de cubierta con pluma en celosía; (x,y) base, (xp,yp) gancho */
+const grua=(x,y,xp,yp,k=1,yt=0)=>{const px=x,py=y-34*k,tx=xp,ty=yt||Math.min(y-74*k,yp-26*k),l=Math.hypot(tx-px,ty-py),u=(tx-px)/l,v=(ty-py)/l,n=Math.max(4,Math.round(l/(11*k))),w=5*k,P=(t,s)=>[px+u*l*t-v*s*w*(1-.7*t),py+v*l*t+u*s*w*(1-.7*t)];let z='';for(let i=0;i<=n;i++){const p=P(i/n,i%2?1:-1);z+=(i?'L':'M')+p.map(q=>q.toFixed(1)).join()}
+ return`<rect x="${x-5*k}" y="${y-28*k}" width="${10*k}" height="${28*k}" fill="#EAB308" stroke="${C.t}" stroke-width="1.2"/><path d="M${P(0,1)}L${P(1,1)}M${P(0,-1)}L${P(1,-1)}${z}" fill="none" stroke="#A16207" stroke-width="1.6"/>`+lin(x-8*k*Math.sign(u||1),y-52*k,tx,ty,C.t,1)+lin(x-8*k*Math.sign(u||1),y-52*k,x,y-40*k,C.t,1.6)
+ +`<rect x="${x-10*k}" y="${y-43*k}" width="${20*k}" height="${16*k}" rx="2" fill="#FACC15" stroke="${C.t}" stroke-width="1.2"/><rect x="${x+(u<0?-8:1)*k}" y="${y-40*k}" width="${7*k}" height="${7*k}" fill="${C.a}" fill-opacity=".6"/>`+lin(tx,ty,xp,yp-6*k,C.t,1.3)+ruta(`M${xp},${yp-7*k}q${4*k},${2*k} ${2*k},${5*k}q${-3*k},${3*k} ${-5*k},${-1*k}`,C.t,1.8)};
+const peso=(x,y,a,b,t='')=>`<rect x="${x-a/2}" y="${y-b/2}" width="${a}" height="${b}" rx="2" fill="${C.l}" stroke="${C.t}" stroke-width="1.5"/>`+rango(1,4,3).map(i=>lin(x-a/2+a*i/5,y-b/2+3,x-a/2+a*i/5,y+b/2-3,'#fff',1,'stroke-opacity=".55"')).join('')+`<circle cx="${x}" cy="${y}" r="3.4" fill="${C.t}" stroke="#fff"/>`+(t?eti(x+a/2+6,y+5,t,C.l,'start'):'');
+/* sección maestra a escala, escotilla abierta; y + a estribor (derecha) */
+const mano=(s,h,o={})=>{const w=marco(s,h),ap=w<560,e=o.e||Math.min((w-(ap?70:260))/16.6,20),cx=o.cx??(ap||o.centro?w/2:w/2-60),zb=o.zb??h-34,Y=y=>cx+y*e,Z=z=>zb-z*e,H=PUNTAL,cz=y=>H+.35*(1-(y/8)**2),es=o.es??4.8;
+ const lado=q=>rango(0,1,30).map(t=>{const z=H*t*t;return[q*semi(50,z),z]}),p=[...lado(-1).reverse(),...lado(1)];
+ return{w,h,ap,e,cx,Y,Z,cz,casco:(f='#fff')=>`<path d="M${p.map(q=>Y(q[0]).toFixed(1)+','+Z(q[1]).toFixed(1)).join('L')}${es?`L${Y(es)},${Z(cz(es))}V${Z(cz(es)+1)}M${Y(-8)},${Z(H)}L${Y(-es)},${Z(cz(es))}V${Z(cz(es)+1)}`:'L'+rango(8,-8,20).map(y=>Y(y)+','+Z(cz(y))).join('L')}" fill="${f}" stroke="${C.t}" stroke-width="2.2" stroke-linejoin="round"/>`+(o.fondo===0?'':lin(Y(-semi(50,1.2)),Z(1.2),Y(semi(50,1.2)),Z(1.2),C.g,1.4)),
+  agua:(c,o2=.12)=>`<rect x="0" y="${Z(c)}" width="${w}" height="${h-Z(c)}" fill="${C.a}" fill-opacity="${o2}"/>`+lin(0,Z(c),w,Z(c),C.a,1.8),
+  gente:(t,y,z,v=1)=>yo(t,Y(y),Z(z??cz(y)),ap?.7:.95,v),
+  muelle:(gx,gz,alt)=>{if(ap)return'';const x=Math.min(Y(8)+70,w-70),y=Z(8.2);return`<path d="M${x-44},${h}V${y}H${w}V${h}Z" fill="#E2E8F0" stroke="${C.s}" stroke-width="1.4"/>`+rango(0,3,4).map(i=>lin(x-44,y+14+i*26,x-38,y+14+i*26,C.s,4)).join('')+grua(x+8,y,Y(gx),Z(gz),1.15,alt)+yo('capitan',Math.min(x+50,w-14),y,.95,-1)}}};
+/* ===== carenas inclinadas: + estribor (derecha) hacia abajo; altura h = z·cosθ − y·senθ ≤ d ===== */
+const RAD=Math.PI/180;
+const polX=(()=>{const m={};return x=>m[x]||(m[x]=(()=>{const H=cub(x),r=rango(0,1,18).map(t=>H*t*t).map(z=>[semi(x,z),z]);return[...r,...r.slice().reverse().map(q=>[-q[0],q[1]])]})())})();
+const recP=(p,a,b,d)=>{const r=[];for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],hu=a*u[0]+b*u[1]-d,hv=a*v[0]+b*v[1]-d;if(hu<=0)r.push(u);if((hu<0&&hv>0)||(hu>0&&hv<0)){const t=hu/(hu-hv);r.push([u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t])}}return r};
+const cenP=p=>{let A=0,Y=0,Z=0;for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],c=u[0]*v[1]-v[0]*u[1];A+=c;Y+=(u[0]+v[0])*c;Z+=(u[1]+v[1])*c}return A?{A:Math.abs(A/2),y:Y/3/A,z:Z/3/A}:{A:0,y:0,z:0}};
+const bisec=(f,a,b,n=36)=>{for(let i=0;i<n;i++){const m=(a+b)/2;f(m)<0?a=m:b=m}return(a+b)/2};
+/* sección x con área A y escora θ (grados) */
+const secI=(g,A,x=50)=>{const s=Math.sin(g*RAD),c=Math.cos(g*RAD),p=polX(x),d=bisec(q=>cenP(recP(p,-s,c,q)).A-A,-16,16),r=recP(p,-s,c,d);return{d,s,c,p:r,...cenP(r)}};
+const EST=rango(-6,108,38).map((x,i)=>({x,w:3*(i%38?1:.5)}));
+const carI=(g,d)=>{const s=Math.sin(g*RAD),c=Math.cos(g*RAD);let V=0,Y=0,Z=0,X=0;for(const e of EST){const q=cenP(recP(polX(e.x),-s,c,d));V+=q.A*e.w;Y+=q.A*q.y*e.w;Z+=q.A*q.z*e.w;X+=q.A*e.x*e.w}return{V,y:V?Y/V:0,z:V?Z/V:0,x:V?X/V:0,d}};
+const isoV=(g,V)=>carI(g,bisec(d=>carI(g,d).V-V,-16,16,30));
+/* inercias de la flotación recta de calado c */
+const ine=c=>{const h=hid(c);let T=0,L=0;const n=230,dx=115/n;for(let i=0;i<=n;i++){const x=-7+i*dx,y=semi(x,c-1e-6);T+=2/3*y**3*dx;L+=2*y*(x-h.xF)**2*dx}return{...h,IT:T,IL:L,D:h.V*1.025,RMT:T/h.V,RML:L/h.V,KMT:h.KC+T/h.V,KML:h.KC+L/h.V}};
+
+const nM=v=>v<-.004?'−'+F2(-v):F2(Math.abs(v)),arS=(x,z)=>z<=0?0:cenP(recP(polX(x),0,1,Math.min(z,cub(x)))).A;
+const fg=(x1,y1,x2,y2,c,w=2.6)=>{const h=Math.hypot(x2-x1,y2-y1);if(h<3)return'';const u=(x2-x1)/h,v=(y2-y1)/h,k=Math.min(10,h*.6);return lin(x1,y1,x2-u*k*.6,y2-v*k*.6,c,w)+`<polygon points="${x2},${y2} ${x2-u*k-v*k*.5},${y2-v*k+u*k*.5} ${x2-u*k+v*k*.5},${y2-v*k-u*k*.5}" fill="${c}"/>`};
+const arc=(x,y,r,a1,a2,c=C.t)=>{const p=a=>[x+r*Math.cos(a*RAD),y+r*Math.sin(a*RAD)];return ruta(`M${p(a1)}A${r},${r} 0 0 ${a2>a1?1:0} ${p(a2)}`,c,1.4)};
+const ejs=(A,o,l,t,c=C.t)=>l.forEach((v,i)=>{const e=o.map((k,j)=>k+v[j]);A.poli([o,e],{c:0,s:c,w:2});const a=A.P(o),b=A.P(e),d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=(b[0]-a[0])/d,w=(b[1]-a[1])/d;A.g.beginPath();A.g.moveTo(b[0],b[1]);A.g.lineTo(b[0]-u*9-w*4,b[1]-w*9+u*4);A.g.lineTo(b[0]-u*9+w*4,b[1]-w*9-u*4);A.g.fillStyle=c;A.g.fill();A.txt(e,t[i],c,u*10,w*12+4)});
+/* sección y perfil juntos, con la misma escala vertical; en móvil, uno encima del otro */
+const duo=(s,o={})=>{const ap=s.clientWidth<560,e=ap?11:Math.min(s.clientWidth/66,14),zs=(ap?13:23)*e,zp=ap?zs+23.6*e:zs,h=zp+1.6*e;
+ const n=nave(s,h,{l:ap?20:19*e+30,r:ap?20:34,v:.01,m:e,zb:zp}),m=mano(s,h,{e,cx:ap?s.clientWidth/2:9.6*e+6,zb:zs,es:0,fondo:o.fondo});
+ return{ap,e,h,n,m,X:x=>n.X(50-x),Zp:n.Z,Y:m.Y,Zs:m.Z,w:m.w,mar(c,col=C.a,w=1.8,d=''){return lin(m.Y(-9.4),m.Z(c),m.Y(9.4),m.Z(c),col,w,d)+lin(n.X(-9),n.Z(c),n.X(110),n.Z(c),col,w,d)},cl:()=>eje2(m.Y(0),m.Z(o.al2??11.2),m.Z(-.6),'℄')+eje2(n.X(50),n.Z(o.al2??11.2),n.Z(-.6),'⊗'),
+  cascos:(f='#fff')=>m.casco(f)+n.casa()+n.casco(f)+n.timon+n.cb(0)}};
+const pt=(x,y,n,c,dx,dy,an)=>pun(x,y,n,c,dx,dy,an);
+const KG0=5.5,nm3=v=>(v<0?'−':'')+Math.abs(v).toFixed(3).replace('.',',');
+const tri=(X,Z,p,c,op=.3,bor='none')=>`<path d="${pl(p,q=>X(q[0]),q=>Z(q[1]))}Z" fill="${c}" fill-opacity="${op}" stroke="${bor}"/>`;
+const caja=(X,Z,x,z,e,t)=>peso(X(x),Z(z),2.6*e,1.7*e)+(t?eti(X(x),Z(z)-1.2*e,t,C.l):'');
+const flI=(c,f,al,xF,n=100)=>{const cf=Math.cos(f),sf=Math.sin(f),tg=Math.tan(al),ba=[],es=[];for(const x of rango(-7,108,n)){const P=polX(x),d=c+tg*-(x-xF)*sf,m=-tg*cf,r=[];for(let i=0;i<P.length;i++){const u=P[i],v=P[(i+1)%P.length],hu=u[1]-d-u[0]*m,hv=v[1]-d-v[0]*m;if(hu*hv<0){const k=hu/(hu-hv);r.push([u[0]+(v[0]-u[0])*k,u[1]+(v[1]-u[1])*k])}}if(r.length>1){r.sort((a,b)=>a[0]-b[0]);ba.push([x,-r[0][0],r[0][1]]);es.push([x,-r.at(-1)[0],r.at(-1)[1]])}}return[...es,...ba.reverse()]};
+const Q55=ine(5.5);
+const incl=(s,g,o={})=>{const w=s.clientWidth,ap=w<560,al=o.al??11.7,e=o.e??Math.min((w-(ap?50:120))/19,ap?19:27),h=o.h??(al+(o.pie??1.6))*e,n=mano(s,h,{centro:1,es:0,e,zb:al*e,fondo:o.fondo}),t=Math.tan(g*RAD);return{...n,h,t,FL:(z0,tt,c,wd=2,L=9.3)=>lin(n.Y(-L),n.Z(z0-L*tt),n.Y(L),n.Z(z0+L*tt),c,wd)}};
+const lonV=(z)=>{let V=0,X=0,Zz=0;for(let x=-7;x<=108;x+=1){const q=cenP(recP(polX(x),0,1,Math.max(0,z(x))));V+=q.A;X+=q.A*x;Zz+=q.A*q.z}return{V,x:X/V,z:Zz/V}},isoL=(c,ps)=>{const t=Math.tan(ps*RAD),xF=ine(c).xF,V=lonV(()=>c).V,d=bisec(d=>lonV(x=>c+d+(x-xF)*t).V-V,-3,3,22);return{d,t,xF,zl:x=>c+d+(x-xF)*t,...lonV(x=>c+d+(x-xF)*t)}};
+const nT=v=>(v<-.4?'−':'')+mil(Math.abs(v)),c3=v=>F1(v).replace('-','−');
+const rot=(X,Z,t)=>txt(X(83),Z(8.05),t,C.t,'middle',`font-size="${X(100)-X(0)<430?9:12}" font-weight="700" letter-spacing=".6"`);
+/* buque escorado g grados a estribor, flotando a calado c: P lleva (y,z) del buque a la pantalla y G agrupa lo que gira con él */
+const esco=(s,g,c,o={})=>{const w=s.clientWidth,ap=w<560,al=o.al??11.6,e=o.e??Math.min((w*(ap?1:o.fr??1)-(ap?40:70))/20,ap?17:24),alto2=o.h??(al+(o.pie??2))*e,cx=ap?w/2:w*(o.fr??1)/2,n=mano(s,alto2,{e,cx,zb:al*e,es:0}),V=isoV(0.0001,carI(0,c).V).V,r=isoV(g,V),z0=r.d/Math.cos(g*RAD),sg=Math.sin(g*RAD),cg=Math.cos(g*RAD),wy=n.Z(c);
+ return{...n,h:alto2,z0,wy,sg,cg,P:(y,z)=>[cx+e*(y*cg+(z-z0)*sg),wy-e*((z-z0)*cg-y*sg)],G:x=>`<g transform="rotate(${g} ${cx} ${wy}) translate(0 ${(z0-c)*e})">${x}</g>`,mar:(x0=0,x1=w,b=alto2)=>`<rect x="${x0}" y="${wy}" width="${x1-x0}" height="${b-wy}" fill="${C.a}" fill-opacity=".12"/>`+lin(x0,wy,x1,wy,C.a,2),eje:()=>eje2(n.Y(0),n.Z(10.2),n.Z(-.5),'℄')}};
+/* lupa de los centros: φ gira el dibujo (0 = buque adrizado en el papel) */
+const lupa=(id,x,y,w,h,z0,z1,g,o={})=>{const e=Math.min((h-34)/(z1-z0),(w-20)/(o.an||3.4)),ox=x+w*(o.ox??.4),oy=y+h-(o.b??17),sg=Math.sin(g*RAD),cg=Math.cos(g*RAD);return{e,P:(a,b)=>[ox+e*(a*cg+(b-z0)*sg),oy-e*((b-z0)*cg-a*sg)],
+ m:t=>`<defs><clipPath id="${id}lp"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#F8FAFC" stroke="${C.g}" stroke-width="1.6"/><g clip-path="url(#${id}lp)">${t}</g>`+txt(x+w-10,y+18,o.t||'Ampliación',C.s,'end','font-size="12"')}};
+const L2=(a,b,c,w=1.6,d='')=>lin(a[0],a[1],b[0],b[1],c,w,d),pp=(a,...r)=>pun(a[0],a[1],...r),raya='stroke-dasharray="6 4"',me=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const TR=(KG,g,q=Q55)=>{const r=q.RMT,t=g*RAD;return{KC:q.KC,KM:q.KMT,r,a:KG-q.KC,h:q.KMT-KG,C1:[r*Math.sin(t),q.KC+r*(1-Math.cos(t))],GZ:(q.KMT-KG)*Math.sin(t)}};
+function isoP2(P,g,A){const s=Math.sin(g*RAD),c=Math.cos(g*RAD),d=bisec(q=>cenP(recP(P,-s,c,q)).A-A,-20,20),p=recP(P,-s,c,d);return{p,...cenP(p)}}
+/* tabla de carenas del casco de ejemplo para grandes escoras, con el mismo volumen */
+const TGE={};const tge=c=>TGE[c]||(TGE[c]=(()=>{const V=carI(0,c).V,r=rango(0,130,65).map(g=>({g,...isoV(g,V)})),z0=r[0].z;r.forEach((q,i)=>{const a=r[Math.max(0,i-1)],b=r[Math.min(r.length-1,i+1)],s=q.g*RAD;q.lc=q.y*Math.cos(s)+(q.z-z0)*Math.sin(s);q.r=Math.hypot(b.y-a.y,b.z-a.z)/((b.g-a.g)*RAD)});r.V=V;r.D=V*1.025;r.KC=z0;return r})());
+const enG=(T,g)=>{const i=Math.min(T.length-2,Math.floor(g/2)),u=(g-T[i].g)/2,o={};for(const k in T[i])o[k]=T[i][k]+(T[i+1][k]-T[i][k])*u;return o};
+/* plano transversal ampliado: ejes Z e Y con el casco de fondo */
+const pln=(s,o)=>{const w=s.clientWidth,ap=w<560,e=Math.min((w-24)/(o.y1-o.y0),(o.h||(ap?400:470))/(o.z1-o.z0)),h=(o.z1-o.z0)*e+34,ox=(w-(o.y0+o.y1)*e)/2,Y=y=>ox+y*e,Z=z=>h-20-(z-o.z0)*e;marco(s,h);const P=(y,z)=>[Y(y),Z(z)],pc=pl(polX(50),q=>Y(q[0]),q=>Z(q[1]))+'Z';
+ return{w,h,ap,e,Y,Z,P,base:`<path d="${pc}" fill="#F8FAFC" stroke="${C.g}" stroke-width="2.4"/>`+lin(Y(0),Z(o.z0),Y(0),Z(o.z1)+10,C.s,1.4)+lin(Math.max(4,Y(o.y0)),Z(0),Math.min(w-14,Y(o.y1)),Z(0),C.s,1.4)+`<path d="M${Y(0)-4},${Z(o.z1)+16}L${Y(0)},${Z(o.z1)+6}L${Y(0)+4},${Z(o.z1)+16}Z" fill="${C.s}"/>`+eti(Y(0)-10,Z(o.z1)+18,'Z',C.s,'end')+eti(Math.min(w-14,Y(o.y1))-4,Z(0)-7,'Y',C.s,'end'),fl:(z0,t,c,a=-9.4,b=9.4)=>lin(Y(a),Z(z0+a*t),Y(b),Z(z0+b*t),c,1.8)}};
+const mas=(p,u,k)=>[p[0]+u[0]*k,p[1]+u[1]*k];
+const signo=(p,n,c,dx=9,dy=-6,an='start')=>pun(p[0],p[1],n,c,dx,dy,an);
+const ss=(a,b)=>sub(a,b);
+/* curvas de brazos: f(g) con centro de gravedad KG, yG; raíces y pendiente */
+const FI='φ',fd=n=>`<tspan dy="4" font-size="10">${n}</tspan>`;
+const uu=g=>[Math.cos(g*RAD),Math.sin(g*RAD)],nn=g=>[-Math.sin(g*RAD),Math.cos(g*RAD)];
+const LC=T=>g=>Math.sign(g||1)*enG(T,Math.abs(g)).lc,BR=(T,KG,yG=0)=>{const l=LC(T);return g=>l(g)-(KG-T.KC)*Math.sin(g*RAD)-yG*Math.cos(g*RAD)};
+const raices=(f,a,b,n=240)=>{const r=[];let p=f(a);for(let i=1;i<=n;i++){const x=a+(b-a)*i/n,q=f(x);if((p<0)!==(q<0)){const m=bisec(p<0?f:v=>-f(v),x-(b-a)/n,x);r.push({g:m,est:p<0})}p=q}return r};
+const pend=(f,g,d=1.5)=>(f(g+d)-f(g-d))/(2*d*RAD);
+const maxi=(f,a,b)=>{let m=a;for(let x=a;x<=b;x+=.25)if(f(x)>f(m))m=x;return m};
+/* recuadro con el buque flotando escorado g grados */
+const mini=(id,x,y,w,h,g,c,o={})=>{const T=tge(c),q=enG(T,Math.min(125,Math.max(0,g))),e=Math.min(w/20.5,h/19),cx=x+w/2,wy=y+h*.56,cg=Math.cos(g*RAD),sg=Math.sin(g*RAD),y0=o.y0??0,P=(a,b)=>[cx+e*(a*cg+b*sg-q.d*sg*.55-1.2*sg),wy-e*(b*cg-a*sg-q.d)],k=e/20*.95,ge=(t,a,v)=>{const p=P(a,9+.35*(1-(a/8)**2));return`<g transform="translate(${p[0]},${p[1]}) rotate(${g})">${yo(t,0,0,Math.max(.55,k*1.25),v)}</g>`},pt=o.G?P(...o.G):0;
+ return`<defs><clipPath id="${id}mi"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${C.g}" stroke-width="1.6"/><g clip-path="url(#${id}mi)">`+pg(polX(50).map(a=>P(...a)),'#fff',C.t,2.2)+L2(P(0,-.4),P(0,10.2),C.s,1.1,'stroke-dasharray="7 3 2 3"')+(o.peso?(()=>{const p=P(o.peso,9.2+.9);return`<g transform="translate(${p[0]},${p[1]}) rotate(${g})">${peso(0,0,2.4*e,1.8*e)}</g>`})():'')+ge('marinero',-5.6,1)+(g<34?ge('capitan',o.peso?2:4.4,-1):ge('capitan',-3.2,1))+`<rect x="${x}" y="${wy}" width="${w}" height="${y+h-wy}" fill="${C.a}" fill-opacity=".16"/>`+lin(x,wy,x+w,wy,C.a,2)+(pt?`<circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="${C.t}" stroke="#fff" stroke-width="1.5"/>`+eti(pt[0]-8,pt[1]-3,'G',C.t,'end'):'')+`</g>`+eti(x+w-10,y+18,o.t||`${Math.round(g)}°`,C.s,'end')};
+/* gráfico de curva con hueco para el recuadro: a la derecha en pantalla ancha, debajo en el móvil */
+const plotB=(s,y0,y1,o={})=>{const w=s.clientWidth,ap=w<560,mw=o.sin?0:ap?w-2:Math.min(300,w*.3),mh=o.sin?0:ap?230:o.h||400,p=y1-y0,ps=o.ps||[.1,.2,.25,.5,1].find(v=>p/v<=6)||2,h=ap?(o.sin?320:330+mh):(o.h||400),b=o.b??(y0<0?20:42),e=ejes(s,h,[o.x0??0,o.x1??95],[y0,y1],{ny:o.ny||'Brazo (m)',l:o.l??(ap?42:50),r:ap?20:mw+46,b:ap?b+mh+(o.sin?0:12):b,y0:0,tx:o.tx||(ap?[20,40,60]:[10,20,30,40,50,60,70]),ty:rango(Math.ceil(y0/ps-1e-9)*ps,Math.floor(y1/ps+1e-9)*ps,Math.round(Math.floor(y1/ps+1e-9)-Math.ceil(y0/ps-1e-9))).filter(v=>Math.abs(v)>ps/9),fy:o.fy||(ps<.1||ps==.25?F2:F1)});
+ const X0=e.X(o.x0??0),X1=e.X(o.x1??95),Y1=e.Y(y1),Y0=e.Y(y0),id=s.id+'cl';
+ return{...e,ap,w,d:e.d+`<defs><clipPath id="${id}"><rect x="${X0}" y="${Y1-8}" width="${X1-X0}" height="${Y0-Y1+12}"/></clipPath></defs>`,cl:t=>`<g clip-path="url(#${id})">${t}</g>`+eti(X1+8,e.Y(0)+20,o.nx||'Escora (°)',C.t,'end'),caja:ap?[1,h-mh,w-2,mh-1]:[w-mw-2,8,mw,h-16],
+ c:(f,a,b,col,g=3.2,k='')=>ruta(cur(f,a,b,e.X,e.Y,140),col,g,k)}};
+const L57=57.2958;
+const cajon=(Y,Z,e,f='#fff')=>`<path d="M${Y(-8)},${Z(10.4)}V${Z(1.2)}Q${Y(-8)},${Z(0)} ${Y(-6.8)},${Z(0)}H${Y(6.8)}Q${Y(8)},${Z(0)} ${Y(8)},${Z(1.2)}V${Z(10.4)}Z" fill="${f}" stroke="${C.t}" stroke-width="2.4"/>`;
+const pts=(T,g,KG)=>{const q=enG(T,g),u=uu(g),v=nn(g),K=[0,T.KC],G=[0,KG],Ct=[q.y,q.z],a=KG-T.KC,GZ=q.lc-a*Math.sin(g*RAD);return{q,u,v,K,G,Ct,a,GZ,M:mas(Ct,v,q.r),Z:mas(G,u,GZ),R:mas(K,u,q.lc),P:mas(K,u,a*Math.sin(g*RAD)),Q:mas(K,u,q.y*Math.cos(g*RAD)),Cp:[q.y,T.KC],S:mas([q.y,T.KC],v,(q.z-T.KC)*Math.cos(g*RAD)),h:q.r-q.y*Math.sin(g*RAD)+(q.z-T.KC-a)*Math.cos(g*RAD)}};
+/* hoja con el buque escorado sobre el papel: O abajo a la izquierda, a = distancia al plano OZ, b = altura */
+const hoja=(s,g,o={})=>{const w=s.clientWidth,ap=w<560,G=polX(50),sg=Math.sin(g*RAD),cg=Math.cos(g*RAD),R=G.map(([y,z])=>[y*cg+z*sg,z*cg-y*sg]),mg=o.mg??2.4,a0=Math.min(...R.map(q=>q[0]))-mg,b0=Math.min(...R.map(q=>q[1])),a1=Math.max(...R.map(q=>q[0])),b1=Math.max(...R.map(q=>q[1])),W=a1-a0+2.2,H=b1-b0+1.9,e=Math.min((w-(ap?24:50))/W,(ap?400:480)/H),h=H*e+40,ox=Math.max(26,(w-W*e)/2),X=a=>ox+a*e,Y=b=>h-30-b*e,P=(y,z)=>[X(y*cg+z*sg-a0),Y(z*cg-y*sg-b0)];marco(s,h);
+ const ge=(t,y,v)=>{const p=P(y,9+.35*(1-(y/8)**2));return`<g transform="translate(${p[0]},${p[1]}) rotate(${g})">${yo(t,0,0,ap?.7:1,v)}</g>`};
+ return{w,h,ap,e,X,Y,P,sg,cg,a0,b0,H,W,A:(y,z)=>y*cg+z*sg-a0,B:(y,z)=>z*cg-y*sg-b0,casco:pg(G.map(q=>P(...q)),'#fff',C.t,2.4),gente:ge('marinero',-5.6,1)+(g<34?ge('capitan',4.6,-1):ge('capitan',-3.4,1)),eje:L2(P(0,-1.2),P(0,10.6),C.s,1.2,'stroke-dasharray="7 3 2 3"')+eti(...P(0,11.1),'℄'),
+ ejes:lin(X(0),Y(0),X(0),Y(H)+4,C.t,1.6)+lin(X(0),Y(0),X(W)-6,Y(0),C.t,1.6)+`<path d="M${X(0)-4},${Y(H)+10}L${X(0)},${Y(H)}L${X(0)+4},${Y(H)+10}ZM${X(W)-10},${Y(0)-4}L${X(W)},${Y(0)}L${X(W)-10},${Y(0)+4}Z" fill="${C.t}"/>`+eti(X(0)+9,Y(H)+10,'Z',C.t,'start')+eti(X(W)-6,Y(0)-9,'Y',C.t,'end')+eti(X(0)-6,Y(0)+15,'O',C.t,'end')}};
+/* cuñas entre la flotación recta c y la inclinada (g, d), para una lista de secciones [polígono, peso] */
+const SEC=EST.map(q=>[polX(q.x),q.w]);
+const sumP=(S,f)=>{let V=0,Y=0,Z=0;for(const[p,w]of S){const q=cenP(f(p));V+=q.A*w;Y+=q.A*q.y*w;Z+=q.A*q.z*w}return{V,y:V?Y/V:0,z:V?Z/V:0}};
+const bajo=(p,g,d)=>recP(p,-Math.sin(g*RAD),Math.cos(g*RAD),d),sobre=(p,g,d)=>recP(p,Math.sin(g*RAD),-Math.cos(g*RAD),-d);
+const cunas=(S,c,g,d)=>({i:sumP(S,p=>bajo(sobre(p,0,c),g,d)),e:sumP(S,p=>sobre(bajo(p,0,c),g,d))});
+const isoS=(S,g,V)=>bisec(d=>sumP(S,p=>bajo(p,g,d)).V-V,-16,16,34);
+const corteP=(p,g,d)=>{const u=uu(g),v=nn(g),t=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],ha=a[0]*v[0]+a[1]*v[1]-d,hb=b[0]*v[0]+b[1]*v[1]-d;if((ha<0)!==(hb<0)){const k=ha/(ha-hb),q=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];t.push(q[0]*u[0]+q[1]*u[1])}}return t.length?[Math.min(...t),Math.max(...t)]:[0,0]};
+const EV=(T,g)=>{const q=enG(T,Math.abs(g)),k=Math.sign(g||1),v=nn(Math.abs(g));return[k*(q.y+q.r*v[0]),q.z+q.r*v[1]]},CE=(T,g)=>{const q=enG(T,Math.abs(g));return[Math.sign(g||1)*q.y,q.z]};
+const trz=(f,a,b,P,c,w=2.6,n=90,d='')=>ruta(pl(rango(a,b,n).map(g=>P(...f(g))),q=>q[0],q=>q[1]),c,w,d);
+const abanico=(n,T,g,o={})=>{let r='';for(let a=0;a<=90;a+=10){if(a>g)break;const C1=n.P(...CE(T,a)),M=n.P(...EV(T,a));r+=L2(C1,M,C.s,1.2,raya)}return r},etiq=(n,T,g,m)=>{let r='';for(let a=0;a<=g;a+=10){const c=n.P(...CE(T,a)),M=n.P(...EV(T,a));r+=pun(c[0],c[1],a%20&&(n.ap||a>40)?'':ss('C',a+'°'),C.c,a<45?5:10,a<45?18:9)+pun(M[0],M[1],m[a]?ss('M',a+'°'):'',C.v,...(m[a]||[0,0,'start']))}return r};
+const ME={0:[9,16],10:[9,6],20:[9,2],30:[-9,-6,'end'],40:[-9,12,'end'],60:[-2,-10,'end'],90:[-9,4,'end']};
+const vis=(s,z0,z1,y0,y1,hm)=>{const w=s.clientWidth,ap=w<560,e=Math.min((w-16)/(y1-y0),(ap?380:hm||460)/(z1-z0)),h=(z1-z0)*e+16,ox=(w-(y0+y1)*e)/2,P=(y,z)=>[ox+y*e,h-8-(z-z0)*e];marco(s,h);return{w,h,ap,e,P,Y:y=>ox+y*e,Z:z=>h-8-(z-z0)*e,li:(a,b,c,k=1.6,d='')=>L2(P(...a),P(...b),c,k,d),pl:(p,f,c='none',k=0)=>pg(p.map(q=>P(...q)),f,c,k),fl:(g,d,a,b)=>[P(...mas(mas([0,0],nn(g),d),uu(g),a)),P(...mas(mas([0,0],nn(g),d),uu(g),b))]}};
+const EMP=(P,q,g,k,c=C.a)=>fg(...P(...q),...P(...mas(q,nn(g),k)),c,2.4);
+const IQ={},iqm=i=>IQ[i]||(IQ[i]=ine(i/10)),iq=c=>{const i=Math.max(5,Math.min(84,Math.floor(c*10))),u=c*10-i,a=iqm(i),b=iqm(i+1),o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*u;o.Tc=o.S*.01025;return o};
+const mu=(q,KG)=>q.D*(q.KML-KG)/1e4;
+const NV=(s,o={})=>{const ap=s.clientWidth<560,n=nave(s,ap?(o.ha||290):(o.h||410),{v:1.9,m:10.5,l:ap?26:58,r:ap?26:58,zb:ap?(o.za||212):(o.zb||310)});return{...n,ap,fl:(z,c,a,b,w=2,da=8,db=8,d='')=>lin(n.X(-8),n.Z(z(-8)),n.X(110),n.Z(z(110)),c,w,d)+(a?eti(n.X(-8)-(ap?9:14),n.Z(z(-8))+da,a,c)+eti(n.X(110)+(ap?9:14),n.Z(z(110))+db,b,c):''),etq(L){let r='';for(const [x,d] of [[-8,-1],[110,1]]){const q=L.filter(Boolean).map(l=>({y:n.Z(l[0](x)),t:l[d<0?1:2],c:l[3]})).sort((a,b)=>a.y-b.y);for(let k=0;k<30;k++)for(let i=1;i<q.length;i++){const f=16-(q[i].y-q[i-1].y);if(f>0){q[i].y+=f/2;q[i-1].y-=f/2}}r+=q.map(l=>eti(n.X(x)+d*(ap?9:14),l.y+5,l.t,l.c)).join('')}return r},pm:()=>eje2(n.X(50),n.Z(ap?14:15.5),n.Z(-.8),'Pm'),tr:(t)=>n.gente('capitan',13.4,cub(8)+SUP+4.95)+n.gente('marinero',t??78,cub(t??78),-1),buq:t=>n.casa()+n.casco('#fff')+n.timon+rot(n.X,n.Z,t)}};
+const gira=(X,Z,k,kv,xV,A,t)=>{const q=A/1e4*kv/k;return`<g transform="matrix(1 ${-q} 0 1 0 ${q*X(xV)})">${t}</g>`};
+const ZC=x=>x<TOLD?cub(TOLD):cub(x);
+/* tablas de Bonjean del casco de ejemplo: área y momento vertical de cada sección hasta z */
+const BJ={},bj=x=>BJ[x]||(BJ[x]=(()=>{const P=polX(x),r=[[0,0]];for(let i=1;i<=52;i++){const q=cenP(recP(P,0,1,i/4));r.push([q.A,q.A*q.z||0])}return r})()),bon=(x,z)=>{const t=bj(x),u=Math.max(0,Math.min(12.99,z))*4,i=Math.floor(u),f=u-i;return[t[i][0]+(t[i+1][0]-t[i][0])*f,t[i][1]+(t[i+1][1]-t[i][1])*f]};
+const XS=[];for(let x=-7;x<=108;x++)XS.push(x);
+/* volumen, x y z del centro entre dos secciones a, b (coordenadas del dibujo) bajo la flotación z(x) */
+const vol=(z,a=-7.5,b=108.5,zm=99)=>{let V=0,X=0,Z=0;for(const x of XS){const w=Math.min(b,x+.5)-Math.max(a,x-.5);if(w<=0)continue;const q=bon(x,Math.min(zm,z(x))),xm=(Math.min(b,x+.5)+Math.max(a,x-.5))/2;V+=q[0]*w;X+=q[0]*w*xm;Z+=q[1]*w}return{V,x:V>0?X/V:(a+b)/2,z:V>0?Z/V:0}};
+/* equilibrio longitudinal con un compartimento [a,b] de permeabilidad p abierto a la mar */
+const averia=(c,KG,a,b,p)=>{const I0=vol(()=>c),mk=t=>{const d=bisec(d=>{const f=x=>d+(x-50)*t,A=vol(f),B=p?vol(f,a,b):{V:0};return A.V-p*B.V-I0.V},2,16,20);return x=>d+(x-50)*t},mo=t=>{const f=mk(t),A=vol(f),B=p?vol(f,a,b):{V:0,x:0,z:0};return(A.V*(A.x+A.z*t)-p*B.V*(B.x+B.z*t))-I0.V*(I0.x+KG*t)},t=bisec(mo,-.09,.09,18),z=mk(t),B=vol(z,a,b);return{z,t,v:p*B.V,g:B,I0,A:vol(z)}};
+/* ===== olas del libro 3: animación, flechas con nombre y ola trocoidal ===== */
+const PI2=2*Math.PI,GR=9.81;
+/* figura quieta con botones para animarla: f(svg,t), t en segundos de película */
+const anim=(id,ms,f)=>{const el=$(id+'-2d'),b=$(id+'-an');let t=0,on=0,v=1,u=0,ve=1;const p=fig(id,ms,()=>f(el,t));
+ b.innerHTML='<button type="button" aria-pressed="false">Animar</button><button type="button" aria-pressed="false">Cámara lenta</button><button type="button" hidden>Volver al principio</button>';const[A,L,R]=b.children;
+ const paso=q=>{if(!on||!ve){u=0;return}if(u)t+=Math.min(.05,(q-u)/1e3)*v;u=q;p();requestAnimationFrame(paso)},pon=x=>{const ya=on;on=x;A.textContent=on?'Parar':'Animar';A.setAttribute('aria-pressed',!!on);R.hidden=!t&&!on;if(on&&!ya){u=0;requestAnimationFrame(paso)}};
+ A.onclick=()=>pon(on?0:1);L.onclick=()=>{const l=v===1;v=l?.2:1;L.setAttribute('aria-pressed',l);if(l)pon(1)};R.onclick=()=>{t=0;pon(0);R.hidden=true;p()};
+ new IntersectionObserver(e=>{const x=e[0].isIntersecting;if(x&&!ve&&on){ve=1;u=0;requestAnimationFrame(paso)}ve=x?1:0}).observe(el);return p};
+/* rótulo en (x,y) con una flecha que señala (a,b) */
+const nota=(x,y,t,a,b,c=C.t,an='middle')=>{const s=b>y?y+6:b<y-14?y-15:y-4,lx=b>y||b<y-14?x+(an==='start'?18:an==='end'?-18:0):x+(a>x?5:-5);return fg(lx,s,a,b,c,1.5)+eti(x,y,t,c,an)};
+/* partícula de la ola trocoidal: centro (x,z0≤0), amplitud r, longitud L, fase f, sentido d (+1 derecha, −1 izquierda) */
+const tro=(x,z0,r,L,f,d=1)=>{const k=PI2/L,a=k*x-d*f,q=r*Math.exp(k*z0);return[x-q*Math.sin(a),z0+q*Math.cos(a),a]};
+const pend3=(x,r,L,f,d=1)=>{const k=PI2/L,a=k*x-d*f;return Math.atan2(-k*r*Math.sin(a),1-k*r*Math.cos(a))/RAD};
+const perf3=(a,b,r,L,f,d=1,z0=0,n=120)=>rango(a-r,b+r,n).map(x=>tro(x,z0,r,L,f,d));
+/* centro cuya partícula está ahora en la abscisa X (para apoyar cosas en la superficie) */
+const enX=(X,r,L,f,d=1)=>{let x=X;for(let i=0;i<40;i++){const k=PI2/L;x=.5*x+.5*(X+r*Math.sin(k*x-d*f))}return x};
+const mar3=(p,X,Z,h,c=C.a,op=.14,w=2.6)=>`<path d="${pl(p,q=>X(q[0]),q=>Z(q[1]))}L${X(p.at(-1)[0])},${h}L${X(p[0][0])},${h}Z" fill="${c}" fill-opacity="${op}"/>`+(w?ruta(pl(p,q=>X(q[0]),q=>Z(q[1])),c,w):'');
+/* bote con tripulante, apoyado en (x,y) y girado g grados */
+const bote=(x,y,g=0,k=1,t='marinero',v=1)=>`<g transform="translate(${x},${y}) rotate(${g})">${yo(t,0,0,1.05*k,v)}<path d="M${-25*k},${-9*k}Q${-22*k},${7*k} ${-12*k},${7*k}H${13*k}Q${23*k},${5*k} ${29*k},${-12*k}Q${12*k},${-7*k} 0,${-7*k}Q${-14*k},${-7*k} ${-25*k},${-9*k}Z" fill="#EA580C" stroke="${C.t}" stroke-width="1.6"/><path d="M${-22*k},${-3*k}Q0,${0} ${26*k},${-5*k}" fill="none" stroke="#fff" stroke-width="${2*k}"/></g>`;
+/* cota con flechas y texto */
+const cot=(x1,y1,x2,y2,t,c=C.t,dx=0,dy=-7,an='middle')=>fle(x1,y1,x2,y2,c,1.6)+eti((x1+x2)/2+dx,(y1+y2)/2+dy,t,c,an);
+const recorte=(id,x,y,w,h,t)=>`<defs><clipPath id="${id}rc"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${id}rc)">${t}</g>`;
+const sentido=(x1,x2,y,t)=>eti((x1+x2)/2,y-9,t,C.a)+fg(x1,y,x2,y,C.a,2.4);
+const gg=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-','−');
+/* rueda generatriz: N arriba, O a R, P en la órbita; σ desde el seno. Devuelve puntos y dibujo de fondo */
+const rueda=(s,g,k,o={})=>{const w=s.clientWidth,ap=w<560,R=ap?(o.Rm||112):(o.R||170),r=k*R,h=o.h||R*2+(o.yN||44)+(o.pie??40),a=g*RAD,cx=w*(o.cx??.5),yN=o.yN||44;marco(s,h);const N=[cx,yN],O=[cx,yN+R],P=[cx+r*Math.sin(a),O[1]+r*Math.cos(a)],n=Math.hypot(P[0]-N[0],P[1]-N[1]),u=[(P[0]-N[0])/n,(P[1]-N[1])/n],Q=q=>[cx+R*(q-a)+r*Math.sin(q),O[1]+r*Math.cos(q)],ex=(w+R)/R;
+ const cv=(c=C.a,g2=3)=>ruta(pl(rango(a-ex,a+ex,200).map(Q),q=>q[0],q=>q[1]),c,g2),mar=`<path d="${pl(rango(a-ex,a+ex,200).map(Q),q=>q[0],q=>q[1])}V${h}H-50Z" fill="${C.a}" fill-opacity=".1"/>`;
+ return{w,h,ap,R,r,a,N,O,P,n,u,t:[u[1],-u[0]],Q,cv,mar,ejeX:lin(4,yN,w-4,yN,C.t,1.8)+eti(12,yN-9,'X',C.t)+eti(w-14,yN-9,ss('X','1'),C.t),cen:lin(4,O[1],w-4,O[1],C.s,1,'stroke-dasharray="7 5"'),
+ org:`<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="${C.l}" fill-opacity=".06" stroke="${C.s}" stroke-width="1.3"/>`,tri:(l={})=>pg([N,O,P],'#FEF3C7',C.t,0,'fill-opacity=".55"')+L2(N,O,C.s,2.4)+L2(O,P,C.l,2.8)+L2(N,P,C.v,2.8)+eti(N[0]+(P[0]<cx?12:-12),yN+R*.55,'R',C.s)+eti((O[0]+P[0])/2+(P[0]<cx?-8:4),(O[1]+P[1])/2+(Math.cos(a)>0?17:-8),'r',C.l)+eti(...((q)=>[q[0]+(P[0]<cx?-13:13),q[1]])(me(N,P)),l.n||'n',C.v)};};
+const sigma=(q,R=22)=>q.a>.12&&q.a<PI2-.05?lin(q.O[0],q.O[1],q.O[0],q.O[1]+R+12,C.s,1,'stroke-dasharray="3 3"')+(q.a<Math.PI?arc(q.O[0],q.O[1],R,90,90-q.a/RAD,C.t):ruta(`M${q.O[0]},${q.O[1]+R}A${R},${R} 0 1 0 ${q.O[0]+R*Math.sin(q.a)},${q.O[1]+R*Math.cos(q.a)}`,C.t,1.4))+eti(q.O[0]+(R+11)*Math.sin(Math.min(q.a,2.4)/2),q.O[1]+(R+11)*Math.cos(Math.min(q.a,2.4)/2)+5,'σ',C.t):'';
+/* curvas medidas sobre las págs. 203 y 205; x en % de la eslora entre perpendiculares, popa 0 */
+const px1=p=>(p-126)/18.92,
+CAPQ=[[35,80,27,37,67],[80,217,28,41,70],[217,317,33,43,92],[317,412,37,63,111],[412,535,42,71,71],[535,677,53,75,75],[677,850,24,40,40],[850,1070,24,40,74],[1070,1165,24,40,53],[1165,1403,24,38,94],[1403,1510,24,38,169],[1510,1620,25,27,69],[1620,1738,20,45,92],[1738,1832,26,83,83],[1832,1935,26,54,54],[1935,2090,14,14,14]].map(q=>[px1(q[0]),px1(q[1]),...q.slice(2)]),
+EMQ=[[35,0],[260,0],[380,49],[480,73],[600,96],[740,114],[840,125],[1070,126],[1170,139],[1270,131],[1400,121],[1550,95],[1700,59],[1830,26],[1930,13],[2060,3],[2090,0]].map(q=>[px1(q[0]),q[1]]),
+u2=(a,x0,k,m)=>a.map(q=>[(q[0]-x0)/k,q[1]*m]),
+V2=u2([[200,0],[265,.73],[300,1.18],[352,1.52],[400,1.61],[450,1.41],[490,1.02],[540,.32],[580,0],[640,-.55],[695,-1.16],[745,-1.34],[792,-1.55],[840,-1.05],[885,-1.05],[935,-.65],[980,-.3],[1022,0],[1090,0]],232,8.3,1000),
+V2h=u2([[210,2.18],[360,2.18],[408,2.33],[475,2.08],[550,2.07],[690,2.07],[792,2.27],[840,2.27],[887,2.3],[938,2.06],[1086,2.06]],232,8.3,1000),
+V2s=u2([[210,1.62],[360,1.62],[408,1.86],[475,1.64],[550,1.62],[690,1.62],[792,1.68],[840,1.68],[887,1.73],[938,1.42],[1086,1.42]],232,8.3,1000),
+M3=u2([[185,0],[225,.1],[270,.55],[310,1.2],[340,1.9],[380,2.9],[420,3.86],[465,4.85],[510,5.4],[545,5.73],[577,5.87],[610,5.66],[650,5.42],[700,4.62],[750,3.7],[800,2.85],[840,2.26],[885,1.15],[930,.55],[970,.08],[1000,0],[1085,0]],223,8.37,1e4),
+M3h=u2([[185,2.76],[350,2.78],[400,5.55],[467,6.7],[540,7.07],[685,7.07],[790,6.45],[890,3.73],[935,2.43],[1085,2.4]],223,8.37,1e4),
+M3s=u2([[185,1.7],[352,1.7],[403,4.27],[467,4.45],[550,4.7],[690,4.66],[790,4.23],[935,1.42],[1085,1.42]],223,8.37,1e4),
+T4=u2([[25,0],[75,.3],[170,.8],[270,2.5],[320,2.93],[345,2.66],[400,2.6],[515,2.57],[600,2.35],[690,2.1],[760,1.66],[850,1],[930,.7],[1010,.5],[1050,.25],[1115,0],[1175,-.25],[1215,-.5],[1260,-.26],[1350,0],[1610,0]],97,14.76,1000),
+T4t=u2([[25,4.42],[275,4.44],[350,3.57],[500,3.54],[680,3.02],[850,2.26],[1035,1.46],[1195,.05],[1215,0],[1610,0]],97,14.76,1000),
+T4c=u2([[115,-3.84],[165,-3.58],[320,-.78],[625,-.78],[740,-.85],[850,-1.24],[990,-1.03],[1050,-1.01],[1180,-.48],[1225,-.48],[1300,-.1],[1350,0],[1610,0]],97,14.76,1000);
+const itq=(a,x)=>{if(x<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(x<=a[i][0]){const[p,q]=[a[i-1],a[i]];return p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]||1)}return a.at(-1)[1]},capaq=(x,k)=>(CAPQ.find(q=>x>=q[0]&&x<q[1])||CAPQ.at(-1))[k];
+const numq=v=>(v<0?'−':'')+mil(Math.abs(Math.round(v)));
+/* portacontenedores de la salida del ordenador */
+const COQ=['#BE123C','#0369A1','#B45309','#047857','#475569'],portaq=(X,zb,k,o)=>{const Z=z=>zb-z*k,P=a=>a.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Z(q[1]).toFixed(1)).join('');let s='';
+ CAPQ.forEach(q=>{const c=q[4]-q[3];if(c<8||q[0]>84)return;const n=Math.max(1,Math.round((q[1]-q[0])/2.9)),w=(q[1]-q[0])/n,f=Math.min(4,1+Math.round(c/40)),b=q[0]<16?8.1:6;for(let i=0;i<n;i++)for(let j=0;j<f;j++)s+=`<rect x="${(X(q[0]+i*w)+.5).toFixed(1)}" y="${(Z(b+(j+1)*1.35)+.4).toFixed(1)}" width="${(w*(X(1)-X(0))-1).toFixed(1)}" height="${(1.35*k-.8).toFixed(1)}" rx="1" fill="${COQ[(i*2+j*3+Math.round(q[0])+50)%5]}" fill-opacity=".85"/>`});
+ const x0=X(17),x1=X(27),w=x1-x0;s+=`<rect x="${X(16.6)}" y="${Z(15)}" width="${w*.26}" height="${Z(8)-Z(15)}" rx="${w*.09}" fill="${C.c}" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(16.6)}" y="${Z(13.6)}" width="${w*.26}" height="${1.1*k}" fill="#fff"/><rect x="${X(20)}" y="${Z(13)}" width="${w*.66}" height="${Z(8)-Z(13)}" fill="#fff" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(19.6)}" y="${Z(15.6)}" width="${w*.76}" height="${2.6*k}" rx="2" fill="#fff" stroke="${C.t}" stroke-width="1.4"/><rect x="${X(22)}" y="${Z(15.1)}" width="${w*.5}" height="${1.3*k}" fill="#7DD3FC"/>`+lin(X(18.9),Z(13),X(28),Z(13),C.t,2)+lin(X(23.5),Z(15.6),X(23.5),Z(18),C.t,1.4)+`<circle cx="${X(24.4)}" cy="${Z(11.6)}" r="${Math.max(2,k*.55)}" fill="none" stroke="${C.l}" stroke-width="1.6"/>`+[21,22.6,24.2,25.8].map(x=>`<circle cx="${X(x)}" cy="${Z(9.4)}" r="${Math.max(1.2,k*.3)}" fill="${C.a}"/>`).join('');
+ s+=lin(X(91),Z(8),X(91),Z(13),C.t,1.6)+`<path d="${P([[-4.8,8],[27,8],[30.5,6],[85,6],[87.3,8],[104,8.6],[101.4,4.4],[103.6,4.2],[104,2],[103,.4],[100.5,0],[9,0],[7.5,1.6],[4,3.2],[-4.8,4.6]])}Z" fill="${o||'#fff'}" stroke="${C.t}" stroke-width="2"/>`;const g=Math.max(.42,k/11);return s+yo('capitan',X(28.5),Z(8)-1,g)+yo('marinero',X(33.5),Z(6)-1,g,-1)+yo('estibador',X(95),Z(8.3)-1,g)};
+const cuaq=(s,o)=>{const w=s.clientWidth,ap=w<560,h=ap?380:480;marco(s,h);const l=ap?54:66,r=10,X=x=>l+(x+5)/110*(w-l-r),k=Math.min(ap?4.2:6.4,8),zb=ap?88:132,y0=ap?132:186,y1=h-30,Y=v=>y1-(v-o.a)/(o.b-o.a)*(y1-y0);let d=portaq(X,zb,k)+`<path d="M${X(-5)},${zb-3.8*k}H${X(105)}V${zb+8}H${X(-5)}Z" fill="${C.a}" fill-opacity=".16"/>`+lin(X(-5),zb-3.8*k,X(105),zb-3.8*k,C.a,2);
+ for(const v of o.ty)d+=lin(X(-5),Y(v),X(105),Y(v),v?'#E2E8F0':C.t,v?1:1.5)+eti(X(-5)-5,Y(v)+4,numq(v),C.s,'end');d+=lin(X(-5),y0-8,X(-5),y1,C.t,1.3)+eti(X(-5)+6,y0-6,o.ny,C.t,'start')+[[0,'Ppp'],[100,'Ppr']].map(([x,t])=>lin(X(x),y0+4,X(x),y1,C.s,1,raya)+eti(X(x),h-10,t,C.s)).join('')+[25,50,75].map(x=>eti(X(x),h-10,x+' %',C.s)).join('');
+ const L=a=>a.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');return{X,Y,d,ap,w,h,y0,y1,L,area:(a,c,op)=>`<path d="M${X(a[0][0])},${Y(0)}${L(a).replace('M','L')}L${X(a.at(-1)[0])},${Y(0)}Z" fill="${c}" fill-opacity="${op}"/>`,cur:(x,ps)=>lin(X(x),zb-8*k-4,X(x),y1,C.t,1.5,raya)+ps.map(([v,c])=>pun(X(x),Y(v),'',c)).join('')}};
+const posq=(id,t)=>{const v=val(id+'-x');return t?-4+((v+4)/107+t*.11)%1*107:v},donq=x=>`A ${gg(x,0)} % de la eslora desde Ppp`;
+{let ca=0;const p=anim('p1',['p1-x'],(s,t)=>{const x=posq('p1',t),g=cuaq(s,{a:-150,b:200,ty:[-100,0,100,200],ny:'Ton/metro'}),K=[[4,'#BE123C'],[3,'#1D4ED8'],[2,'#94A3B8']],bar=(q,a,b,c,op)=>b-a<.5?'':`<rect x="${g.X(q[0])}" y="${g.Y(b)}" width="${g.X(q[1])-g.X(q[0])+.3}" height="${g.Y(a)-g.Y(b)}" fill="${c}" fill-opacity="${op}"/>`;
+ const op=i=>ca&&ca!==i?.12:.85,em=EMQ.map(q=>[q[0],-q[1]]);const q=k=>capaq(x,k),e=itq(EMQ,x);
+ s.innerHTML=g.d+CAPQ.map(q=>bar(q,q[3],q[4],K[0][1],op(1))+bar(q,q[2],q[3],K[1][1],op(2))+bar(q,0,q[2],K[2][1],op(3))).join('')+g.area(em,'#EAB308',ca&&ca!==4?.12:.6)+ruta(g.L(em),'#A16207',2)+ruta(CAPQ.map((q,i)=>(i?'V':`M${g.X(q[0])},`)+g.Y(q[4])+'H'+g.X(q[1])).join(''),C.t,1.8)+g.cur(x,[[q(4),C.t],[-e,'#A16207']])+nota(g.X(48),g.Y(170),'Containers',g.X(58),g.Y(72),'#BE123C')+nota(g.X(21),g.Y(150),'Tanques',g.X(24),g.Y(66),'#1D4ED8')+nota(g.X(g.ap?35:36),g.Y(105),'Rosca',g.X(33),g.Y(12),C.s)+nota(g.X(82),g.Y(-125),'Empujes',g.X(68),g.Y(-90),'#A16207');
+ $('p1-o').innerHTML=`${donq(x)}: rosca ${gg(q(2),0)} + tanques ${gg(q(3)-q(2),0)} + containers ${gg(q(4)-q(3),0)} = <b>${gg(q(4),0)} ton/m</b> de peso · empuje <b>${gg(e,0)} ton/m</b> · ${q(4)>e?'manda el peso':'manda el empuje'}`});
+botones('p1',['Todo','Containers','Tanques','Rosca','Empujes'],0,i=>{ca=i;p()})}
+const limq=(g,h,s,sy)=>[[h,'#1D4ED8'],[s,'#BE123C']].map(([a,c])=>ruta(g.L(a),c,2.2)+(sy?ruta(g.L(a.map(q=>[q[0],-q[1]])),c,2.2):'')).join('');
+anim('p2',['p2-x'],(s,t)=>{const x=posq('p2',t),g=cuaq(s,{a:-3000,b:3000,ty:[-3000,-2000,-1000,0,1000,2000,3000],ny:'Ton'}),v=itq(V2,x),S=itq(V2s,x),H=itq(V2h,x);
+ s.innerHTML=g.d+g.area(V2,C.l,.5)+ruta(g.L(V2),C.l,2.8)+limq(g,V2h,V2s,1)+nota(g.X(g.ap?66:58),g.Y(2750),'Permisible en puerto',g.X(48),g.Y(2070),'#1D4ED8')+nota(g.X(g.ap?68:74),g.Y(700),'Permisible en la mar',g.X(60),g.Y(1620),'#BE123C')+nota(g.X(g.ap?28:22),g.Y(-1000),'Esfuerzo cortante',g.X(24),g.Y(700),C.l)+g.cur(x,[[v,C.l]]);
+ $('p2-o').innerHTML=`${donq(x)}: esfuerzo cortante <b>${numq(v)} ton</b> · permisible en la mar ±${mil(S)}, en puerto ±${mil(H)} · se usa el <b>${gg(Math.abs(v)/S*100,0)} %</b> del límite en la mar`});
+anim('p3',['p3-x'],(s,t)=>{const x=posq('p3',t),g=cuaq(s,{a:0,b:8e4,ty:[0,2e4,4e4,6e4,8e4],ny:'Ton·metro'}),v=itq(M3,x),S=itq(M3s,x),H=itq(M3h,x);
+ s.innerHTML=g.d+g.area(M3,C.a,.45)+ruta(g.L(M3),C.a,2.8)+`<clipPath id="p3c"><path d="${g.L(M3)}Z"/></clipPath><path clip-path="url(#p3c)" d="${g.L(M3s)}V${g.y0-20}H${g.X(M3s[0][0])}Z" fill="${C.c}" fill-opacity=".4"/>`+limq(g,M3h,M3s)+nota(g.X(g.ap?83:86),g.Y(7.5e4),g.ap?'En puerto':'Permisible en puerto',g.X(71),g.Y(5.95e4),'#1D4ED8')+nota(g.X(g.ap?86:90),g.Y(5.2e4),g.ap?'En la mar':'Permisible en la mar',g.X(76),g.Y(3.32e4),'#BE123C')+nota(g.X(g.ap?12:9),g.Y(6e4),g.ap?'Se pasa':'Aquí se pasa del de la mar',g.X(33),g.Y(5.1e4),C.c)+nota(g.X(g.ap?50:48),g.Y(1.2e4),'Momento flector',g.X(40),g.Y(3e4),C.t)+g.cur(x,[[v,C.a]]);
+ $('p3-o').innerHTML=`${donq(x)}: momento flector <b>${numq(v)} ton·m</b> · permisible en la mar ${mil(S)}, en puerto ${mil(H)} · ${v>S?'<b>vale en puerto, pero no para salir a la mar</b>':'dentro de los dos límites'}`});
+anim('p4',['p4-x'],(s,t)=>{const x=posq('p4',t),g=cuaq(s,{a:-4600,b:4800,ty:[-4000,-2000,0,2000,4000],ny:'Ton·metro'}),v=itq(T4,x),T=itq(T4t,x),c=v-T;
+ s.innerHTML=g.d+g.area(T4,'#BE123C',.45)+ruta(g.L(T4),'#BE123C',2.8)+ruta(g.L(T4t),'#1D4ED8',2.2)+ruta(g.L(T4c),'#A16207',2.2)+[2550,-2550].map(q=>lin(g.X(-4.8),g.Y(q),g.X(104),g.Y(q),C.t,2,raya)).join('')+nota(g.X(56),g.Y(4100),'Tanques',g.X(41),g.Y(3000),'#1D4ED8')+nota(g.X(g.ap?48:44),g.Y(-3500),'Containers',g.X(50),g.Y(-1200),'#A16207')+nota(g.X(g.ap?84:85),g.Y(3700),'Límite',g.X(88),g.Y(2600),C.t)+nota(g.X(g.ap?26:24),g.Y(-2000),g.ap?'Torsión':'Momento de torsión',g.X(26),g.Y(900),'#BE123C')+g.cur(x,[[v,'#BE123C']]);
+ $('p4-o').innerHTML=`${donq(x)}: momento de torsión <b>${numq(v)} ton·m</b>, los tanques ${numq(T)} y los containers alrededor de ${numq(c)} · límite en puerto y en la mar ±2.550 · ${Math.abs(v)>2550?'<b>se pasa un poco del límite</b>':'dentro del límite'}`});
+
+}</script><script>
+/* Ajusta la altura del marco de Streamlit al contenido */
+{const envia=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},'*');let alto=0;
+const mide=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY)+24;if(h!==alto){alto=h;envia('streamlit:setFrameHeight',{height:h})}};
+envia('streamlit:componentReady',{apiVersion:1});new ResizeObserver(mide).observe(document.querySelector('main'));addEventListener('load',mide);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:'smooth'})}})}
+</script></body></html>

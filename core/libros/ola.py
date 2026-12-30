@@ -8,10 +8,10 @@ LIBRO = {
     "titulo": "Ola trocoidal, movimientos y esfuerzo",
     "portada": "assets/portada_ola.jpg",
     "resumen": "La ola trocoidal, el balance y el cabeceo entre olas, y los esfuerzos del casco.",
-    "datos": "Los capítulos en línea, con figuras que se animan, y el simulador de olas",
+    "datos": "Los 4 capítulos, con figuras que se animan, el apéndice y el simulador de olas",
     "boton": "Abrir el libro y el simulador",
-    "listo": False,
-    "nota": f"Libro en preparación. Ya se pueden leer {len(CAPITULOS_OLA)} de los 4 capítulos en la pestaña «Capítulos»; el resto se irá abriendo allí.",
+    "listo": True,
+    "nota": "El libro entero se lee en la pestaña «Capítulos»: los 4 capítulos, el apéndice y la bibliografía.",
     "edicion": "Iniciativa Digital Politècnica (UPC), Politext 71. Primera edición, 1998.",
 }
 
@@ -55,7 +55,10 @@ def _ultima(n):
 
 
 # Clave, antetítulo, título, páginas y nombre corto para los botones
-PAGINAS = [(f"cap{c}", f"Capítulo {c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", f"Capítulo {c}") for c in CAPITULOS_OLA]
+PAGINAS = [(f"cap{c}", f"Capítulo {c}", INDICE[c - 1][0], f"Págs. {INDICE[c - 1][1]}–{_ultima(c)}", f"Capítulo {c}") for c in CAPITULOS_OLA] + [
+    ("ap", "Apéndice", "Aplicación de los ordenadores: curvas de esfuerzos longitudinales y momento de torsión", "Págs. 201–205", "Apéndice"),
+    ("bib", "Fuentes", "Bibliografía", "Págs. 207–208", "Bibliografía"),
+]
 
 
 def _render_capitulos():
