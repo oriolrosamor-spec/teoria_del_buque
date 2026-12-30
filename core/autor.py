@@ -12,7 +12,7 @@ AVATAR = Path(__file__).parent.parent / "assets" / "autor.svg"
 ENLACE = f"mailto:{CORREO}?subject=Teor%C3%ADa%20del%20buque"
 
 ESTILO = """<style>
-.autor-lat{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid #C9A24A;border-radius:12px;padding:.55rem .65rem;margin:.2rem 0 .4rem}
+.autor-lat{display:flex;gap:.6rem;align-items:center;background:#fff;border:2px solid #C9A24A;border-radius:12px;padding:.55rem .65rem;margin:.2rem 0 .4rem}
 .autor-lat img{width:42px;height:42px;border-radius:9px;background:#F3E3C3;padding:2px;image-rendering:pixelated}
 .autor-lat small,.autor-ficha small{display:block;font-weight:700;text-transform:uppercase;color:#0076AD}
 .autor-lat small{font-size:.65rem;letter-spacing:.12em;color:#8A6414}
