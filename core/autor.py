@@ -12,14 +12,15 @@ AVATAR = Path(__file__).parent.parent / "assets" / "autor.svg"
 ENLACE = f"mailto:{CORREO}?subject=Teor%C3%ADa%20del%20buque"
 
 ESTILO = """<style>
-.autor-lat{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid #D5DCE0;border-radius:12px;padding:.55rem .65rem;margin:.2rem 0 .4rem}
-.autor-lat img{width:42px;height:42px;border-radius:9px;background:#E3F1F8;padding:2px;image-rendering:pixelated}
+.autor-lat{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid #C9A24A;border-radius:12px;padding:.55rem .65rem;margin:.2rem 0 .4rem}
+.autor-lat img{width:42px;height:42px;border-radius:9px;background:#F3E3C3;padding:2px;image-rendering:pixelated}
 .autor-lat small,.autor-ficha small{display:block;font-weight:700;text-transform:uppercase;color:#0076AD}
-.autor-lat small{font-size:.65rem;letter-spacing:.12em}
-.autor-lat a{display:block;color:#0076AD;font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+.autor-lat small{font-size:.65rem;letter-spacing:.12em;color:#8A6414}
+.autor-lat a{display:block;color:#0B5C8A;font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
 .autor-lat b{color:#1E2428;font-size:.95rem}
-[data-testid="stSidebar"] .autor-lat :is(small,a){color:#0076AD !important}
-[data-testid="stSidebar"] .autor-lat b{color:#1E2428 !important}
+[data-testid="stSidebar"] .autor-lat small{color:#8A6414 !important}
+[data-testid="stSidebar"] .autor-lat a{color:#0B5C8A !important}
+[data-testid="stSidebar"] .autor-lat b{color:#0B2E59 !important}
 .autor-ficha{display:flex;gap:1.4rem;align-items:center;background:linear-gradient(135deg,#E3F1F8 0%,#F7FBFD 100%);border:1px solid #C9DDE8;border-left:6px solid #0086C3;border-radius:16px;padding:1.4rem 1.6rem;margin:.4rem 0 1.2rem}
 .autor-ficha img{width:120px;height:120px;border-radius:14px;background:#fff;padding:4px;image-rendering:pixelated}
 .autor-ficha small{font-size:.75rem;letter-spacing:.16em}

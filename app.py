@@ -50,9 +50,9 @@ coma_decimal()
 
 st.markdown("""
 <style>
-    [data-testid="stSidebar"] { background-color: #414B50; }
+    [data-testid="stSidebar"] { background-color: #0B2E59; }
     [data-testid="stSidebar"] * { color: #FFFFFF !important; }
-    [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button { background-color: transparent; border: 1px solid #A9B4BA; }
+    [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button { background-color: transparent; border: 1px solid #C9A24A; }
     [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button:hover { background-color: #0086C3; border-color: #0086C3; }
     [data-testid="stSidebar"] input, [data-testid="stSidebar"] div[data-baseweb="select"] * { color: #2C3539 !important; }
     header[data-testid="stHeader"] { border-top: 5px solid #0086C3; }
