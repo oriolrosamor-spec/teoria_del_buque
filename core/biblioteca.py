@@ -46,8 +46,8 @@ def render_biblioteca():
 .tarjeta p { margin: 0 0 .5rem; font-size: .92rem; line-height: 1.45; color: #414B50; }
 .tarjeta .datos { font-size: .85rem; font-weight: 600; color: #0076AD; }
 .tarjeta .espera { color: #5B676D; }
-.memoria { display: flex; gap: 1.5rem; align-items: center; justify-content: center; margin: 0 auto 1.8rem; }
-.memoria img { flex: none; width: 342px; max-width: 100%; border-radius: 6px; image-rendering: pixelated; }
+.memoria { display: flex; gap: 1.5rem; align-items: center; justify-content: center; max-width: 47rem; margin: 0 auto 1.6rem; }
+.memoria img { flex: none; width: 228px; max-width: 100%; border-radius: 6px; image-rendering: pixelated; }
 .memoria h2 { margin: 0; padding: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.3; color: #0076AD; }
 .memoria p { margin: .45rem 0 0; line-height: 1.55; color: #414B50; text-wrap: pretty; }
 @media (max-width: 900px) { .memoria { flex-direction: column; gap: .8rem; text-align: center; } }
