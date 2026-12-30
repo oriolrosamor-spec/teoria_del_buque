@@ -10,7 +10,7 @@ from core.marco import imagen
 
 @lru_cache(maxsize=1)
 def _joan():
-    """Joan Olivella Puig en píxeles, en el estilo del capitanito de la web."""
+    """Joan Olivella Puig en píxeles, ante su pizarra."""
     svg = Path(__file__).parent.parent / "assets" / "joan.svg"
     return "data:image/svg+xml;base64," + base64.b64encode(svg.read_bytes()).decode()
 
@@ -46,14 +46,14 @@ def render_biblioteca():
 .tarjeta p { margin: 0 0 .5rem; font-size: .92rem; line-height: 1.45; color: #414B50; }
 .tarjeta .datos { font-size: .85rem; font-weight: 600; color: #0076AD; }
 .tarjeta .espera { color: #5B676D; }
-.memoria { display: flex; gap: 1.5rem; align-items: center; justify-content: center; max-width: 46rem; margin: 0 auto 1.8rem; }
-.memoria img { flex: none; height: 164px; padding: 10px 12px 0; border-radius: 14px; background: #E3F1F8; image-rendering: pixelated; box-sizing: border-box; }
+.memoria { display: flex; gap: 1.5rem; align-items: center; justify-content: center; margin: 0 auto 1.8rem; }
+.memoria img { flex: none; width: 342px; max-width: 100%; border-radius: 6px; image-rendering: pixelated; }
 .memoria h2 { margin: 0; padding: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.3; color: #0076AD; }
 .memoria p { margin: .45rem 0 0; line-height: 1.55; color: #414B50; text-wrap: pretty; }
-@media (max-width: 640px) { .memoria { flex-direction: column; gap: .8rem; text-align: center; } .memoria img { height: 146px; } }
+@media (max-width: 900px) { .memoria { flex-direction: column; gap: .8rem; text-align: center; } }
 </style>
 <h1 style="margin:0 0 1rem;padding:0;text-align:center;font-size:2.45rem;font-weight:800;line-height:1.15;letter-spacing:.04em;color:#1E2428;">TEORÍA DEL BUQUE</h1>
-<div class="memoria"><img src="JOAN" alt="Joan Olivella Puig, dibujado en píxeles con gorra de capitán"><div>
+<div class="memoria"><img src="JOAN" alt="Joan Olivella Puig, dibujado en píxeles con chaqueta y corbata, ante una pizarra con la sección de un buque escorado"><div>
   <h2>En memoria de Joan Olivella Puig</h2>
   <p>Fue mi profesor de Náutica, y de los grandes. Aquí están sus tres libros, con su texto y puestos al día: gráficos nuevos, figuras que se mueven y simuladores. Una herramienta de aprendizaje para viejos y nuevos marinos.</p></div></div>
 """.replace("JOAN", _joan()), unsafe_allow_html=True)
