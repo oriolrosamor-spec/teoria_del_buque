@@ -39,7 +39,7 @@ def render_biblioteca():
 <div style="text-align:center;margin-bottom:1.6rem;">
   <h1 style="margin:0;padding:0;font-size:2.45rem;font-weight:800;line-height:1.15;letter-spacing:.04em;color:#1E2428;">TEORÍA DEL BUQUE</h1>
   <h2 style="margin:.35rem 0 0;padding:0;font-size:1.35rem;font-weight:700;line-height:1.3;color:#0076AD;">En memoria de Joan Olivella Puig</h2>
-  <p style="max-width:40rem;margin:.7rem auto 0;line-height:1.55;color:#414B50;text-wrap:pretty;">Fue mi tutor de doctorado y un gran profesor. Aquí están sus tres libros, con su texto y puestos al día: gráficos nuevos, figuras que se mueven y simuladores. Una herramienta de aprendizaje para viejos y nuevos marinos.</p>
+  <p style="max-width:40rem;margin:.7rem auto 0;line-height:1.55;color:#414B50;text-wrap:pretty;">Fue mi profesor de Náutica, y de los grandes. Aquí están sus tres libros, con su texto y puestos al día: gráficos nuevos, figuras que se mueven y simuladores. Una herramienta de aprendizaje para viejos y nuevos marinos.</p>
 </div>
 """, unsafe_allow_html=True)
     for col, (clave, modulo) in zip(st.columns(3, gap="medium"), LIBROS.items()):

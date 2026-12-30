@@ -70,7 +70,7 @@ def render_autor():
     st.markdown(ESTILO + '<h1 style="margin:0 0 1rem;padding:0;font-size:2rem;font-weight:800;color:#1E2428;">Quién hay detrás</h1>'
                 f'<div class="autor-ficha"><img src="{_avatar()}" alt="Avatar del autor"><div><small>Autor de la web</small><div class="nombre">Uri Ros</div>'
                 '<p>Gracias por pasarte. Esta web lleva a la pantalla los tres libros de Teoría del buque de Joan Olivella Puig, '
-                f'que fue mi tutor de doctorado y un gran profesor. Es mi homenaje.{contacto}</p></div></div>', unsafe_allow_html=True)
+                f'que fue mi profesor de Náutica, y de los grandes. Es mi homenaje.{contacto}</p></div></div>', unsafe_allow_html=True)
     st.markdown("""**Sobre mí**
 
 Soy **capitán de la Marina Mercante** y llevo **en Salvamento Marítimo desde 2006**: primero en los **remolcadores de salvamento** y, desde 2010, **coordinando emergencias** de búsqueda y salvamento, tráfico marítimo y lucha contra la contaminación.
