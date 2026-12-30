@@ -50,7 +50,7 @@ coma_decimal()
 
 st.markdown("""
 <style>
-    [data-testid="stSidebar"] { background-color: #DCEEF7; border-top: 5px solid #C9A24A; }
+    [data-testid="stSidebar"] { background-color: #DCEEF7; border-top: 5px solid #C9A24A; box-shadow: inset -2px 0 #C9A24A; }
     [data-testid="stSidebar"] * { color: #0B2E59 !important; }
     [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button { background-color: #FFFFFF; border: 1px solid #C9A24A; }
     [data-testid="stSidebar"] :is([data-testid="stDownloadButton"], [data-testid="stButton"]) button:hover { background-color: #F3E3C3; border-color: #8A6414; }
